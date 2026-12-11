@@ -50,6 +50,7 @@
     .hero { position: relative; min-height: 100svh; min-height: max(680px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 22px 30px; }
     .hero > .bgv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b2a21 url("/media/hero-poster.jpg") center / cover; }
     .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,15,.25) 0%, rgba(4,19,15,.3) 30%, rgba(4,19,15,.9) 64%, var(--bg) 100%); }
+    .bgv::-webkit-media-controls, .bgv::-webkit-media-controls-start-playback-button, .bgv::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
     .hero > *:not(.bgv) { position: relative; z-index: 1; }
     .hero .brand { position: absolute; top: 58px; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-size: 18px; letter-spacing: .04em; }
     .hero .brand span { font-family: var(--body); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 5px 11px; background: rgba(4,19,15,.35); }
@@ -237,7 +238,7 @@
 
   <!-- Hero -->
   <header class="hero" id="top">
-    <video class="bgv" autoplay muted loop playsinline preload="auto" poster="/media/hero-poster.jpg" aria-hidden="true"><source src="/media/hero.mp4" type="video/mp4"></video>
+    <video class="bgv" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="/media/hero-poster.jpg" aria-hidden="true"><source src="/media/hero.mp4" type="video/mp4"></video>
     <div class="scarcity" role="note"><span class="pulse"></span><span><b>Limitado ang rooted cuttings bawat batch.</b> Order na habang may stock!</span></div>
     <div class="brand">Red CardiGrapes <span>COD Nationwide</span></div>
     <p class="rooted"><img src="{{cuttings}}" alt="" width="40" height="40"><span><b>Rooted na, may ugat na</b><small>Red Cardinal cuttings · ready to plant</small></span></p>
@@ -514,6 +515,19 @@
 <div class="sticky hide" id="sticky"><div class="in"><span>5 pcs<br><b>₱399</b></span><a class="btn btn-mint" href="#order">Order Now</a></div></div>
 
 <script>
+  // Hero background video: make sure it plays (some phones need a nudge),
+  // and try again on the first touch or scroll if the phone blocked autoplay.
+  (function () {
+    var v = document.querySelector(".bgv");
+    if (!v) return;
+    v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
+    var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    go();
+    ["touchstart", "scroll", "click"].forEach(function (ev) {
+      window.addEventListener(ev, function once() { if (v.paused) go(); window.removeEventListener(ev, once); }, { passive: true });
+    });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) go(); });
+  })();
   // Videos: show the photo first; load and play the video only when tapped,
   // so the page opens fast on mobile data.
   function playIn(box, src) {
