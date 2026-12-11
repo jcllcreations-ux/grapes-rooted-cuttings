@@ -12,8 +12,10 @@
     form.addEventListener("change", function () { armed = true; });
     form.addEventListener("submit", function () { armed = false; }, true);
   }
+  // order-form.js calls this right before it goes to the thank-you page.
+  window.grLeaveOK = function () { armed = false; window.__grLeaving = true; };
   window.addEventListener("beforeunload", function (e) {
-    if (!armed) return;
+    if (!armed || window.__grLeaving) return;
     e.preventDefault();
     e.returnValue = "";
     return "";

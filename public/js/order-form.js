@@ -417,6 +417,7 @@
       // A second order in the same visit must get its own event id and order.
       store.removeItem("gr_event_id");
       store.removeItem("gr_draft_id");
+      if (window.grLeaveOK) window.grLeaveOK();
       location.href = `/thank-you.html?${q}`;
     } catch (err) {
       submitted = false;
