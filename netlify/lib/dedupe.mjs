@@ -26,7 +26,10 @@ export const findDuplicateOrder = (list, variationIds) =>
   list.find((o) => !o.is_abandoned_order && ageMin(o) <= ORDER_WINDOW_MIN && hasVariation(o, variationIds)) || null;
 
 // Any real order for this phone today (then no abandoned form is needed).
-export const findAnyRealOrder = (list) => list.find((o) => !o.is_abandoned_order && ageMin(o) <= ABANDON_WINDOW_MIN) || null;
+export const findAnyRealOrder = (list) => list.find((o) => (o.items || []).length && ageMin(o) <= ABANDON_WINDOW_MIN) || null;
 
 // An open abandoned draft for this phone, to update instead of adding another.
-export const findDraft = (list) => list.find((o) => o.is_abandoned_order && ageMin(o) <= ABANDON_WINDOW_MIN) || null;
+// Only our own ₱0 drafts (no items, our note): Webcake also marks some real
+// orders is_abandoned_order=true, and those must never be overwritten.
+const isOurDraft = (o) => o.is_abandoned_order && !(o.items || []).length && /ABANDONED FORM/.test(o.note || "");
+export const findDraft = (list) => list.find((o) => isOurDraft(o) && ageMin(o) <= ABANDON_WINDOW_MIN) || null;
