@@ -297,6 +297,19 @@
     .sticky .in span { color: #b9c7ad; }
     .sticky .in b { color: #fff; }
     .sticky .btn-mint { background: var(--leaf); color: var(--deep); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .compare .col { border-radius: 18px; padding: 14px 12px; font-size: 14px; }
+    .compare .col b { display: block; font-size: 15px; margin-bottom: 8px; }
+    .compare ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .compare .bad { background: #fff; color: #6b6b6b; }
+    .compare .bad li::before { content: "✕ "; color: #c0392b; font-weight: 700; }
+    .compare .good { background: var(--forest); color: #fff; }
+    .compare .good li::before { content: "✓ "; color: var(--leaf); font-weight: 700; }
+    .objs { display: grid; gap: 10px; margin-top: 20px; }
+    .obj { display: grid; grid-template-columns: 40px 1fr; gap: 12px; background: #fff; border-radius: 18px; padding: 14px; box-shadow: 0 6px 18px rgba(38,51,34,.07); }
+    .obj i { font-style: normal; font-size: 22px; width: 40px; height: 40px; border-radius: 50%; background: var(--pale); display: grid; place-items: center; }
+    .obj b { display: block; font-size: 16px; margin-bottom: 3px; color: var(--deep); }
+    .obj p { color: var(--muted); font-size: 14.5px; }
   </style>
   <script>document.documentElement.className = "js";</script>
 </head>
@@ -341,6 +354,34 @@
       <p class="allin">+ shipping fee. Bayad pagdating (COD).</p>
       <a class="btn btn-mint btn-block" href="#order">Order Now · Cash on Delivery</a>
     </div>
+  </section>
+
+  <!-- Rooted vs ordinary -->
+  <section class="reveal">
+    <p class="eyebrow">Bakit rooted?</p>
+    <h2>May Ugat Na, <span class="accent">Hindi Basta Putol na Sanga</span></h2>
+    <div class="media" style="aspect-ratio:4/5;margin-top:20px"><video class="auto" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="/media/roots.jpg" data-src="/media/roots.mp4" aria-label="Rooted cutting na may ugat na itinatanim"></video></div>
+    <div class="compare">
+      <div class="col bad"><b>Ordinaryong sanga</b><ul><li>Wala pang ugat</li><li>Kailangan pang pa-ugatin</li><li>Posibleng hindi mag-ugat</li><li>Mas matagal bago lumaki</li></ul></div>
+      <div class="col good"><b>Rooted cutting (amin)</b><ul><li>May ugat na</li><li>Handa nang itanim</li><li>May head start sa paglaki</li><li>Mas madaling simulan</li></ul></div>
+    </div>
+  </section>
+
+  <!-- Objections -->
+  <section class="reveal">
+    <p class="eyebrow">Sagot sa tanong mo</p>
+    <h2>Gusto Mo Pero <span class="accent">Nag-aalinlangan Ka Pa?</span></h2>
+    <div class="objs">
+      <div class="obj"><i>🌱</i><div><b>"Baka hindi mabuhay."</b><p>May ugat na ito, kaya lampas na sa pinakamahirap na stage. Pagkatanim, tuloy-tuloy ang paglaki basta tama ang dilig at araw.</p></div></div>
+      <div class="obj"><i>🍇</i><div><b>"Baka hindi mamunga."</b><p>Galing ito sa sanga ng namumungang Red Cardinal na puno. Sa tamang araw, pruning at alaga, kaya rin nitong mamunga gaya ng pinanggalingan.</p></div></div>
+      <div class="obj"><i>☀️</i><div><b>"Baka hindi bagay sa klima natin."</b><p>May mga ubasan na sa iba't ibang lugar sa Pilipinas. Kailangan lang ng buong araw, lupang hindi binabaha, at proteksyon sa sobrang ulan.</p></div></div>
+      <div class="obj"><i>✔️</i><div><b>"Baka iba ang variety."</b><p>Galing sa sanga, hindi sa buto, kaya kapareho ng pinagkunang puno ang variety na matatanggap mo.</p></div></div>
+      <div class="obj"><i>📘</i><div><b>"Hindi ako marunong magtanim."</b><p>May kasamang libreng planting guide, soil mix at seedling bags. Step-by-step mula pagtanim hanggang pag-aalaga, kahit first time mo.</p></div></div>
+      <div class="obj"><i>🏡</i><div><b>"Wala akong malaking lupa."</b><p>Puwede sa malaking paso o drum sa bakuran, basta may araw at akyatan na trellis o bakod.</p></div></div>
+    </div>
+    <p class="eyebrow" style="margin-top:30px">Ganito namin ipinapadala</p>
+    <div class="media" style="aspect-ratio:4/5"><video class="auto" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="/media/pack.jpg" data-src="/media/pack.mp4" aria-label="Pag-empake ng rooted cuttings bago ipadala"></video></div>
+    <a class="btn btn-mint btn-block" href="#order" style="margin-top:20px">Order Now · Cash on Delivery</a>
   </section>
 
   <!-- Benefits -->
@@ -548,6 +589,10 @@
     <p class="eyebrow">FAQ</p>
     <h2>Mga Madalas <span class="accent">Itanong</span></h2>
     <div class="faq">
+      <details><summary>Gaano katagal bago mamunga?</summary><p>Depende sa alaga, araw at lugar. Kadalasan, pinalalakas muna ang halaman sa unang taon bago pamungahin. Mas mabilis ito kumpara sa buto o ordinaryong sanga dahil may ugat na.</p></details>
+      <details><summary>Kailangan ba ng direct sunlight?</summary><p>Oo. Pinakamaganda ang 6 hanggang 8 oras na direktang araw bawat araw.</p></details>
+      <details><summary>Kailangan bang diligan araw-araw?</summary><p>Diligan kapag tuyo na ang ibabaw ng lupa. Huwag hayaang mababad sa tubig ang ugat.</p></details>
+      <details><summary>Ano ang kaibahan nito sa grape seeds?</summary><p>Ang buto ay matagal tumubo at maaaring iba ang maging variety. Ang rooted cutting ay galing sa sanga ng puno kaya pareho ang variety, at may ugat na kaya mas mabilis magsimula.</p></details>
       <details><summary>Paano ko pwedeng muling paramihin ang Red Cardinal Grapes gamit ang mga sanga?</summary><p>Puwede mong gawin ito sa pamamagitan ng pag-akyat ng mga sanga mula sa malusog na puno ng Red Cardinal Grapes. Pumili ng sanga na may kahalintulad na sukat sa pangunahing puno, putulin ito sa tamang paraan, at itanim sa tamang lupa at kondisyon.</p></details>
       <details><summary>Gaano kadalas dapat diligin ang Red Cardinal Grapes?</summary><p>Nangangailangan ito ng regular na pagdidilig, lalo na sa tag-init. Diligin nang maayos, pero siguruhing hindi ito mababad sa tubig para maiwasan ang mga sakit na dulot ng sobrang kahalumigmigan.</p></details>
       <details><summary>Paano malalaman kung handa na ang ubas na anihin?</summary><p>Kadalasang handa na itong anihin 100-120 araw mula nang magsimula ang pagbubunga. Tingnan ang tamang kulay ng ubas, at dapat ay matamis na ito.</p></details>
