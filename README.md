@@ -6,7 +6,7 @@ A fast copy of the grape cuttings page (growerhubcollector.shop), built the same
 
 | Path | What it does |
 | --- | --- |
-| `public/index.html` | The page and order form. Built from `src/index.tpl.html` (images and videos stay on Pancake's CDN). Videos load only when tapped |
+| `public/index.html` | The page and order form. Built from `src/index.tpl.html` + `src/media.json` with `python3 build.py` (images and videos stay on Pancake's CDN). Videos load only when tapped |
 | `public/thank-you.html` | Shown after an order. Fires the browser Purchase event once |
 | `public/js/order-form.js` | Address search/dropdowns, validation, abandoned-form capture, submit |
 | `public/js/pixel.js` | Meta Pixel 1508683817645325 (same as Webcake): PageView, ViewContent. The form adds InitiateCheckout |
