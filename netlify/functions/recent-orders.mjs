@@ -8,11 +8,15 @@
 import { orders } from "../lib/pancake.mjs";
 import { json } from "../lib/order.mjs";
 import { config as site } from "../lib/config.mjs";
+import { stock } from "../lib/stock.mjs";
 
 const WINDOW_HOURS = 48;
 const MAX_ITEMS = 10;
 const EXCLUDED_STATUS = new Set([4, 5, 6, 7, 15]); // returning, returned, canceled, removed
 const TEST_ORDER_IDS = new Set([11162]);
+const PCS_BY_VARIATION = Object.fromEntries(
+  Object.entries(site.products).map(([k, p]) => [p.variationId, Number(k.slice(1))])
+);
 const PACK_BY_VARIATION = Object.fromEntries(
   Object.entries(site.products).map(([k, p]) => [p.variationId, k.slice(1) + " pcs"])
 );
@@ -56,8 +60,10 @@ export default async () => {
     const manilaMidnight = Math.floor((now + 8 * 3600e3) / 86400e3) * 86400e3 - 8 * 3600e3;
     const cutoff = now - WINDOW_HOURS * 3600e3;
     const items = [];
-    let today = 0;
-    for (let page = 1; page <= 4; page++) {
+    let today = 0, soldPcs = 0;
+    const stockSince = stock.pcs && stock.since ? Date.parse(stock.since) : null;
+    const stop = Math.min(manilaMidnight, stockSince || Infinity);
+    for (let page = 1; page <= 12; page++) {
       const data = await orders.recent(100, page);
       const list = data.data || [];
       let oldest = Infinity;
@@ -67,6 +73,8 @@ export default async () => {
         oldest = Math.min(oldest, t);
         if (!isReal(o)) continue;
         if (t >= manilaMidnight) today++;
+        if (stockSince && t >= stockSince)
+          for (const it of o.items || []) soldPcs += (PCS_BY_VARIATION[it.variation_id] || 0) * (Number(it.quantity) || 1);
         if (items.length >= MAX_ITEMS || t < cutoff) continue;
         const name = shortName(o.bill_full_name || o.shipping_address?.full_name);
         const where = place(o.shipping_address || {});
@@ -74,9 +82,10 @@ export default async () => {
         if (!name || !where) continue;
         items.push({ name, place: where, pack, at: new Date(t).toISOString() });
       }
-      if (list.length < 100 || oldest < manilaMidnight) break;
+      if (list.length < 100 || oldest < stop) break;
     }
-    return json(200, { items, today }, headers);
+    const left = stockSince ? Math.max(0, stock.pcs - soldPcs) : null;
+    return json(200, { items, today, stock_left: left, stock_low: left !== null && left < stock.lowAt }, headers);
   } catch (err) {
     console.error("recent-orders", err.message);
     return json(200, { items: [], today: 0 }, { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "public, s-maxage=60" });

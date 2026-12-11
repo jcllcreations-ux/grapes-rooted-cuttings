@@ -33,7 +33,10 @@
       d = d || {};
       // Real count of today's orders in the red bar at the top.
       var n = Number(d.today) || 0, slot = document.getElementById("today-count");
-      if (slot && n >= 5) { slot.innerHTML = "<b>" + n + "</b> na ang umorder ngayong araw. "; slot.hidden = false; }
+      var txt = "";
+      if (n >= 5) txt += "<b>" + n + "</b> na ang umorder ngayong araw. ";
+      if (d.stock_left > 0) txt += "<b>" + Number(d.stock_left).toLocaleString("en-PH") + " pcs</b> na lang ang natitira sa batch na ito. ";
+      if (slot && txt) { slot.innerHTML = txt; slot.hidden = false; }
 
       var items = d.items || [];
       if (!items.length || sessionStorage.getItem("rp_pop_off")) return;
