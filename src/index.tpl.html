@@ -7,6 +7,7 @@
   <meta name="description" content="Rooted Red Cardinal grapes cuttings + free planting guide, soil mix at seedling bags. Cash on delivery nationwide.">
   <meta property="og:title" content="Grow your own grapes fruits">
   <meta property="og:image" content="{{hero_poster}}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%87%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://content.pancake.vn">
   <link rel="preload" as="image" href="{{hero_poster}}" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/encode-sans-semi-expanded-700.woff2" crossorigin>
@@ -32,15 +33,15 @@
     .video .play::before { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
     .video.playing .play { display: none; }
     .lead { font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.15; text-align: center; color: rgba(25,34,15,.85); padding: 16px 20px 4px; }
-    .offer { display: grid; grid-template-columns: 150px 1fr; align-items: center; padding: 0 8px 0 0; }
-    .offer .cut { width: 180px; margin-left: -34px; }
-    .offer h2 { color: var(--green); font-size: 40px; line-height: .95; text-align: center; }
+    .offer { display: grid; grid-template-columns: 36% 1fr; align-items: center; padding: 0 6px 0 0; }
+    .offer .cut { width: 125%; max-width: 180px; margin-left: -18%; }
+    .offer h2 { color: var(--green); font-size: clamp(30px, 9.5vw, 40px); line-height: .95; text-align: center; }
     .offer .free { color: var(--red); font: italic 700 34px/1 Encode, sans-serif; text-align: center; margin: 4px 0 6px; }
-    .freebies { display: flex; justify-content: center; gap: 6px; }
-    .freebies figure { margin: 0; width: 82px; text-align: center; }
-    .freebies img { width: 80px; height: 80px; object-fit: cover; border-radius: 50%; margin: 0 auto 4px; }
+    .freebies { display: flex; justify-content: center; gap: 4px; }
+    .freebies figure { margin: 0; flex: 1 1 0; max-width: 82px; text-align: center; }
+    .freebies img { width: 100%; max-width: 80px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin: 0 auto 4px; }
     .freebies figcaption { color: var(--purple); font-size: 15px; line-height: 1; }
-    .pricebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--yellow); border-radius: 50px; margin: 18px 20px 10px; padding: 7px 14px 7px 8px; box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+    .pricebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--yellow); border-radius: 50px; margin: 18px 12px 10px; padding: 7px 14px 7px 8px; box-shadow: 0 3px 8px rgba(0,0,0,.15); }
     .buy { display: inline-block; background: linear-gradient(#ff0000, #cc0d0d); color: #fff; font-weight: 700; font-size: 18px; letter-spacing: .02em; text-decoration: none; padding: 15px 26px; border-radius: 50px; box-shadow: 0 4px 10px rgba(166,21,21,.45); border: 2px solid rgba(255,255,255,.6); animation: pulse 1.8s infinite; white-space: nowrap; }
     @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
     @media (prefers-reduced-motion: reduce) { .buy { animation: none; } html { scroll-behavior: auto; } }
