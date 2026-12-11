@@ -74,7 +74,7 @@ export default async () => {
         if (!isReal(o)) continue;
         if (t >= manilaMidnight) today++;
         if (stockSince && t >= stockSince)
-          for (const it of o.items || []) soldPcs += (PCS_BY_VARIATION[it.variation_id] || 0) * (Number(it.quantity) || 1);
+          for (const it of o.items || []) soldPcs += (stock.unit === "pcs" ? PCS_BY_VARIATION[it.variation_id] || 0 : PCS_BY_VARIATION[it.variation_id] ? 1 : 0) * (Number(it.quantity) || 1);
         if (items.length >= MAX_ITEMS || t < cutoff) continue;
         const name = shortName(o.bill_full_name || o.shipping_address?.full_name);
         const where = place(o.shipping_address || {});
@@ -85,7 +85,7 @@ export default async () => {
       if (list.length < 100 || oldest < stop) break;
     }
     const left = stockSince ? Math.max(0, stock.pcs - soldPcs) : null;
-    return json(200, { items, today, stock_left: left, stock_low: left !== null && left < stock.lowAt }, headers);
+    return json(200, { items, today, stock_left: left, stock_unit: stock.unit || "pcs", stock_low: left !== null && left < stock.lowAt }, headers);
   } catch (err) {
     console.error("recent-orders", err.message);
     return json(200, { items: [], today: 0 }, { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "public, s-maxage=60" });
