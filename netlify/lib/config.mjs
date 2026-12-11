@@ -12,7 +12,8 @@ export const config = {
     apiKey: env("PANCAKE_API_KEY", ""), // secret
     shopId: env("PANCAKE_SHOP_ID", "860015689"), // Project-Dominator (GRAPES)
     warehouseId: env("PANCAKE_WAREHOUSE_ID", "2f346297-41c6-4cc9-aa2a-e85de041f1a0"), // GRAPES VINES
-    orderSourceId: env("PANCAKE_ORDER_SOURCE_ID", ""), // optional
+    orderSourceId: env("PANCAKE_ORDER_SOURCE_ID", "615040978"), // Pancake "Order source" column: "Website"
+    orderSourceAccount: env("PANCAKE_ORDER_SOURCE_ACCOUNT", "1037571"), // sub-source: "🌐 || GC || Vineyard Delight || Netlify LP"
   },
   // The packs this page sells, keyed by the form's checkbox value. Prices are
   // set here, on the server, never taken from the browser. Ids and prices are

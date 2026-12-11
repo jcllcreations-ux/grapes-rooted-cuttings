@@ -123,6 +123,7 @@ export function buildPancakeOrder(v, { abandoned = false } = {}) {
     ads_source: fromFacebook ? "Facebook" : undefined,
   };
   if (pancake.orderSourceId) order.order_sources = pancake.orderSourceId;
+  if (pancake.orderSourceAccount) order.account = pancake.orderSourceAccount;
   return { order, total, chosen };
 }
 
