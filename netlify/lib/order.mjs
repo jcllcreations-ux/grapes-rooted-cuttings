@@ -27,13 +27,21 @@ export function parseForm(input, { partial = false } = {}) {
   const provinceId = clean(input.province_id, 40);
   const districtId = clean(input.district_id, 40);
   const communeId = clean(input.commune_id, 40);
+  // The buyer pressed Order again without picking city/barangay from the list:
+  // take the order anyway and let the confirmation call fix the address.
+  const addrUnverified = String(input.addr_unverified || "") === "1";
+  const cityText = clean(input.city_text, 120);
 
   if (!partial) {
     if (name.length < 2) errors.name = "Ilagay ang buong pangalan.";
-    if (!provinceId) errors.province_id = "Pumili ng province.";
-    if (!districtId) errors.district_id = "Pumili ng city o municipality.";
-    if (!communeId) errors.commune_id = "Pumili ng barangay.";
-    if (address.length < 4) errors.address = "Ilagay ang house no., street at landmark.";
+    if (addrUnverified) {
+      if ((address + " " + cityText).trim().length < 6) errors.address = "Ilagay ang buong address (street, barangay, city).";
+    } else {
+      if (!provinceId) errors.province_id = "Pumili ng province.";
+      if (!districtId) errors.district_id = "Pumili ng city o municipality.";
+      if (!communeId) errors.commune_id = "Pumili ng barangay.";
+      if (address.length < 4) errors.address = "Ilagay ang house no., street at landmark.";
+    }
   }
 
   // One or more packs (the form uses checkboxes, like the Webcake page).
@@ -52,13 +60,15 @@ export function parseForm(input, { partial = false } = {}) {
     value: {
       name,
       phone,
-      address,
+      address: addrUnverified && cityText && !districtId ? clean(`${address}, ${cityText}`, 250) : address,
       provinceId,
       districtId,
       communeId,
       provinceName: clean(input.province_name, 80),
       districtName: clean(input.district_name, 80),
       communeName: clean(input.commune_name, 80),
+      addrUnverified: addrUnverified && !(provinceId && districtId && communeId),
+      cityText,
       packs,
       utm,
       pageUrl: clean(input.page_url, 1000),
@@ -85,6 +95,8 @@ export function buildPancakeOrder(v, { abandoned = false } = {}) {
 
   const noteLines = [
     v.test ? "TEST ORDER (Netlify setup check) - HUWAG I-SHIP, i-cancel/delete" : "",
+    !abandoned && v.addrUnverified ? "⚠ I-CONFIRM ANG CITY/BARANGAY SA TAWAG: hindi napili sa listahan ng customer." : "",
+    v.cityText && !(v.provinceId && v.districtId) ? `city na tinype: ${v.cityText}` : "",
     abandoned ? "TAWAGAN AGAD - ABANDONED FORM: hindi natapos ang order sa landing page. I-call back para ma-confirm." : "",
     v.address ? `address: ${v.address}` : "",
     chosen.length ? `packs: [${chosen.map((p) => p.label).join(", ")}]` : "",
