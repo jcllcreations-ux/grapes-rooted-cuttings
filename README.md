@@ -18,7 +18,7 @@ Packs and prices are set on the server in `netlify/lib/config.mjs` (5pcs ₱498 
 
 ## Netlify setup
 
-1. Netlify: **Add new site**, **Import an existing project**, **GitHub**, pick `grapes-lp`. Leave build settings as they are.
+1. Netlify: **Add new site**, **Import an existing project**, **GitHub**, pick `grapes-rooted-cuttings`. Leave build settings as they are.
 2. **Site configuration**, **Environment variables**. Type secret values yourself; never put them in this repo:
 
 | Variable | Required | Value |
