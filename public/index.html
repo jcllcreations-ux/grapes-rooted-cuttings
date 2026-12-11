@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://content.pancake.vn/1/s844x846/fwebp80/e5/61/b7/85/4a77fc9ec572f7b54944b191fcf38fc89c15adeca60ff5261ef78296.jpeg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%87%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://content.pancake.vn">
-  <link rel="preload" as="image" href="/media/hero-c14.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="/media/hero-g.jpg" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/marcellus-400.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/outfit.woff2" crossorigin>
   <style>
@@ -50,8 +50,9 @@
 
     /* Hero */
     .hero { position: relative; min-height: 100svh; min-height: max(680px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 22px 30px; }
-    .hero > .bgv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b2a21 url("/media/hero-c14.jpg") center / cover; }
+    .hero > .bgv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b2a21 url("/media/hero-g.jpg") center / cover; }
     .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,15,.25) 0%, rgba(4,19,15,.3) 30%, rgba(4,19,15,.9) 64%, var(--bg) 100%); }
+    .auto::-webkit-media-controls-start-playback-button, .auto::-webkit-media-controls-overlay-play-button,
     .bgv::-webkit-media-controls, .bgv::-webkit-media-controls-start-playback-button, .bgv::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
     .hero > *:not(.bgv) { position: relative; z-index: 1; }
     .hero .brand { position: absolute; top: 58px; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-size: 18px; letter-spacing: .04em; }
@@ -95,10 +96,10 @@
     .benefit { padding-top: 64px; }
     .benefit .num { font-family: var(--display); font-size: 15px; color: var(--mint-2); letter-spacing: .1em; margin-bottom: 8px; }
     .benefit h2 { margin-bottom: 18px; }
-    .media { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: #000; cursor: pointer; }
+    .media { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: #000; }
     .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
     .media .play { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.6); color: #fff; background: rgba(4,19,15,.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 999px; padding: 6px 16px 6px 6px; font: 600 14px var(--body); cursor: pointer; }
-    .media .play::before { content: ""; width: 30px; height: 30px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%2304130f'/%3E%3C/svg%3E") center / 22px no-repeat; }
+    .media .play-unused::before { content: ""; width: 30px; height: 30px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%2304130f'/%3E%3C/svg%3E") center / 22px no-repeat; }
     .media.playing .play { display: none; }
     .benefit p { margin-top: 18px; color: var(--muted); font-size: 17px; }
     .benefit p b { color: #fff; font-weight: 600; }
@@ -304,7 +305,7 @@
 
   <!-- Hero -->
   <header class="hero" id="top">
-    <video class="bgv" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="/media/hero-c14.jpg" aria-hidden="true"><source src="/media/hero-c14.mp4" type="video/mp4"></video>
+    <video class="bgv" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="/media/hero-g.jpg" aria-hidden="true"><source src="/media/hero-g.mp4" type="video/mp4"></video>
     <div class="scarcity" role="note"><span class="pulse"></span><span><b>Limitado ang rooted cuttings bawat batch.</b> Order na habang may stock!</span></div>
     <div class="brand">Red CardiGrapes <span>COD Nationwide</span></div>
     <p class="rooted"><img src="https://content.pancake.vn/1/fwebp80/1b/26/0b/b6/6fd2a747a9a2ce397f242f3bcce190adabb7079cf34910e10b378c84-w:433-h:577-l:169214-t:image/png.png" alt="" width="40" height="40"><span><b>Rooted na, may ugat na</b><small>Red Cardinal cuttings · ready to plant</small></span></p>
@@ -346,21 +347,21 @@
   <section class="benefit reveal">
     <p class="num">01 / 05</p>
     <h2>Unlimited na Supply, <span class="accent">Malaking Matitipid</span></h2>
-    <div class="media" data-src="https://content.pancake.vn/web-media/66/a9/13/ef/b7c35c6de0f744608786106bc1fea442522afbbda0ed49ccb28c4428.mp4" style="aspect-ratio:402/489"><img src="https://content.pancake.vn/1/s808x982/fwebp80/72/0e/6c/22/4cf6636df8553ad089bbbd70c26bef980531a8543775a3bf978c0a4d.jpeg" alt="Ubas na namumunga sa puno" width="402" height="489" loading="lazy"><button class="play" type="button">Panoorin</button></div>
+    <div class="media" style="aspect-ratio:4/5"><video class="auto" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="/media/b1.jpg" data-src="/media/b1.mp4" aria-label="Ubas na namumunga sa puno"></video></div>
     <p>Sa pagtatanim ng iyong sariling ubas, hindi mo na kailangan bumili pa sa merkado. <b>Malaki ang matitipid sa iyong budget.</b></p>
   </section>
 
   <section class="benefit reveal">
     <p class="num">02 / 05</p>
     <h2>Mapagkukunan ng <span class="accent">Antioxidants</span></h2>
-    <div class="media" data-src="https://content.pancake.vn/web-media/8b/a2/e5/24/7a93aa0d7784de598a7a04be53c486416c23687f9ce6b26c0db0bc8f.mp4" style="aspect-ratio:402/484"><img src="https://content.pancake.vn/1/s808x972/fwebp80/0b/f9/b0/19/d8098ff3d7923585f661909f446e1108d723ff94deb9e33638da7686.jpeg" alt="Bunga ng ubas" width="402" height="484" loading="lazy"><button class="play" type="button">Panoorin</button></div>
+    <div class="media" style="aspect-ratio:540/648"><video class="auto" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="/media/b2.jpg" data-src="/media/b2.mp4" aria-label="Bunga ng ubas"></video></div>
     <p>Ang ubas ay mayaman sa mga <b>antioxidant na nagbibigay-proteksiyon sa katawan</b> laban sa mga malalang sakit. Ang <b>resveratrol, isang uri ng antioxidant na matatagpuan sa ubas</b>, ay kilala rin sa pagtutok sa mga selulang nagdudulot ng pamumuo ng kanser.</p>
   </section>
 
   <section class="benefit reveal">
     <p class="num">03 / 05</p>
     <h2>Daily Bowl of Grapes <span class="accent">Adds 5 Years to Your Life</span></h2>
-    <div class="media" data-src="https://content.pancake.vn/web-media/c3/29/3a/0d/5168461c7341da2bbfe44ecdb29711998689237b08fb725e8c039b30.mp4" style="aspect-ratio:405/600"><img src="https://content.pancake.vn/1/s814x1486/fwebp80/08/e5/75/a0/877e2cb89aa8a4e45611fce853e9d53e3b07fbdf1cb2c33013436c36.jpeg" alt="Ani ng ubas" width="405" height="741" loading="lazy"><button class="play" type="button">Panoorin</button></div>
+    <div class="media" style="aspect-ratio:405/600"><video class="auto" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="/media/b3.jpg" data-src="/media/b3.mp4" aria-label="Ani ng ubas"></video></div>
     <p>Ang ubas ay <b>mayaman sa bitamina at mineral</b> na makakatulong sa pangangailangan ng iyong katawan. Naglalaman ito ng <b>vitamin C, K, at B-complex, pati na rin ang mga mineral tulad ng potassium at manganese.</b></p>
     <a class="btn btn-mint" href="#order">Order Now</a>
   </section>
@@ -368,7 +369,7 @@
   <section class="benefit reveal">
     <p class="num">04 / 05</p>
     <h2>Napagandang Halaman <span class="accent">sa Bakuran</span></h2>
-    <div class="media" data-src="https://content.pancake.vn/web-media/12/a5/17/29/0e91e7b46e15741c206ec5c5032a7b43ce054f71c3c1198cbd4b6cf7.mp4" style="aspect-ratio:397/476"><img src="https://content.pancake.vn/1/s799x957/fwebp80/c4/78/00/d8/f32ccbc1e84aaf91000d331c824da8cc27e8268211fa785a7fe536fe.jpeg" alt="Ubasan sa bakuran" width="397" height="476" loading="lazy"><button class="play" type="button">Panoorin</button></div>
+    <div class="media" style="aspect-ratio:540/648"><video class="auto" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="/media/b4.jpg" data-src="/media/b4.mp4" aria-label="Ubasan sa bakuran"></video></div>
     <p>Nagbibigay ang ubas ng magandang <b>tanawin sa iyong hardin, at naa-attract nito ang mga ibon at mga tao</b>. Maari mo silang ilagay sa pader, pambalot sa trellis, o gawing espesyal na bahagi ng iyong hardin.</p>
   </section>
 
@@ -594,21 +595,26 @@
     });
     document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) go(); });
   })();
-  // Videos: show the photo first; load and play the video only when tapped,
-  // so the page opens fast on mobile data.
-  function playIn(box, src) {
-    if (box.classList.contains("playing")) return;
-    var img = box.querySelector("img");
-    var v = document.createElement("video");
-    v.src = src; v.poster = img.currentSrc || img.src; v.controls = true; v.playsInline = true; v.autoplay = true;
-    v.setAttribute("playsinline", "");
-    img.replaceWith(v);
-    box.classList.add("playing");
-    v.play().catch(function () {});
-  }
-  document.querySelectorAll(".media[data-src]").forEach(function (box) {
-    box.addEventListener("click", function () { playIn(box, box.dataset.src); });
-  });
+  // Page videos: load and play (muted, looping) while on screen, pause when scrolled away.
+  (function () {
+    var vids = document.querySelectorAll("video.auto");
+    var play = function (v) {
+      if (!v.src) { v.src = v.dataset.src; }
+      v.muted = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    };
+    if (!("IntersectionObserver" in window)) { vids.forEach(play); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) play(e.target); else if (!e.target.paused) e.target.pause();
+      });
+    }, { threshold: 0.35 });
+    vids.forEach(function (v) { io.observe(v); });
+    // Some phones block autoplay until the first touch: retry the visible ones then.
+    window.addEventListener("touchstart", function () {
+      vids.forEach(function (v) { var r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && v.paused) play(v); });
+    }, { passive: true, once: true });
+  })();
   // The chosen pack gets a green outline (works on phones without :has support).
   document.querySelectorAll(".pack input").forEach(function (c) {
     c.addEventListener("change", function () {
