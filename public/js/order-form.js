@@ -20,6 +20,13 @@
   const cookie = (n) => (document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")) || [])[1] || "";
   const fbc = () => cookie("_fbc") || (params.get("fbclid") ? `fb.1.${Date.now()}.${params.get("fbclid")}` : "");
   const track = (name, data, opts) => window.fbq && window.fbq("track", name, data || {}, opts || {});
+  // Form-step events, so Meta shows where people stop filling the form.
+  const stepSent = {};
+  const trackStep = (name, data) => {
+    if (stepSent[name]) return;
+    stepSent[name] = true;
+    if (window.fbq) window.fbq("trackCustom", name, data || {});
+  };
 
   // Accepts 9XX XXX XXXX, 09XX..., 639XX... or +639XX...; returns 09XXXXXXXXX or "".
   const normPhone = (v) => {
@@ -63,6 +70,8 @@
     load("district", `&province_id=${encodeURIComponent(sel.province.value)}`, sel.district, "City / Municipality");
   });
   sel.district.addEventListener("change", () => {
+    trackStep("CitySelected", { province: label(sel.province) });
+    updateSummary();
     load(
       "commune",
       `&province_id=${encodeURIComponent(sel.province.value)}&district_id=${encodeURIComponent(sel.district.value)}`,
@@ -140,6 +149,8 @@
     cityInput.removeAttribute("aria-invalid");
     load("commune", `&province_id=${encodeURIComponent(r.pid)}&district_id=${encodeURIComponent(r.did)}`, sel.commune, "Piliin ang barangay");
     cityInput.blur();
+    trackStep("CitySelected", { province: r.pn });
+    updateSummary();
   }
   if (cityInput) {
     cityInput.addEventListener("focus", loadCities);
@@ -191,7 +202,34 @@
   // One switch to go back to the old 3 dropdowns: set data-addr="dropdowns" on the form.
   if (form.dataset.addr === "dropdowns" && manualBtn) manualBtn.click();
 
-  // Running total of the ticked packs, shown on the button.
+  sel.commune.addEventListener("change", () => trackStep("BarangaySelected", {}));
+
+  // Rough delivery time by region, for the order summary.
+  const MINDANAO = /zamboanga|bukidnon|camiguin|lanao|misamis|davao|cotabato|sarangani|sultan kudarat|agusan|surigao|dinagat|basilan|sulu|tawi|maguindanao|compostela|cotabato/;
+  const VISAYAS = /aklan|antique|capiz|guimaras|iloilo|negros|bohol|cebu|siquijor|biliran|leyte|samar/;
+  const METRO = /metro manila|ncr|national capital|manila|kalakhang maynila/;
+  function eta(province) {
+    const p = fold(province);
+    if (!p) return "";
+    if (MINDANAO.test(p)) return "Mindanao: mga 5–8 araw";
+    if (VISAYAS.test(p)) return "Visayas: mga 4–7 araw";
+    if (METRO.test(p)) return "Metro Manila: mga 2–4 araw";
+    return "Luzon: mga 3–5 araw";
+  }
+  const summary = document.getElementById("order-summary");
+  function updateSummary() {
+    if (!summary) return;
+    const t = total();
+    const pk = form.querySelector('input[name="packs"]:checked');
+    const prov = label(sel.province);
+    if (!t || !sel.district.value) { summary.hidden = true; return; }
+    document.getElementById("sum-total").textContent = "₱" + t.toLocaleString("en-PH");
+    document.getElementById("sum-pack").textContent = pk ? pk.dataset.name.replace(/\s*\(.*\)/, "") : "";
+    document.getElementById("sum-eta").textContent = "Delivery sa " + eta(prov);
+    summary.hidden = false;
+  }
+
+  // Running total of the chosen pack, shown on the button.
   const total = () => [...form.querySelectorAll('input[name="packs"]:checked')].reduce((s, c) => s + Number(c.dataset.price || 0), 0);
   const btnPrice = document.getElementById("btn-price");
   form.addEventListener("change", (e) => {
@@ -200,6 +238,9 @@
     if (btnPrice) btnPrice.textContent = t ? " · ₱" + t.toLocaleString("en-PH") : "";
     const slot = form.querySelector('[data-error-for="packs"]');
     if (slot && t) slot.textContent = "";
+    trackStep("PackSelected", { currency: "PHP", value: t, content_ids: [e.target.value] });
+    stepSent.PackSelected = false; // a changed pack is worth knowing too
+    updateSummary();
   });
 
   const label = (s) => (s.selectedIndex > 0 ? s.options[s.selectedIndex].text : "");
@@ -326,7 +367,7 @@
     if (!p.district_id || !p.province_id) e.district_id = "I-type ang city o bayan mo at piliin sa listahan.";
     if (!p.commune_id) e.commune_id = "Piliin ang barangay.";
     if (p.address.trim().length < 4) e.address = "Ilagay ang house no., street at landmark.";
-    if (!p.packs.length) e.packs = "Pumili ng pack (5, 15, 20, 25 o 35 pcs).";
+    if (!p.packs.length) e.packs = "Pumili ng isang pack (5, 15, 20, 25 o 35 pcs).";
     return e;
   }
 

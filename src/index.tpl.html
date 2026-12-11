@@ -57,6 +57,10 @@
     .scarcity b { font-weight: 700; }
     .scarcity .pulse { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite; }
     @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 70% { box-shadow: 0 0 0 9px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+    .rooted { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 5px 14px 5px 5px; border-radius: 999px; background: rgba(4,19,15,.6); border: 1px solid rgba(91,183,132,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .rooted img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center bottom; background: #fff; }
+    .rooted b { display: block; color: var(--mint-2); font-size: 15px; font-weight: 700; line-height: 1.15; }
+    .rooted small { color: #d3e2da; font-size: 12px; }
     .hero h1 { font-size: 37px; margin-bottom: 14px; }
     .hero p.sub { color: #d3e2da; font-size: 16.5px; margin-bottom: 22px; }
     .hero .actions { display: flex; gap: 10px; }
@@ -77,6 +81,7 @@
     .price s { color: var(--muted); font-size: 17px; }
     .price b { font-family: var(--display); font-weight: 400; font-size: 46px; color: #fff; line-height: 1; }
     .price span { color: var(--muted); }
+    .allin { text-align: center; color: var(--muted); font-size: 14px; margin: -6px 0 14px; }
     .stock { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
     .stock .row { display: flex; justify-content: space-between; margin-bottom: 6px; }
     .stock .row b { color: var(--gold); font-weight: 600; }
@@ -140,15 +145,19 @@
     .packs { display: grid; gap: 10px; margin: 6px 0 4px; }
     .pack { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 12px; padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: rgba(255,255,255,.03); cursor: pointer; transition: border-color .15s, background .15s; }
     .pack input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .pack .box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid rgba(255,255,255,.4); display: grid; place-items: center; }
+    .pack .box { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); display: grid; place-items: center; }
     .pack input:checked ~ .box { background: var(--mint); border-color: var(--mint); }
-    .pack input:checked ~ .box::after { content: "✓"; color: #04130f; font-weight: 700; font-size: 14px; }
+    .pack input:checked ~ .box::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #04130f; }
     .pack input:focus-visible ~ .box { box-shadow: 0 0 0 3px rgba(91,183,132,.35); }
     .pack.on { border-color: var(--mint); background: rgba(91,183,132,.12); }
     .pack .t b { display: block; font-size: 16px; font-weight: 600; color: #fff; }
     .pack .t small { color: var(--muted); font-size: 13px; }
     .pack .p { font-family: var(--display); font-size: 22px; color: #fff; }
     .pack .tag { position: absolute; top: -9px; right: 14px; background: var(--gold); color: #1d1503; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; }
+    .summary { margin: 18px 0 0; border: 1px dashed rgba(91,183,132,.6); border-radius: 16px; padding: 12px 14px; background: rgba(91,183,132,.08); font-size: 14px; color: var(--muted); }
+    .summary .row { display: flex; justify-content: space-between; gap: 10px; }
+    .summary .row + .row { margin-top: 4px; }
+    .summary b { font-family: var(--display); font-weight: 400; font-size: 24px; color: #fff; }
     .cod { text-align: center; color: var(--muted); font-size: 14px; margin: 16px 0 12px; }
     .finish { width: 100%; font-size: 17px; padding: 18px; letter-spacing: .04em; }
     .finish[disabled] { opacity: .7; }
@@ -229,16 +238,16 @@
   <!-- Hero -->
   <header class="hero" id="top">
     <video class="bgv" autoplay muted loop playsinline preload="auto" poster="/media/hero-poster.jpg" aria-hidden="true"><source src="/media/hero.mp4" type="video/mp4"></video>
-    <div class="scarcity" role="note"><span class="pulse"></span><span><b>652 bundles na lang</b> ang natitira sa 1,250, order na bago maubos!</span></div>
+    <div class="scarcity" role="note"><span class="pulse"></span><span><b>Limitado ang rooted cuttings bawat batch.</b> Order na habang may stock!</span></div>
     <div class="brand">Red CardiGrapes <span>COD Nationwide</span></div>
-    <p class="eyebrow">Rooted Red Cardinal cuttings</p>
+    <p class="rooted"><img src="{{cuttings}}" alt="" width="40" height="40"><span><b>Rooted na, may ugat na</b><small>Red Cardinal cuttings · ready to plant</small></span></p>
     <h1>Sekreto sa Tamang Pagtatanim ng Ubas, <span class="accent">Ibabahagi Namin Sa'yo</span></h1>
     <p class="sub">Let's grow your own grapes plant at your comfort home. Rooted na at ready to plant, may kasama pang libreng planting guide, soil mix at seedling bags.</p>
     <div class="actions">
       <a class="btn btn-mint" href="#order">Order Now · Cash on Delivery</a>
     </div>
     <div class="trust">
-      <div><b>Rooted</b>ready to plant</div>
+      <div><b>May ugat</b>rooted na, itanim agad</div>
       <div><b>COD</b>bayad pagdating</div>
       <div><b>Free</b>planting guide</div>
     </div>
@@ -260,12 +269,9 @@
         <figure><img src="{{soil}}" alt="" width="72" height="72">Complete<br>Soil Mix</figure>
         <figure><img src="{{bags}}" alt="" width="72" height="72" style="object-fit:contain;padding:6px">Seedling<br>Bags</figure>
       </div>
-      <div class="price"><s>₱999</s><b>₱399</b><span>/ 5pcs</span></div>
+      <div class="price"><s>₱999</s><b>₱498</b><span>/ 5pcs</span></div>
+      <p class="allin">All-in na, kasama ang shipping. Bayad pagdating (COD).</p>
       <a class="btn btn-mint btn-block" href="#order">Order Now · Cash on Delivery</a>
-      <div class="stock">
-        <div class="row"><span>Natitirang bundles</span><b>652 / 1,250</b></div>
-        <div class="meter"><span></span></div>
-      </div>
     </div>
   </section>
 
@@ -340,7 +346,7 @@
     <div class="center">
       <p class="eyebrow">Cash on delivery</p>
       <h2>Order Na, <span class="accent">Bayad Pagdating</span></h2>
-      <p class="selling">🔥 <span>Selling out: <b>652 / 1,250</b> bundles na lang</span></p>
+      <p class="selling">📞 <span>Tatawagan ka namin para i-confirm bago ipadala</span></p>
     </div>
     <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit. Tatawagan ka namin para i-confirm.</p>
     <div class="form-card">
@@ -379,18 +385,22 @@
           <div class="field-error" data-error-for="address"></div>
         </div>
 
-        <span class="lbl" style="margin-top:20px">Pumili ng pack</span>
+        <span class="lbl" style="margin-top:20px">Pumili ng isang pack</span>
         <div class="packs" role="group" aria-label="Pumili ng pack">
-          <label class="pack"><input type="checkbox" name="packs" value="p5" data-price="498" data-name="5pcs (₱498)"><span class="box"></span><span class="t"><b>5 pcs</b><small>₱399 + ₱49 shipping</small></span><span class="p">₱498</span></label>
-          <label class="pack"><input type="checkbox" name="packs" value="p15" data-price="698" data-name="15pcs (₱698)"><span class="box"></span><span class="t"><b>15 pcs</b><small>Free shipping</small></span><span class="p">₱698</span></label>
-          <label class="pack"><input type="checkbox" name="packs" value="p20" data-price="699" data-name="20pcs (₱699)"><span class="tag">Hot · +₱1 deal</span><span class="box"></span><span class="t"><b>20 pcs</b><small>Free shipping · dagdag ₱1 lang</small></span><span class="p">₱699</span></label>
-          <label class="pack"><input type="checkbox" name="packs" value="p25" data-price="898" data-name="25pcs (₱898)"><span class="box"></span><span class="t"><b>25 pcs</b><small>Free shipping</small></span><span class="p">₱898</span></label>
-          <label class="pack"><input type="checkbox" name="packs" value="p35" data-price="998" data-name="35pcs (₱998)"><span class="box"></span><span class="t"><b>35 pcs</b><small>Free shipping</small></span><span class="p">₱998</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p5" data-price="498" data-name="5pcs (₱498)"><span class="box"></span><span class="t"><b>5 pcs</b><small>₱449 + ₱49 shipping, all-in COD</small></span><span class="p">₱498</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p15" data-price="698" data-name="15pcs (₱698)"><span class="box"></span><span class="t"><b>15 pcs</b><small>Free shipping</small></span><span class="p">₱698</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p20" data-price="699" data-name="20pcs (₱699)"><span class="tag">Pinakasulit</span><span class="box"></span><span class="t"><b>20 pcs</b><small>Free shipping · ₱1 lang ang dagdag sa 15 pcs</small></span><span class="p">₱699</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p25" data-price="898" data-name="25pcs (₱898)"><span class="box"></span><span class="t"><b>25 pcs</b><small>Free shipping</small></span><span class="p">₱898</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p35" data-price="998" data-name="35pcs (₱998)"><span class="box"></span><span class="t"><b>35 pcs</b><small>Free shipping</small></span><span class="p">₱998</span></label>
         </div>
         <div class="field-error" data-error-for="packs"></div>
 
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
 
+        <div class="summary" id="order-summary" hidden>
+          <div class="row"><span>Ihanda pagdating</span><b id="sum-total"></b></div>
+          <div class="row"><span id="sum-pack"></span><span id="sum-eta"></span></div>
+        </div>
         <p class="cod">✅ Cash on Delivery: bayad pagdating ng order</p>
         <button class="btn btn-mint finish" type="submit">FINISH ORDER NOW<span id="btn-price"></span></button>
         <p data-form-status role="alert"></p>
@@ -408,7 +418,7 @@
     <p class="eyebrow">Sales policy</p>
     <h2>Bakit Sa <span class="accent">Amin Bumili</span></h2>
     <div class="policy">
-      <div><img src="{{g1}}" alt="" width="58" height="58" loading="lazy"><b>Free Delivery</b><span>Free nationwide delivery for 2 units or more</span></div>
+      <div><img src="{{g1}}" alt="" width="58" height="58" loading="lazy"><b>Free Shipping</b><span>Free shipping sa 15 pcs pataas</span></div>
       <div><img src="{{g2}}" alt="" width="58" height="58" loading="lazy"><b>Customer Service</b><span>24/7 customer care</span></div>
       <div><img src="{{g3}}" alt="" width="58" height="58" loading="lazy"><b>Warranty</b><span>The quality is as advertised</span></div>
       <div><img src="{{g4}}" alt="" width="58" height="58" loading="lazy"><b>High Quality</b><span>Good product</span></div>
@@ -421,21 +431,21 @@
     <h2>Sabi ng Aming <span class="accent">mga Customer</span></h2>
     <div class="reviews">
       <article class="review">
-        <div class="who"><img class="av" src="{{a1}}" alt="" width="48" height="48" loading="lazy"><div><b>Maria Endaya</b><small>San Pablo City · March 23, 2023</small></div></div>
+        <div class="who"><img class="av" src="{{a1}}" alt="" width="48" height="48" loading="lazy"><div><b>Maria Endaya</b><small>San Pablo City</small></div></div>
         <div class="stars">★★★★★</div>
         <p>Salamat po super fresh at ready to plant n po ito excited n po ako maitanim ito. next year harvest na!</p>
         <img class="shot" src="{{rp1}}" alt="Larawan ng customer" width="400" height="240" loading="lazy">
         <div class="meta">👍 19 likes</div>
       </article>
       <article class="review">
-        <div class="who"><img class="av" src="{{a2}}" alt="" width="48" height="48" loading="lazy"><div><b>Hermilda Samson</b><small>Cebu City · March 3, 2023</small></div></div>
+        <div class="who"><img class="av" src="{{a2}}" alt="" width="48" height="48" loading="lazy"><div><b>Hermilda Samson</b><small>Cebu City</small></div></div>
         <div class="stars">★★★★★</div>
         <p>Satisfied customer here... hindi ko na napicturan ung iba. 3rd order na po ito.</p>
         <img class="shot" src="{{rp2}}" alt="Larawan ng customer" width="400" height="240" loading="lazy">
         <div class="meta">👍 10 likes</div>
       </article>
       <article class="review">
-        <div class="who"><img class="av" src="{{a3}}" alt="" width="48" height="48" loading="lazy"><div><b>Catherine Arabejo</b><small>Bacolod City · March 3, 2023</small></div></div>
+        <div class="who"><img class="av" src="{{a3}}" alt="" width="48" height="48" loading="lazy"><div><b>Catherine Arabejo</b><small>Bacolod City</small></div></div>
         <div class="stars">★★★★★</div>
         <p>Very fast delivery and thank you for the freebies.</p>
         <img class="shot" src="{{rp3}}" alt="Larawan ng customer" width="400" height="240" loading="lazy">
@@ -447,7 +457,7 @@
       <div data-i="₱">Best Price</div>
       <div data-i="✓">Check Goods, Then Pay</div>
       <div data-i="⌂">Cash On Delivery</div>
-      <div data-i="➜">Free Shipping Nationwide</div>
+      <div data-i="➜">Free Shipping sa 15 pcs pataas</div>
     </div>
   </section>
 
@@ -486,7 +496,7 @@
   <div class="final reveal">
     <p class="eyebrow" style="justify-content:center">Simulan na</p>
     <h2>Itanim Na ang <span class="accent">Sarili Mong Ubas</span></h2>
-    <p>5 pcs rooted cuttings sa ₱399, may libreng bonus, bayad pagdating.</p>
+    <p>5 pcs rooted cuttings sa ₱498 all-in, may libreng bonus, bayad pagdating.</p>
     <a class="btn btn-mint" href="#order">Order Now</a>
   </div>
 
@@ -501,7 +511,7 @@
   </footer>
 </div>
 
-<div class="sticky hide" id="sticky"><div class="in"><span>5 pcs<br><b>₱399</b></span><a class="btn btn-mint" href="#order">Order Now</a></div></div>
+<div class="sticky hide" id="sticky"><div class="in"><span>5 pcs, all-in<br><b>₱498</b></span><a class="btn btn-mint" href="#order">Order Now</a></div></div>
 
 <script>
   // Videos: show the photo first; load and play the video only when tapped,
@@ -519,9 +529,11 @@
   document.querySelectorAll(".media[data-src]").forEach(function (box) {
     box.addEventListener("click", function () { playIn(box, box.dataset.src); });
   });
-  // Ticked packs get a green outline (works on phones without :has support).
+  // The chosen pack gets a green outline (works on phones without :has support).
   document.querySelectorAll(".pack input").forEach(function (c) {
-    c.addEventListener("change", function () { c.closest(".pack").classList.toggle("on", c.checked); });
+    c.addEventListener("change", function () {
+      document.querySelectorAll(".pack input").forEach(function (o) { o.closest(".pack").classList.toggle("on", o.checked); });
+    });
   });
   // Reveal sections as they scroll into view.
   (function () {

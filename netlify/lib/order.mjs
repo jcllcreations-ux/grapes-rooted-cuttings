@@ -85,7 +85,7 @@ export function buildPancakeOrder(v, { abandoned = false } = {}) {
 
   const noteLines = [
     v.test ? "TEST ORDER (Netlify setup check) - HUWAG I-SHIP, i-cancel/delete" : "",
-    abandoned ? "ABANDONED FORM: customer did not submit. Call to follow up." : "",
+    abandoned ? "TAWAGAN AGAD - ABANDONED FORM: hindi natapos ang order sa landing page. I-call back para ma-confirm." : "",
     v.address ? `address: ${v.address}` : "",
     chosen.length ? `packs: [${chosen.map((p) => p.label).join(", ")}]` : "",
     abandoned && chosen.length ? `(napili pero hindi na-submit, total PHP ${chosen.reduce((s, p) => s + p.price, 0)})` : "",
