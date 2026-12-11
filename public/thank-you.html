@@ -74,15 +74,19 @@
       var key = "gr_purchase_" + (eid || oid);
       if (!demo && q.get("test") !== "1" && q.get("dup") !== "1" && v && eid && !sessionStorage.getItem(key)) {
         sessionStorage.setItem(key, "1");
-        window.__purchase = { value: v, eventID: eid };
+        window.__purchase = { value: v, eventID: eid, oid: oid };
       }
     })();
   </script>
   <script src="/js/pixel.js" defer></script>
+  <script src="/js/ga.js" defer></script>
   <script>
     window.addEventListener("load", function () {
       if (window.__purchase && window.fbq) {
         fbq("track", "Purchase", { currency: "PHP", value: window.__purchase.value, content_type: "product" }, { eventID: window.__purchase.eventID });
+      }
+      if (window.__purchase && window.gaEvent) {
+        gaEvent("purchase", { transaction_id: String(window.__purchase.oid || window.__purchase.eventID), value: Number(window.__purchase.value), currency: "PHP" });
       }
     });
   </script>

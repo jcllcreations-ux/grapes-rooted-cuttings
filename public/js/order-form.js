@@ -19,13 +19,18 @@
 
   const cookie = (n) => (document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")) || [])[1] || "";
   const fbc = () => cookie("_fbc") || (params.get("fbclid") ? `fb.1.${Date.now()}.${params.get("fbclid")}` : "");
-  const track = (name, data, opts) => window.fbq && window.fbq("track", name, data || {}, opts || {});
+  const GA_NAME = { InitiateCheckout: "form_start" };
+  const track = (name, data, opts) => {
+    if (window.gaEvent && GA_NAME[name]) window.gaEvent(GA_NAME[name], data || {});
+    return window.fbq && window.fbq("track", name, data || {}, opts || {});
+  };
   // Form-step events, so Meta shows where people stop filling the form.
   const stepSent = {};
   const trackStep = (name, data) => {
     if (stepSent[name]) return;
     stepSent[name] = true;
     if (window.fbq) window.fbq("trackCustom", name, data || {});
+    if (window.gaEvent) window.gaEvent("form_step", { step: name });
   };
 
   // Accepts 9XX XXX XXXX, 09XX..., 639XX... or +639XX...; returns 09XXXXXXXXX or "".
