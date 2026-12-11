@@ -305,8 +305,13 @@
     .compare .bad li::before { content: "✕ "; color: #c0392b; font-weight: 700; }
     .compare .good { background: var(--forest); color: #fff; }
     .compare .good li::before { content: "✓ "; color: var(--leaf); font-weight: 700; }
-    .objs { display: grid; gap: 10px; margin-top: 20px; }
-    .obj { display: grid; grid-template-columns: 40px 1fr; gap: 12px; background: #fff; border-radius: 18px; padding: 14px; box-shadow: 0 6px 18px rgba(38,51,34,.07); }
+    .objs { display: grid; gap: 14px; margin-top: 20px; }
+    .obj { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 18px rgba(38,51,34,.07); }
+    .obj .ph { display: grid; }
+    .obj .ph.two { grid-template-columns: 1fr 1fr; gap: 2px; }
+    .obj .ph img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    .obj .ph.two img { aspect-ratio: 4/5; }
+    .obj .bd { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px; }
     .obj i { font-style: normal; font-size: 22px; width: 40px; height: 40px; border-radius: 50%; background: var(--pale); display: grid; place-items: center; }
     .obj b { display: block; font-size: 16px; margin-bottom: 3px; color: var(--deep); }
     .obj p { color: var(--muted); font-size: 14.5px; }
@@ -370,14 +375,15 @@
   <!-- Objections -->
   <section class="reveal">
     <p class="eyebrow">Sagot sa tanong mo</p>
-    <h2>Gusto Mo Pero <span class="accent">Nag-aalinlangan Ka Pa?</span></h2>
+    <h2>Gustong Magtanim ng Ubas Pero <span class="accent">Nag-aalinlangan Ka Pa?</span></h2>
     <div class="objs">
-      <div class="obj"><i>🌱</i><div><b>"Baka hindi mabuhay."</b><p>May ugat na ito, kaya lampas na sa pinakamahirap na stage. Pagkatanim, tuloy-tuloy ang paglaki basta tama ang dilig at araw.</p></div></div>
-      <div class="obj"><i>🍇</i><div><b>"Baka hindi mamunga."</b><p>Galing ito sa sanga ng namumungang Red Cardinal na puno. Sa tamang araw, pruning at alaga, kaya rin nitong mamunga gaya ng pinanggalingan.</p></div></div>
-      <div class="obj"><i>☀️</i><div><b>"Baka hindi bagay sa klima natin."</b><p>May mga ubasan na sa iba't ibang lugar sa Pilipinas. Kailangan lang ng buong araw, lupang hindi binabaha, at proteksyon sa sobrang ulan.</p></div></div>
-      <div class="obj"><i>✔️</i><div><b>"Baka iba ang variety."</b><p>Galing sa sanga, hindi sa buto, kaya kapareho ng pinagkunang puno ang variety na matatanggap mo.</p></div></div>
-      <div class="obj"><i>📘</i><div><b>"Hindi ako marunong magtanim."</b><p>May kasamang libreng planting guide, soil mix at seedling bags. Step-by-step mula pagtanim hanggang pag-aalaga, kahit first time mo.</p></div></div>
-      <div class="obj"><i>🏡</i><div><b>"Wala akong malaking lupa."</b><p>Puwede sa malaking paso o drum sa bakuran, basta may araw at akyatan na trellis o bakod.</p></div></div>
+      <div class="obj"><div class="ph two"><img src="/media/obj1.webp" alt="Rooted cutting na may ugat" loading="lazy" decoding="async"><img src="/media/obj9.webp" alt="Bundle ng rooted cuttings" loading="lazy" decoding="async"></div><div class="bd"><i>🌱</i><div><b>"Baka hindi mabuhay."</b><p>May ugat na ito, kaya lampas na sa pinakamahirap na stage. Pagkatanim, tuloy-tuloy ang paglaki basta tama ang dilig at araw.</p></div></div></div>
+      <div class="obj"><div class="ph"><img src="/media/obj2.webp" alt="Namumungang Red Cardinal grapes" loading="lazy" decoding="async"></div><div class="bd"><i>🍇</i><div><b>"Baka hindi mamunga."</b><p>Galing ito sa sanga ng namumungang Red Cardinal na puno. Sa tamang araw, pruning at alaga, kaya rin nitong mamunga gaya ng pinanggalingan.</p></div></div></div>
+      <div class="obj"><div class="ph"><img src="/media/obj3.webp" alt="Ubasan sa ilalim ng araw" loading="lazy" decoding="async"></div><div class="bd"><i>☀️</i><div><b>"Baka hindi bagay sa klima natin."</b><p>May mga ubasan na sa iba't ibang lugar sa Pilipinas. Kailangan lang ng buong araw, lupang hindi binabaha, at proteksyon sa sobrang ulan.</p></div></div></div>
+      <div class="obj"><div class="ph"><img src="/media/obj4.webp" alt="Red Cardinal grapes" loading="lazy" decoding="async"></div><div class="bd"><i>✔️</i><div><b>"Baka iba ang variety."</b><p>Galing sa sanga, hindi sa buto, kaya kapareho ng pinagkunang puno ang variety na matatanggap mo.</p></div></div></div>
+      <div class="obj"><div class="ph"><img src="/media/obj5.webp" alt="Pagtatanim ng rooted cutting sa paso" loading="lazy" decoding="async"></div><div class="bd"><i>📘</i><div><b>"Hindi ako marunong magtanim."</b><p>May kasamang libreng planting guide, soil mix at seedling bags. Step-by-step mula pagtanim hanggang pag-aalaga, kahit first time mo.</p></div></div></div>
+      <div class="obj"><div class="ph two"><img src="/media/obj6.webp" alt="Ubas sa paso na may trellis" loading="lazy" decoding="async"><img src="/media/obj7.webp" alt="Ubas sa trellis sa tabi ng pader" loading="lazy" decoding="async"></div><div class="bd"><i>🏡</i><div><b>"Wala akong malaking lupa."</b><p>Puwede sa malaking paso o sa tabi ng pader, basta may araw at akyatan na trellis o bakod.</p></div></div></div>
+      <div class="obj"><div class="ph"><img src="/media/obj8.webp" alt="Pagdidilig ng batang ubas" loading="lazy" decoding="async"></div><div class="bd"><i>💧</i><div><b>"Baka mahirap alagaan."</b><p>Diligan kapag tuyo na ang lupa, bigyan ng araw, at mag-pruning paminsan-minsan. Nasa planting guide ang lahat ng hakbang.</p></div></div></div>
     </div>
     <p class="eyebrow" style="margin-top:30px">Ganito namin ipinapadala</p>
     <div class="media" style="aspect-ratio:4/5"><video class="auto" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="/media/pack2.jpg" data-src="/media/pack.mp4" aria-label="Pag-empake ng rooted cuttings bago ipadala"></video></div>
