@@ -22,7 +22,7 @@ export const config = {
   products: {
     p5: {
       name: "BUY 5PCS - 498",
-      label: "BUY 5PCS - ₱399 + Shipping Fee (₱49) Shipping COD (₱498)",
+      label: "BUY 5PCS - ₱399 + Shipping Fee (₱99) Shipping COD (₱498)",
       productId: "e0ab817a-10fb-421d-80a2-c272fb86040d",
       variationId: "a17c0243-7799-4fd2-b263-859e2f39c83d",
       price: 498,
