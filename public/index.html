@@ -403,6 +403,16 @@
       .photos img { height: 300px; }
       .review .shot { height: 320px; }
     }
+    .carousel { position: relative; margin-top: 22px; }
+    .carousel .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 22px; background: #fff; box-shadow: 0 12px 30px rgba(38,51,34,.12); }
+    .carousel .track::-webkit-scrollbar { display: none; }
+    .carousel .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; display: grid; place-items: center; background: #fff; }
+    .carousel .slide img { width: 100%; height: auto; max-height: 82vh; object-fit: contain; }
+    .carousel .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(38,51,34,.85); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 4px; }
+    .carousel .prev { left: 8px; } .carousel .next { right: 8px; }
+    .carousel .dots { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+    .carousel .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; background: #c4d3ad; cursor: pointer; }
+    .carousel .dots button[aria-current="true"] { background: var(--forest); width: 28px; border-radius: 6px; }
   </style>
   <script>document.documentElement.className = "js";</script>
 </head>
@@ -535,13 +545,18 @@
   <section class="reveal">
     <p class="eyebrow">Mga totoong customer</p>
     <h2>Thank You For Your <span class="accent">Trust &amp; Support</span></h2>
-    <div class="photos">
-      <img src="https://content.pancake.vn/web-media/37/f2/49/82/05ea0f88a4b395e3e9b5fbe8e28e96a23377e2fa16c53ff4c1f3f1ed-w:417-h:616-l:34890-t:image/webp.webp" alt="Larawan ng customer" width="220" height="240" loading="lazy">
-      <img src="https://content.pancake.vn/1/fwebp80/f8/af/c4/7d/e121d04287d96933121a7914d869ed5c903bf8e5f5a8859de0366b33-w:415-h:608-l:54613-t:image/jpeg.jpg" alt="Larawan ng customer" width="220" height="240" loading="lazy">
-      <img src="https://content.pancake.vn/web-media/ef/ee/9b/79/855150898f3389adc8881fa4dbf5b47658a2b5ef613d12fc90f610ae-w:417-h:599-l:21300-t:image/webp.webp" alt="Larawan ng customer" width="220" height="240" loading="lazy">
-      <img src="https://content.pancake.vn/web-media/a8/b9/c8/f0/22014377a8fb511d64783189cb21abb853c06e238e52b4e4cc7038a9-w:417-h:720-l:23604-t:image/webp.webp" alt="Larawan ng customer" width="220" height="240" loading="lazy">
-      <img src="https://content.pancake.vn/web-media/90/cf/54/8e/bfab40812434dd234afee3efc3c365021de2ebb8db8f85394a4178ba-w:417-h:599-l:20030-t:image/webp.webp" alt="Larawan ng customer" width="220" height="240" loading="lazy">
-      <img src="https://content.pancake.vn/web-media/0e/11/a5/93/eb96abffe82c3e1ed8ac1588274f48b3ca1d3208a69f375305f6beab-w:417-h:434-l:20636-t:image/webp.webp" alt="Larawan ng customer" width="220" height="240" loading="lazy">
+    <div class="carousel" id="cust-carousel" aria-roledescription="carousel">
+      <div class="track">
+        <figure class="slide"><img src="/media/cust1.webp" alt="Mensahe at larawan ng customer 1" width="834" height="1232" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="/media/cust2.webp" alt="Mensahe at larawan ng customer 2" width="830" height="1216" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="/media/cust3.webp" alt="Mensahe at larawan ng customer 3" width="834" height="1198" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="/media/cust4.webp" alt="Mensahe at larawan ng customer 4" width="834" height="1440" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="/media/cust5.webp" alt="Mensahe at larawan ng customer 5" width="834" height="1198" loading="lazy" decoding="async"></figure>
+        <figure class="slide"><img src="/media/cust6.webp" alt="Mensahe at larawan ng customer 6" width="834" height="868" loading="lazy" decoding="async"></figure>
+      </div>
+      <button class="nav prev" type="button" aria-label="Nakaraan">‹</button>
+      <button class="nav next" type="button" aria-label="Susunod">›</button>
+      <div class="dots"></div>
     </div>
   </section>
 
@@ -754,6 +769,31 @@
     window.addEventListener("touchstart", function () {
       vids.forEach(function (v) { var r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && v.paused) play(v); });
     }, { passive: true, once: true });
+  })();
+  // Customer photo carousel: slow autoplay (6 s per slide) so people can read,
+  // swipe or tap arrows any time; stops auto-moving after the visitor touches it.
+  (function () {
+    var root = document.getElementById("cust-carousel");
+    if (!root) return;
+    var track = root.querySelector(".track"), slides = root.querySelectorAll(".slide"), dots = root.querySelector(".dots");
+    var i = 0, timer = null, userTouched = false, visible = false;
+    slides.forEach(function (_, k) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Larawan " + (k + 1));
+      b.addEventListener("click", function () { stop(); go(k); });
+      dots.appendChild(b);
+    });
+    function mark() { dots.querySelectorAll("button").forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); }); }
+    function go(k) { i = (k + slides.length) % slides.length; track.scrollTo({ left: track.clientWidth * i }); mark(); }
+    function start() { if (!timer && !userTouched && visible) timer = setInterval(function () { go(i + 1); }, 6000); }
+    function stop() { userTouched = true; clearInterval(timer); timer = null; }
+    root.querySelector(".prev").addEventListener("click", function () { stop(); go(i - 1); });
+    root.querySelector(".next").addEventListener("click", function () { stop(); go(i + 1); });
+    track.addEventListener("touchstart", stop, { passive: true });
+    track.addEventListener("scroll", function () { var k = Math.round(track.scrollLeft / track.clientWidth); if (k !== i) { i = k; mark(); } }, { passive: true });
+    mark();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); else { clearInterval(timer); timer = null; } }, { threshold: 0.4 }).observe(root);
+    } else { visible = true; start(); }
   })();
   // The chosen pack gets a green outline (works on phones without :has support).
   document.querySelectorAll(".pack input").forEach(function (c) {
