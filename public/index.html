@@ -403,6 +403,11 @@
       .photos img { height: 300px; }
       .review .shot { height: 320px; }
     }
+    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 9px 12px calc(9px); padding-top: calc(9px + env(safe-area-inset-top)); background: linear-gradient(90deg, #b8322b, #e0532f); color: #fff; font-size: 15.5px; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); transform: translateY(-110%); transition: transform .3s; }
+    .topbar.on { transform: none; }
+    .topbar b { font-weight: 700; }
+    .topbar .pulse { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite; }
+    .topbar .go { flex: none; background: #fff; color: #b8322b; font-weight: 700; border-radius: 999px; padding: 5px 12px; font-size: 14.5px; }
     .carousel { position: relative; margin-top: 22px; }
     .carousel .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 22px; background: #fff; box-shadow: 0 12px 30px rgba(38,51,34,.12); }
     .carousel .track::-webkit-scrollbar { display: none; }
@@ -747,6 +752,7 @@
   </footer>
 </div>
 
+<a class="topbar" id="topbar" href="#order"><span class="pulse"></span><span id="topbar-txt"><b>Limitado bawat batch.</b> Order na ngayon!</span><span class="go">Order ›</span></a>
 <div class="sticky hide" id="sticky"><div class="in"><span>5 pcs<br><b>₱399</b></span><a class="btn btn-mint" href="#order">Order Now</a></div></div>
 
 <script>
@@ -820,6 +826,14 @@
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
     els.forEach(function (e) { io.observe(e); });
+  })();
+  // Red top bar that stays while scrolling (after the hero), hidden on the order form.
+  (function () {
+    var bar = document.getElementById("topbar"), form = document.getElementById("order");
+    var formVisible = false, past = false;
+    var update = function () { bar.classList.toggle("on", past && !formVisible); };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { formVisible = e[0].isIntersecting; update(); }).observe(form);
+    window.addEventListener("scroll", function () { var p = scrollY > innerHeight * 0.8; if (p !== past) { past = p; update(); } }, { passive: true });
   })();
   // Floating Order bar: hidden at the top and while the order form is on screen.
   (function () {

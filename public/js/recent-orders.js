@@ -37,6 +37,14 @@
       if (n >= 5) txt += "<b>" + n + "</b> na ang umorder ngayong araw. ";
       if (d.stock_left > 0) txt += "<b>" + Number(d.stock_left).toLocaleString("en-PH") + " " + (d.stock_unit === "bundles" ? "bundles" : "pcs") + "</b> na lang ang natitira sa batch na ito. ";
       if (slot && txt) { slot.innerHTML = txt; slot.hidden = false; }
+      // Short text for the sticky top bar; "malapit nang maubos" only when stock is really low.
+      var top = document.getElementById("topbar-txt"), left = Number(d.stock_left) || 0;
+      if (top && left > 0) {
+        var unit = d.stock_unit === "bundles" ? "bundles" : "pcs", num = left.toLocaleString("en-PH");
+        top.innerHTML = d.stock_low
+          ? "<b>Malapit nang maubos!</b> " + num + " " + unit + " na lang"
+          : "<b>" + num + " " + unit + " na lang</b> sa batch na ito";
+      }
 
       var items = d.items || [];
       if (!items.length || sessionStorage.getItem("rp_pop_off")) return;
