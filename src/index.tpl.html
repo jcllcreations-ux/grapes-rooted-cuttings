@@ -11,7 +11,6 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%87%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://content.pancake.vn">
   <link rel="preload" as="image" href="/media/hero-g.jpg" fetchpriority="high">
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/marcellus-400.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/outfit.woff2" crossorigin>
   <style>
     @font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url(/fonts/marcellus-400.woff2) format("woff2"); }
@@ -21,7 +20,7 @@
       --bg: #EAF1DD; --card: #FFFFFF; --line: rgba(54,92,38,.16);
       --text: #263322; --muted: #5d6b55; --mint: #365C26; --mint-2: #91B45D; --gold: #f2b84b; --red: #d64535;
       --deep: #263322; --leaf: #91B45D; --forest: #365C26; --pale: #EAF1DD;
-      --display: Marcellus, "Times New Roman", serif; --body: Outfit, "Segoe UI", Roboto, Arial, sans-serif;
+      --display: Outfit, "Segoe UI", Roboto, Arial, sans-serif; --body: Outfit, "Segoe UI", Roboto, Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -315,6 +314,72 @@
     .obj i { font-style: normal; font-size: 22px; width: 40px; height: 40px; border-radius: 50%; background: var(--pale); display: grid; place-items: center; }
     .obj b { display: block; font-size: 16px; margin-bottom: 3px; color: var(--deep); }
     .obj p { color: var(--muted); font-size: 14.5px; }
+
+    /* ---- Easy to read for 35+ buyers: bigger, bolder, darker, simpler ---- */
+    body { font-size: 18px; line-height: 1.6; }
+    :root { --muted: #3c4935; }
+    h1, h2, h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; line-height: 1.2; }
+    h2 { font-size: 30px; }
+    .hero h1 { font-size: 36px; }
+    .hero p.sub { font-size: 19px; color: #fff; }
+    .eyebrow { font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+    .eyebrow::before { width: 16px; height: 3px; border-radius: 2px; }
+    .scarcity { font-size: 15.5px; }
+    .hero .brand { font-family: var(--body); font-weight: 700; font-size: 19px; }
+    .hero .brand span { font-size: 13px; letter-spacing: .04em; }
+    .rooted b { font-size: 17px; }
+    .rooted small { font-size: 14px; }
+    .trust { font-size: 15px; }
+    .trust b { font-family: var(--body); font-weight: 700; font-size: 20px; }
+    .offer h2 { font-size: 28px; }
+    .offer .plus { font-family: var(--body); font-weight: 700; font-size: 20px; }
+    .freebies figure { font-size: 15px; color: var(--text); font-weight: 600; }
+    .price b { font-family: var(--body); font-weight: 800; font-size: 52px; }
+    .price s, .price span { font-size: 19px; }
+    .allin { font-size: 16px; }
+    .btn { font-size: 18px; padding: 18px 26px; font-weight: 700; }
+    .benefit .num { font-family: var(--body); font-weight: 700; font-size: 16px; }
+    .benefit p { font-size: 18px; color: var(--text); }
+    .compare .col { font-size: 16px; }
+    .compare .col b { font-size: 17px; }
+    .obj b { font-size: 18px; }
+    .obj p { font-size: 17px; color: var(--text); }
+    .recipes figcaption { font-family: var(--body); font-weight: 700; font-size: 16px; }
+    .selling { font-size: 16px; }
+    .lbl { font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--deep); }
+    input, select { font-size: 18px; padding: 16px; min-height: 56px; }
+    .phone-wrap .cc { font-size: 18px; }
+    .field-error { font-size: 16px; font-weight: 600; }
+    .addr-manual { font-size: 16px; }
+    .city-list li { font-size: 17px; padding: 14px 12px; }
+    .city-list li small { font-size: 14px; }
+    .pack { padding: 16px 14px; }
+    .pack .box { width: 26px; height: 26px; }
+    .pack .t b { font-size: 19px; }
+    .pack .t small { font-size: 15px; color: var(--muted); }
+    .pack .p { font-family: var(--body); font-weight: 800; font-size: 22px; }
+    .pack .tag { font-size: 13px; }
+    .summary { font-size: 16px; color: var(--text); }
+    .summary b { font-family: var(--body); font-weight: 800; font-size: 26px; }
+    .cod { font-size: 16px; color: var(--text); }
+    .finish { font-size: 19px; padding: 20px; }
+    .assure { font-size: 16px; color: var(--text); }
+    .policy b { font-family: var(--body); font-weight: 700; font-size: 18px; }
+    .policy span { font-size: 15px; color: var(--text); }
+    .review .who small, .review .meta { font-size: 15px; }
+    .review p { font-size: 17px; }
+    .typing { font-size: 15px; }
+    .badges { font-size: 14.5px; color: var(--text); font-weight: 600; }
+    .step::before { font-family: var(--body); font-weight: 800; }
+    .step h3 { font-size: 19px; }
+    .step ul { font-size: 17px; color: var(--text); }
+    .faq summary { font-size: 18px; }
+    .faq details p { font-size: 17px; color: var(--text); }
+    .final p { font-size: 18px; }
+    footer { font-size: 15px; }
+    footer .name { font-family: var(--body); font-weight: 700; }
+    .sticky .in span { font-size: 15px; }
+    .sticky .in b { font-family: var(--body); font-weight: 800; font-size: 22px; }
   </style>
   <script>document.documentElement.className = "js";</script>
 </head>
@@ -326,9 +391,9 @@
     <video class="bgv" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="/media/hero-g.jpg" aria-hidden="true"><source src="/media/hero-g.mp4" type="video/mp4"></video>
     <div class="scarcity" role="note"><span class="pulse"></span><span><b>Limitado ang rooted cuttings bawat batch.</b> Order na habang may stock!</span></div>
     <div class="brand">Red CardiGrapes <span>COD Nationwide</span></div>
-    <p class="rooted"><img src="{{cuttings}}" alt="" width="40" height="40"><span><b>Rooted na, may ugat na</b><small>Red Cardinal cuttings · ready to plant</small></span></p>
+    <p class="rooted"><img src="{{cuttings}}" alt="" width="40" height="40"><span><b>Rooted na, may ugat na</b><small>Red Cardinal · handa nang itanim</small></span></p>
     <h1>Sekreto sa Tamang Pagtatanim ng Ubas, <span class="accent">Ibabahagi Namin Sa'yo</span></h1>
-    <p class="sub">Let's grow your own grapes plant at your comfort home. Rooted na at ready to plant, may kasama pang libreng planting guide, soil mix at seedling bags.</p>
+    <p class="sub">Magtanim ng sariling ubas sa bahay. May ugat na at handa nang itanim. <b>Libre</b> ang planting guide, soil mix at seedling bags.</p>
     <div class="actions">
       <a class="btn btn-mint" href="#order">Order Now · Cash on Delivery</a>
     </div>
