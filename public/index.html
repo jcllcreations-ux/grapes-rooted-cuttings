@@ -411,11 +411,13 @@
       24% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255,200,60,0); }
     }
     @media (prefers-reduced-motion: reduce) { .sticky .btn { animation: none; } }
-    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 9px 12px calc(9px); padding-top: calc(9px + env(safe-area-inset-top)); background: linear-gradient(90deg, #b8322b, #e0532f); color: #fff; font-size: 15.5px; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); transform: translateY(-110%); transition: transform .3s; }
+    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 5px 10px; padding-top: calc(5px + env(safe-area-inset-top)); background: linear-gradient(90deg, #b8322b, #e0532f); color: #fff; font-size: 13.5px; line-height: 1.2; text-align: center; text-decoration: none; box-shadow: 0 3px 10px rgba(0,0,0,.25); transform: translateY(-110%); transition: transform .3s; }
     .topbar.on { transform: none; }
+    .topbar #topbar-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 359px) { .topbar .xs-hide { display: none; } }
     .topbar b { font-weight: 700; }
-    .topbar .pulse { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite; }
-    .topbar .go { flex: none; background: #fff; color: #b8322b; font-weight: 700; border-radius: 999px; padding: 5px 12px; font-size: 14.5px; }
+    .topbar .pulse { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite; }
+    .topbar .go { flex: none; background: #fff; color: #b8322b; font-weight: 700; border-radius: 999px; padding: 3px 10px; font-size: 13px; }
     .carousel { position: relative; margin-top: 22px; }
     .carousel .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 22px; background: #fff; box-shadow: 0 12px 30px rgba(38,51,34,.12); }
     .carousel .track::-webkit-scrollbar { display: none; }
