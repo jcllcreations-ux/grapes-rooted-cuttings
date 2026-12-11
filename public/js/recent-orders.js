@@ -1,0 +1,64 @@
+// "Kaka-order lang" pop-up and today's order count, both from REAL Pancake
+// orders (/api/recent-orders). Shows nothing when there are no real orders.
+(function () {
+  var FIRST_DELAY = 7000, SHOW = 6500, GAP = 14000, MAX_SHOWS = 6;
+
+  function ago(iso) {
+    var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+    if (m < 5) return "ngayon lang";
+    if (m < 60) return m + " minuto ang nakaraan";
+    var h = Math.round(m / 60);
+    if (h < 24) return h + " oras ang nakaraan";
+    return "kahapon";
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".rp-pop{position:fixed;left:10px;bottom:96px;z-index:60;display:grid;grid-template-columns:48px 1fr 18px;gap:10px;align-items:center;" +
+    "max-width:300px;background:#fff;color:#263322;border-radius:14px;padding:9px 11px;box-shadow:0 10px 30px rgba(0,0,0,.25);" +
+    "border-left:5px solid #365C26;font:15px/1.35 Outfit,system-ui,sans-serif;transform:translateY(16px);opacity:0;" +
+    "transition:opacity .35s,transform .35s;pointer-events:none}" +
+    ".rp-pop.on{opacity:.96;transform:none;pointer-events:auto}" +
+    ".rp-pop img{width:48px;height:48px;object-fit:cover;border-radius:10px}" +
+    ".rp-pop b{font-weight:700}.rp-pop small{display:block;color:#3c4935;font-size:13px;margin-top:2px}" +
+    ".rp-pop small i{font-style:normal;color:#2e7d32;font-weight:700}" +
+    ".rp-pop button{border:0;background:none;color:#7a8670;font-size:20px;line-height:1;padding:0;cursor:pointer;align-self:start}" +
+    "@media (min-width:700px){.rp-pop{bottom:24px}}";
+  document.head.appendChild(css);
+
+  fetch("/api/recent-orders", { headers: { Accept: "application/json" } })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (d) {
+      d = d || {};
+      // Real count of today's orders in the red bar at the top.
+      var n = Number(d.today) || 0, slot = document.getElementById("today-count");
+      if (slot && n >= 5) { slot.innerHTML = "<b>" + n + "</b> na ang umorder ngayong araw. "; slot.hidden = false; }
+
+      var items = d.items || [];
+      if (!items.length || sessionStorage.getItem("rp_pop_off")) return;
+      var box = document.createElement("div");
+      box.className = "rp-pop"; box.setAttribute("role", "status"); box.setAttribute("aria-live", "polite");
+      document.body.appendChild(box);
+      var i = 0, shown = 0, timer;
+      function next() {
+        if (shown >= MAX_SHOWS) return;
+        var o = items[i++ % items.length]; shown++;
+        box.innerHTML =
+          '<img src="/media/rev2.webp" alt="">' +
+          "<div><b>" + esc(o.name) + "</b> mula " + esc(o.place) + "<br>nag-order ng <b>" + esc(o.pack) + "</b>" +
+          "<small><i>✓ COD</i> · " + esc(ago(o.at)) + "</small></div>" +
+          '<button type="button" aria-label="Isara">×</button>';
+        box.querySelector("button").onclick = function () {
+          box.classList.remove("on"); clearTimeout(timer); sessionStorage.setItem("rp_pop_off", "1");
+        };
+        box.classList.add("on");
+        timer = setTimeout(function () {
+          box.classList.remove("on");
+          if (shown < MAX_SHOWS && items.length > 1) timer = setTimeout(next, GAP);
+        }, SHOW);
+      }
+      timer = setTimeout(next, FIRST_DELAY);
+    })
+    .catch(function () {});
+})();

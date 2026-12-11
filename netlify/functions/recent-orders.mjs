@@ -1,0 +1,86 @@
+// GET /api/recent-orders: REAL recent orders for the "kaka-order lang" pop-up,
+// plus how many real orders came in today (Manila time) for the top bar.
+// Only a first name + last initial, a city/province, the pack and the order
+// time leave the server: never phone numbers, full names or addresses.
+// Abandoned forms (₱0, no items; Webcake's abandoned flag is NOT used because
+// it is also set on some real orders), removed/canceled/returned and test orders are skipped.
+// Cached at Netlify's edge for 5 minutes, so Pancake is called rarely.
+import { orders } from "../lib/pancake.mjs";
+import { json } from "../lib/order.mjs";
+import { config as site } from "../lib/config.mjs";
+
+const WINDOW_HOURS = 48;
+const MAX_ITEMS = 10;
+const EXCLUDED_STATUS = new Set([4, 5, 6, 7, 15]); // returning, returned, canceled, removed
+const TEST_ORDER_IDS = new Set([11162]);
+const PACK_BY_VARIATION = Object.fromEntries(
+  Object.entries(site.products).map(([k, p]) => [p.variationId, k.slice(1) + " pcs"])
+);
+
+const title = (t) =>
+  String(t || "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().toLowerCase()
+    .replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+
+function shortName(full) {
+  const parts = String(full || "").trim().split(/\s+/).map((w) => w.replace(/[^\p{L}]/gu, "")).filter(Boolean);
+  const first = parts[0] || "";
+  if (first.length < 2 || first.length > 14) return "";
+  const last = parts.length > 1 ? parts[parts.length - 1] : "";
+  return title(first) + (last ? " " + last[0].toUpperCase() + "." : "");
+}
+
+function place(addr = {}) {
+  const prov = title(addr.province_name);
+  let city = title(addr.district_name);
+  if (city && prov && city.startsWith(prov + " ") && !/^city$/i.test(city.slice(prov.length + 1))) city = city.slice(prov.length + 1);
+  if (city && prov && city.startsWith(prov + " ")) return city;
+  if (city && prov && city !== prov) return `${city}, ${prov}`;
+  return city || prov || "";
+}
+
+const isReal = (o) =>
+  !EXCLUDED_STATUS.has(Number(o.status)) &&
+  !TEST_ORDER_IDS.has(Number(o.id)) &&
+  !/TEST ORDER|ABANDONED FORM/i.test(String(o.note || "")) &&
+  Number(o.total_price) > 0 &&
+  (o.items || []).length > 0;
+
+export default async () => {
+  const headers = {
+    "Cache-Control": "public, max-age=60",
+    "Netlify-CDN-Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+  };
+  try {
+    // Manila midnight (UTC+8) in UTC ms.
+    const now = Date.now();
+    const manilaMidnight = Math.floor((now + 8 * 3600e3) / 86400e3) * 86400e3 - 8 * 3600e3;
+    const cutoff = now - WINDOW_HOURS * 3600e3;
+    const items = [];
+    let today = 0;
+    for (let page = 1; page <= 4; page++) {
+      const data = await orders.recent(100, page);
+      const list = data.data || [];
+      let oldest = Infinity;
+      for (const o of list) {
+        const t = Date.parse(String(o.inserted_at || "").slice(0, 19) + "Z"); // Pancake times are UTC
+        if (!t) continue;
+        oldest = Math.min(oldest, t);
+        if (!isReal(o)) continue;
+        if (t >= manilaMidnight) today++;
+        if (items.length >= MAX_ITEMS || t < cutoff) continue;
+        const name = shortName(o.bill_full_name || o.shipping_address?.full_name);
+        const where = place(o.shipping_address || {});
+        const pack = (o.items || []).map((it) => PACK_BY_VARIATION[it.variation_id]).find(Boolean) || "rooted cuttings";
+        if (!name || !where) continue;
+        items.push({ name, place: where, pack, at: new Date(t).toISOString() });
+      }
+      if (list.length < 100 || oldest < manilaMidnight) break;
+    }
+    return json(200, { items, today }, headers);
+  } catch (err) {
+    console.error("recent-orders", err.message);
+    return json(200, { items: [], today: 0 }, { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "public, s-maxage=60" });
+  }
+};
+
+export const config = { path: "/api/recent-orders" };

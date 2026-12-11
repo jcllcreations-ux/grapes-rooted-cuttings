@@ -56,6 +56,6 @@ export const orders = {
   byPhone: (phone, pageSize = 10) =>
     call("GET", shopPath(), { params: { search: phone, page_size: pageSize, page_number: 1, option_sort: "inserted_at_desc" } }),
   // Newest first. Pancake leaves removed/canceled orders out of this list.
-  recent: (pageSize = 40) =>
-    call("GET", shopPath(), { params: { page_size: pageSize, page_number: 1, option_sort: "inserted_at_desc" } }),
+  recent: (pageSize = 40, page = 1) =>
+    call("GET", shopPath(), { params: { page_size: pageSize, page_number: page, option_sort: "inserted_at_desc" } }),
 };
