@@ -3,7 +3,7 @@
 // slows the first screen. Set GA_ID to the Measurement ID (G-XXXXXXXXXX);
 // while it is empty nothing is loaded. ?test=1 visits are not tracked.
 (function () {
-  var GA_ID = ""; // e.g. "G-ABC123XYZ"
+  var GA_ID = "G-VWWHNL6N36"; // property "Grapes LP - growerhubcollector.shop"
   window.gaEvent = function () {};
   if (!/^G-[A-Z0-9]+$/.test(GA_ID) || /[?&]test=1\b/.test(location.search)) return;
 
