@@ -403,6 +403,14 @@
       .photos img { height: 300px; }
       .review .shot { height: 320px; }
     }
+    /* Bottom Order button: highlighted + gentle heartbeat every 2.8 s */
+    .sticky .btn { background: linear-gradient(180deg, #ffd85a, #f5a524); color: #2a1d00; font-weight: 800; font-size: 19px; box-shadow: 0 0 0 0 rgba(255,200,60,.6); animation: hb 2.8s ease-in-out infinite; }
+    @keyframes hb {
+      0%, 40%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,200,60,.55); }
+      8% { transform: scale(1.06); } 16% { transform: scale(1); }
+      24% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255,200,60,0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .sticky .btn { animation: none; } }
     .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 9px 12px calc(9px); padding-top: calc(9px + env(safe-area-inset-top)); background: linear-gradient(90deg, #b8322b, #e0532f); color: #fff; font-size: 15.5px; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); transform: translateY(-110%); transition: transform .3s; }
     .topbar.on { transform: none; }
     .topbar b { font-weight: 700; }
