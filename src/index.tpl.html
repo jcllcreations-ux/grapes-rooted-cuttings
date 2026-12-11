@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#04130f">
+  <meta name="theme-color" content="#263322">
   <title>Rooted Grapes Cuttings | Red CardiGrapes PH</title>
   <meta name="description" content="Rooted Red Cardinal grapes cuttings + free planting guide, soil mix at seedling bags. Cash on delivery nationwide.">
   <meta property="og:title" content="Magtanim ng sariling ubas sa bahay">
@@ -17,8 +17,10 @@
     @font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url(/fonts/marcellus-400.woff2) format("woff2"); }
     @font-face { font-family: "Outfit"; font-weight: 300 700; font-display: swap; src: url(/fonts/outfit.woff2) format("woff2"); }
     :root {
-      --bg: #04130f; --card: rgba(255,255,255,.04); --line: rgba(255,255,255,.14);
-      --text: #eef5f0; --muted: #a9bdb2; --mint: #5bb784; --mint-2: #7fd3a3; --gold: #f4c35a; --red: #ef4b4b;
+      /* "Fresh Harvest" palette: #365C26 #91B45D #EAF1DD #FFFFFF #263322 */
+      --bg: #EAF1DD; --card: #FFFFFF; --line: rgba(54,92,38,.16);
+      --text: #263322; --muted: #5d6b55; --mint: #365C26; --mint-2: #91B45D; --gold: #f2b84b; --red: #d64535;
+      --deep: #263322; --leaf: #91B45D; --forest: #365C26; --pale: #EAF1DD;
       --display: Marcellus, "Times New Roman", serif; --body: Outfit, "Segoe UI", Roboto, Arial, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -230,6 +232,70 @@
     .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
     .js .reveal.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; } .typing i span { animation: none; } }
+
+    /* ---- Light "Fresh Harvest" theme ---- */
+    body { background: #dfe8cf; }
+    .eyebrow { color: var(--forest); }
+    .btn-mint { background: var(--forest); color: #fff; box-shadow: 0 10px 24px rgba(54,92,38,.25); }
+    .btn-mint:hover { background: #2c4b1f; }
+    .hero { color: #fff; border-radius: 0 0 30px 30px; overflow: hidden; }
+    .hero::after { background: linear-gradient(180deg, rgba(38,51,34,.2) 0%, rgba(38,51,34,.25) 30%, rgba(38,51,34,.88) 64%, var(--deep) 100%); }
+    .hero .accent { color: var(--leaf); }
+    .hero .btn-mint { background: var(--leaf); color: var(--deep); box-shadow: 0 10px 30px rgba(145,180,93,.35); }
+    .hero .btn-mint:hover { background: #a3c470; }
+    .hero .brand span { background: rgba(38,51,34,.35); }
+    .rooted { background: rgba(38,51,34,.6); border-color: rgba(145,180,93,.7); }
+    .rooted b { color: var(--leaf); }
+    .trust { border-top-color: rgba(255,255,255,.2); color: #d5e0cc; }
+    .offer { background: #fff; box-shadow: 0 14px 40px rgba(38,51,34,.10); border-color: transparent; }
+    .offer .plus { color: #b07a12; }
+    .freebies img { border-color: var(--leaf); }
+    .price b { color: var(--forest); }
+    .media { border-color: transparent; box-shadow: 0 12px 30px rgba(38,51,34,.15); }
+    .benefit p b { color: var(--deep); }
+    .recipes figure, .policy div, .review, .step { background: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(38,51,34,.07); }
+    .form-card { background: #fff; border-color: rgba(145,180,93,.7); box-shadow: 0 0 0 6px rgba(145,180,93,.15), 0 18px 40px rgba(38,51,34,.10); }
+    .selling b { color: var(--forest); }
+    .already { background: #f2f7e9; border-color: var(--leaf); color: var(--deep); }
+    input, select { background: #f6f9f0; color: var(--deep); border-color: #cdd9bb; }
+    input::placeholder { color: #8b9a80; }
+    input:focus, select:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(145,180,93,.35); }
+    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' stroke='%23365C26' stroke-width='2' fill='none'/%3E%3C/svg%3E"); }
+    .field-error { color: var(--red); }
+    .phone-wrap .cc { background: var(--pale); border-color: #cdd9bb; color: var(--deep); }
+    .phone-wrap .ok { background: var(--forest); color: #fff; }
+    .city-list { background: #fff; border-color: #cdd9bb; box-shadow: 0 16px 40px rgba(38,51,34,.18); }
+    .city-list li[aria-selected="true"], .city-list li:active, .city-list li:hover { background: var(--pale); }
+    .city-search.picked input { border-color: var(--forest); }
+    .pack { background: #fafcf6; border-color: #d6e0c6; }
+    .pack .box { border-color: #9fb08f; }
+    .pack input:checked ~ .box { background: var(--forest); border-color: var(--forest); }
+    .pack input:checked ~ .box::after { background: #fff; }
+    .pack.on { border-color: var(--forest); background: #f0f6e4; }
+    .pack .t b, .pack .p { color: var(--deep); }
+    .pack .tag { background: var(--leaf); color: var(--deep); }
+    .summary { background: #f0f6e4; border-color: var(--leaf); }
+    .summary b { color: var(--forest); }
+    [data-form-status] { color: #8a1f15; background: #fdecea; border-color: #f2b8b0; }
+    .assure li::before { color: var(--forest); }
+    .policy img { background: var(--pale); }
+    .review .av { border-color: var(--leaf); }
+    .review p { color: var(--text); }
+    .typing i span { background: var(--leaf); }
+    .badges div::before { border-color: var(--leaf); color: var(--forest); background: #fff; }
+    .step::before { color: var(--leaf); }
+    .faq summary::after { color: var(--forest); }
+    .final { color: #fff; border: 0; background: linear-gradient(180deg, rgba(38,51,34,.55), rgba(38,51,34,.92)), url("{{p4}}") center / cover; }
+    .final .eyebrow, .final .accent { color: var(--leaf); }
+    .final .btn-mint { background: var(--leaf); color: var(--deep); }
+    .page { padding-bottom: 0; }
+    footer { background: var(--deep); color: #b9c7ad; margin-top: 48px; padding-bottom: 110px; }
+    footer .name { color: #fff; }
+    .sticky { background: linear-gradient(180deg, transparent, rgba(234,241,221,.95) 35%); }
+    .sticky .in { background: var(--deep); border-color: transparent; }
+    .sticky .in span { color: #b9c7ad; }
+    .sticky .in b { color: #fff; }
+    .sticky .btn-mint { background: var(--leaf); color: var(--deep); }
   </style>
   <script>document.documentElement.className = "js";</script>
 </head>
