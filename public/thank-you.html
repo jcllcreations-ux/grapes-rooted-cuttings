@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%87%3C/text%3E%3C/svg%3E">
+  <title>Salamat! Natanggap namin ang order mo | Red CardiGrapes PH</title>
+  <style>
+    :root { --fire: #c21414; --ink: #171717; --muted: #5f5a55; --line: #e8e1d9; --cream: #faf7f2; --ok: #15803d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    .brand { background: #19220f; color: #fff; padding: 8px 20px; font-weight: 800; font-size: 20px; }
+    .brand span { color: #fb923c; }
+    main { max-width: 440px; margin: 0 auto; padding: 28px 20px 48px; }
+    .check { width: 64px; height: 64px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 34px; font-weight: 800; margin: 0 0 16px; }
+    h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    .card { background: #fff; border-radius: 18px; padding: 6px 18px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+    .row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .row:last-child { border-bottom: 0; }
+    .row span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .row strong { font-size: 16px; }
+    .row.split { display: flex; justify-content: space-between; align-items: baseline; }
+    .row.split span { margin: 0; }
+    .amt { color: var(--fire); font-size: 20px !important; }
+    button { display: block; width: 100%; margin-top: 20px; background: var(--fire); color: #fff; border: 0; padding: 16px; border-radius: 999px; font: inherit; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 16px; cursor: pointer; }
+    .done { display: none; text-align: center; color: var(--ok); font-weight: 700; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="brand">Red CardiGrapes PH</div>
+  <main>
+    <div class="check">✓</div>
+    <h1>Salamat<span id="first-name"></span>! Natanggap namin ang order mo.</h1>
+    <p class="sub">Keep an eye on your phone because we will contact you soon for the delivery of your order. Tatawagan ka namin para i-confirm.</p>
+    <p class="sub" id="dup-note" hidden style="background:#ecfdf3;color:#14532d;border-radius:10px;padding:8px 10px;font-weight:600">Natanggap na namin ang order mo kanina, kaya hindi na namin ito inulit. Isang order lang ang ipapadala.</p>
+    <div class="card">
+      <div class="row"><span>Customer name</span><strong id="c-name">-</strong></div>
+      <div class="row"><span>Mobile number</span><strong id="c-phone">-</strong></div>
+      <div class="row"><span>Delivery address</span><strong id="c-address">-</strong></div>
+      <div class="row" id="row-product"><span>Order</span><strong id="c-product">-</strong></div>
+      <div class="row split"><span>Cash on Delivery</span><strong class="amt" id="order-value">-</strong></div>
+      
+    </div>
+    <button type="button" id="close">Close</button>
+    <p class="done" id="done">Confirmed! Salamat sa order mo.</p>
+  </main>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var oid = q.get("oid"), v = Number(q.get("v") || 0), eid = q.get("eid");
+      var set = function (id, t) { if (t) document.getElementById(id).textContent = t; };
+      if (v) set("order-value", "₱" + v.toLocaleString("en-PH"));
+      var o = {};
+      try { o = JSON.parse(sessionStorage.getItem("gr_last_order") || "{}"); } catch (e) {}
+      // ?demo=1 shows sample details so the page can be previewed (no Purchase is sent).
+      var demo = q.get("demo") === "1";
+      if (q.get("dup") === "1") document.getElementById("dup-note").hidden = false;
+      if (demo) { o = { name: "Juan Dela Cruz", phone: "09171234567", address: "Purok 3, Barangay Mamatid, Cabuyao, Laguna", product: "15pcs (\u20b1698)" }; set("order-value", "\u20b1698"); }
+      set("c-name", o.name); set("c-phone", o.phone); set("c-address", o.address);
+      if (o.product) set("c-product", "Rooted grapes cuttings " + o.product + " + free planting guide, soil mix, seedling bags"); else document.getElementById("row-product").style.display = "none";
+      if (o.name) set("first-name", ", " + o.name.split(" ")[0].slice(0, 30));
+
+      // Close: confirm, then leave the page (a tab opened by the browser can't always be closed by script).
+      document.getElementById("close").addEventListener("click", function () {
+        document.getElementById("done").style.display = "block";
+        this.style.display = "none";
+        setTimeout(function () { window.close(); location.replace("/"); }, 1200);
+      });
+
+      // Fire Purchase once per order, with the same event id the server sent
+      // to the Conversions API so Meta counts it once.
+      var key = "gr_purchase_" + (eid || oid);
+      if (!demo && q.get("dup") !== "1" && v && eid && !sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, "1");
+        window.__purchase = { value: v, eventID: eid };
+      }
+    })();
+  </script>
+  <script src="/js/pixel.js" defer></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (window.__purchase && window.fbq) {
+        fbq("track", "Purchase", { currency: "PHP", value: window.__purchase.value, content_type: "product" }, { eventID: window.__purchase.eventID });
+      }
+    });
+  </script>
+</body>
+</html>

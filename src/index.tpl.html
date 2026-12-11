@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grow your own grapes fruits</title>
+  <meta name="description" content="Rooted Red Cardinal grapes cuttings + free planting guide, soil mix at seedling bags. Cash on delivery nationwide.">
+  <meta property="og:title" content="Grow your own grapes fruits">
+  <meta property="og:image" content="{{hero_poster}}">
+  <link rel="preconnect" href="https://content.pancake.vn">
+  <link rel="preload" as="image" href="{{hero_poster}}" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/encode-sans-semi-expanded-700.woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Encode"; font-weight: 400; font-display: swap; src: url(/fonts/encode-sans-semi-expanded-400.woff2) format("woff2"); }
+    @font-face { font-family: "Encode"; font-weight: 700; font-display: swap; src: url(/fonts/encode-sans-semi-expanded-700.woff2) format("woff2"); }
+    @font-face { font-family: "Fira"; font-weight: 700; font-display: swap; src: url(/fonts/fira-sans-extra-condensed-700.woff2) format("woff2"); }
+    :root { --ink: #19220f; --green: #39a11e; --band: rgba(76,175,80,.8); --purple: #623b8b; --num: rgba(156,39,176,.9); --red: #ff1100; --yellow: #ffc107; --formbg: #519e3e; --policy: #51a154; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #e9efe4; color: var(--ink); font-family: Encode, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    .page { max-width: 420px; margin: 0 auto; background: #fff; overflow: hidden; padding-bottom: 70px; }
+    img, video { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    .fira { font-family: Fira, "Arial Narrow", sans-serif; font-weight: 700; }
+    .center { text-align: center; }
+
+    /* Hero */
+    .topbar { background: var(--ink); color: #fff; font-weight: 700; font-size: 24px; line-height: 1.1; text-align: center; padding: 10px 8px; }
+    .video { position: relative; background: #000; cursor: pointer; }
+    .video img, .video video { width: 100%; height: 100%; object-fit: cover; }
+    .video .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(0,0,0,.55); border: 0; display: grid; place-items: center; cursor: pointer; }
+    .video .play::before { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+    .video.playing .play { display: none; }
+    .lead { font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.15; text-align: center; color: rgba(25,34,15,.85); padding: 16px 20px 4px; }
+    .offer { display: grid; grid-template-columns: 150px 1fr; align-items: center; padding: 0 8px 0 0; }
+    .offer .cut { width: 180px; margin-left: -34px; }
+    .offer h2 { color: var(--green); font-size: 40px; line-height: .95; text-align: center; }
+    .offer .free { color: var(--red); font: italic 700 34px/1 Encode, sans-serif; text-align: center; margin: 4px 0 6px; }
+    .freebies { display: flex; justify-content: center; gap: 6px; }
+    .freebies figure { margin: 0; width: 82px; text-align: center; }
+    .freebies img { width: 80px; height: 80px; object-fit: cover; border-radius: 50%; margin: 0 auto 4px; }
+    .freebies figcaption { color: var(--purple); font-size: 15px; line-height: 1; }
+    .pricebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--yellow); border-radius: 50px; margin: 18px 20px 10px; padding: 7px 14px 7px 8px; box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+    .buy { display: inline-block; background: linear-gradient(#ff0000, #cc0d0d); color: #fff; font-weight: 700; font-size: 18px; letter-spacing: .02em; text-decoration: none; padding: 15px 26px; border-radius: 50px; box-shadow: 0 4px 10px rgba(166,21,21,.45); border: 2px solid rgba(255,255,255,.6); animation: pulse 1.8s infinite; white-space: nowrap; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @media (prefers-reduced-motion: reduce) { .buy { animation: none; } html { scroll-behavior: auto; } }
+    .pricebar .was { font-size: 15px; text-decoration: line-through; text-align: center; }
+    .pricebar .now { color: var(--red); font-size: 30px; }
+    .pricebar .now small { color: var(--ink); font-size: 22px; font-weight: 400; }
+    .stock { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; padding: 6px 24px 22px; }
+    .stock img { width: 56px; }
+    .stock p { font-size: 19px; text-align: center; margin-bottom: 6px; }
+    .bar { height: 34px; background: #e7a7a7; border-radius: 50px; overflow: hidden; }
+    .bar span { display: flex; align-items: center; justify-content: center; height: 100%; width: 47%; background: var(--red); color: #fff; font-size: 15px; border-radius: 50px; }
+
+    /* Benefit blocks */
+    .benefit { padding-bottom: 22px; }
+    .band { background: var(--band); display: grid; grid-template-columns: 56px 1fr; align-items: center; padding: 10px 14px 10px 8px; margin-bottom: 10px; }
+    .band .n { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 58px; line-height: 1; color: var(--num); text-align: center; }
+    .band h2 { font-size: 26px; line-height: 1.1; text-align: center; text-transform: uppercase; }
+    .benefit .video, .benefit .pic { margin: 0 10px; }
+    .benefit p { font-size: 21px; line-height: 1.35; text-align: center; padding: 14px 16px 0; }
+    .benefit p b { color: var(--red); }
+    .cta { text-align: center; padding-top: 14px; }
+
+    /* Recipes */
+    .recipes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 0 24px 24px; }
+    .recipes figure { margin: 0; }
+    .recipes img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; }
+    .recipes figcaption { font-size: 18px; font-weight: 700; text-align: center; margin-top: 6px; color: #000; }
+
+    /* Customer photos */
+    .thanks h2 { color: var(--purple); font-size: 27px; line-height: 1.15; padding: 18px 24px 12px; }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .photos img { width: 100%; height: 300px; object-fit: cover; }
+
+    /* Form */
+    .order { background: var(--formbg); padding: 26px 14px 24px; color: #fff; scroll-margin-top: 0; }
+    .order h2 { font-size: 28px; line-height: 1.05; text-align: center; letter-spacing: .03em; }
+    .selling { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 4px; margin: 6px 30px 16px; }
+    .selling img { width: 86px; }
+    .selling b { display: block; color: #f49e9e; font-size: 27px; }
+    .selling span { display: block; background: linear-gradient(90deg, #ff3b00 0 55%, #efa3a3 55%); border-radius: 50px; padding: 7px 0 7px 26px; font-size: 16px; }
+    form { color: var(--ink); }
+    .field { margin-bottom: 10px; }
+    input, select { width: 100%; font: inherit; font-size: 16px; padding: 14px 12px; border: 1px solid #cfd8c8; border-radius: 6px; background: #fff; color: var(--ink); }
+    input:focus, select:focus { outline: 3px solid var(--yellow); border-color: var(--yellow); }
+    select:disabled { color: #888; background: #f5f6f3; }
+    [aria-invalid="true"] { border-color: #dc2626 !important; background: #fff7f7; }
+    .field-error { color: #ffe0e0; font-size: 13.5px; font-weight: 700; min-height: 0; margin-top: 3px; }
+    .field-error:empty { display: none; }
+    .phone-wrap { position: relative; display: flex; }
+    .phone-wrap .cc { display: flex; align-items: center; padding: 0 12px; border-radius: 6px 0 0 6px; background: #eef3ea; font-weight: 700; border: 1px solid #cfd8c8; border-right: 0; }
+    .phone-wrap input { border-radius: 0 6px 6px 0; padding-right: 40px; letter-spacing: .03em; }
+    .phone-wrap .ok { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 13px; font-weight: 800; display: none; place-items: center; }
+    .phone-wrap.valid .ok { display: grid; }
+    .city-search { position: relative; }
+    .city-list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; list-style: none; margin: 0; padding: 4px; background: #fff; border: 1px solid #cfd8c8; border-radius: 8px; box-shadow: 0 10px 28px rgba(0,0,0,.2); max-height: 300px; overflow-y: auto; }
+    .city-list li { padding: 11px 12px; border-radius: 6px; cursor: pointer; font-size: 15px; line-height: 1.25; }
+    .city-list li small { display: block; color: #666; font-size: 12px; }
+    .city-list li[aria-selected="true"], .city-list li:active { background: #eef3ea; }
+    .city-list .none { color: #666; cursor: default; font-size: 14px; }
+    .city-search.picked input { border-color: #16a34a; background: #f6fdf8; font-weight: 700; }
+    .addr-manual { background: none; border: 0; padding: 4px 0 0; color: #fff; font-size: 13px; text-decoration: underline; cursor: pointer; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .packs { background: #fff; border-radius: 6px; padding: 4px 10px; margin: 6px 0 4px; }
+    .packs label { display: flex; gap: 9px; align-items: flex-start; padding: 10px 0; font-family: Lato, "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 16px; color: rgba(0,0,0,.72); cursor: pointer; border-bottom: 1px solid #eee; line-height: 1.3; }
+    .packs label:last-child { border-bottom: 0; }
+    .packs input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: #d81b1b; padding: 0; }
+    .packs .deal { display: flex; justify-content: space-between; padding: 0 0 0 4px; margin: -4px 0 -6px 29px; font-size: 13px; font-weight: 700; }
+    .packs .deal span:first-child { color: #ff1e1e; }
+    .packs .deal span:last-child { color: #787878; }
+    .cod { background: #fff; border: 2px solid var(--ink); border-radius: 14px; color: #564949; font-weight: 700; font-size: 19px; text-align: center; padding: 12px; margin: 14px 12px 12px; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+    .finish { display: block; width: calc(100% - 24px); margin: 0 12px; background: linear-gradient(#e52b2b, #c21414); color: #fff; font: 700 19px/1 Lato, "Segoe UI", Arial, sans-serif; letter-spacing: .06em; padding: 19px 10px; border: 2px solid #fff; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,.25); }
+    .finish[disabled] { opacity: .75; }
+    [data-form-status] { color: #fff; background: #b91c1c; border-radius: 8px; font-size: 14px; text-align: center; margin: 10px 12px 0; padding: 8px; }
+    [data-form-status]:empty { display: none; }
+    .hp { position: absolute; left: -9999px; }
+    .already { background: #ecfdf3; color: #14532d; border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 0 0 12px; }
+
+    /* Sales policy */
+    .policy { background: var(--policy); padding: 14px 16px 24px; }
+    .policy h2 { color: #fff; font-size: 32px; text-align: center; margin-bottom: 14px; }
+    .policy .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .policy .card { background: #fff; border-radius: 6px; padding: 12px 8px; text-align: center; box-shadow: 0 6px 12px rgba(0,0,0,.18); min-height: 180px; }
+    .policy img { width: 80px; height: 80px; margin: 0 auto 6px; }
+    .policy b { display: block; color: #223f66; font-size: 13px; margin-bottom: 4px; }
+    .policy span { font-size: 14px; }
+
+    /* Reviews */
+    .reviews { position: relative; padding: 18px 16px 10px; background: rgba(255,255,255,.85); }
+    .reviews::before { content: ""; position: absolute; inset: 0; background: url("{{revbg}}") center top / cover no-repeat; opacity: .15; z-index: 0; }
+    .reviews > * { position: relative; }
+    .reviews .head { width: 200px; margin: 0 0 0 auto; }
+    .review { display: grid; grid-template-columns: 96px 1fr; gap: 0 10px; margin: 0 0 22px; }
+    .review .av { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid var(--yellow); }
+    .review h3 { font-size: 16px; }
+    .review .rate { display: flex; align-items: center; gap: 8px; }
+    .review .rate img { width: 100px; }
+    .review .rate b { color: #109121; font-size: 22px; }
+    .review p { font-size: 16px; line-height: 1.35; margin: 4px 0 8px; }
+    .review .shot { width: 160px; border-radius: 6px; }
+    .review .meta { font-size: 12px; font-weight: 700; color: #91a6cf; display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    .review .meta img { width: 28px; }
+    .review .where { font-size: 12px; font-weight: 700; color: #848484; margin-top: 4px; }
+    .typing { display: flex; align-items: center; gap: 6px; color: #796c6c; font-size: 14px; padding-left: 80px; }
+    .typing img { width: 52px; }
+    .badges { padding: 16px 20px 20px; }
+    .badges .labels { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 13px; font-weight: 700; margin-top: 6px; }
+
+    /* Guide + FAQ */
+    .guide { background: rgba(135,223,139,.8); padding: 20px 18px 26px; color: var(--purple); }
+    .guide h2 { font-size: 33px; text-align: center; margin-bottom: 12px; }
+    .guide h3 { font-size: 18px; margin: 16px 0 4px; }
+    .guide ol { margin: 0; padding-left: 22px; font-weight: 700; font-size: 17px; line-height: 1.45; list-style: lower-alpha; }
+    .faq { padding: 20px 16px 26px; color: var(--purple); }
+    .faq h2 { font-size: 24px; text-align: center; margin-bottom: 10px; }
+    .faq details { border-bottom: 1px solid #e5dced; padding: 12px 0; }
+    .faq summary { font-weight: 700; font-size: 15px; cursor: pointer; line-height: 1.35; }
+    .faq details p { font-size: 15px; line-height: 1.45; margin-top: 8px; color: #3b2a4d; }
+
+    /* Footer */
+    footer { position: relative; color: #fff; padding: 18px 14px 22px; background: #2b3a1a url("{{footbg}}") center / cover; }
+    footer::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+    footer > * { position: relative; }
+    footer h2 { font-family: Impact, "Arial Narrow", sans-serif; font-size: 24px; font-weight: 400; margin-bottom: 14px; }
+    footer .logos { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+    footer .logos img { height: 30px; width: auto; background: #fff; border-radius: 4px; padding: 2px 4px; }
+    footer small { display: block; margin-top: 14px; opacity: .8; font-size: 11px; }
+
+    /* Sticky buy button */
+    .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); transition: transform .2s; pointer-events: none; }
+    .sticky .buy { pointer-events: auto; padding: 13px 54px; border: 2px solid var(--yellow); }
+    .sticky.hide { transform: translateY(130%); }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero -->
+  <h1 class="topbar">Sekreto sa Tamang Pagtatanim ng ubas Ibabahagi namin sayo!</h1>
+  <div class="video" data-src="{{hero_vid}}" style="aspect-ratio:420/421">
+    <img src="{{hero_poster}}" alt="Red Cardinal grapes sa puno" width="420" height="421" fetchpriority="high">
+    <button class="play" type="button" aria-label="I-play ang video"></button>
+  </div>
+  <p class="lead">Let's grow your own<br>grapes plant at your comport home..</p>
+  <div class="offer">
+    <img class="cut" src="{{cuttings}}" alt="Rooted grapes cuttings" width="180" height="240">
+    <div>
+      <h2 class="fira">Rooted<br>Grapes Cuttings</h2>
+      <p class="free">+ free</p>
+      <div class="freebies">
+        <figure><img src="{{guide}}" alt="" width="80" height="80"><figcaption class="fira">Planting<br>Guide</figcaption></figure>
+        <figure><img src="{{soil}}" alt="" width="80" height="80"><figcaption class="fira">Complete<br>Soilmix</figcaption></figure>
+        <figure><img src="{{bags}}" alt="" width="80" height="80" style="border-radius:0;object-fit:contain"><figcaption class="fira">Seedling<br>Bags</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="pricebar">
+    <a class="buy" href="#order">BUY NOW</a>
+    <div class="fira center"><div class="was">Orginal Proce:₱999</div><div class="now">₱ 399 <small>/ 5pcs</small></div></div>
+  </div>
+  <div class="stock">
+    <img src="{{bolt}}" alt="" width="56" height="70">
+    <div><p class="fira">652 Bundles Left, buy now.</p><div class="bar"><span class="fira" style="font-weight:400">652 Bundle Left.</span></div></div>
+  </div>
+
+  <!-- 1 -->
+  <section class="benefit">
+    <div class="band"><span class="n">1</span><h2>Unlimited na supply at malaking matitipid</h2></div>
+    <div class="video" data-src="{{v1}}" style="aspect-ratio:402/489"><img src="{{p1}}" alt="" width="402" height="489" loading="lazy"><button class="play" type="button" aria-label="I-play ang video"></button></div>
+    <p>Sa pagtatanim ng iyong sariling ubas, Hindi mo na kailagan bumili pa sa merkado. <b>Malaki ang matitipid sa iyong budget.</b></p>
+    <div class="cta"><a class="buy" href="#order">BUY NOW</a></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="benefit">
+    <div class="band"><span class="n">2</span><h2 style="text-transform:none;font-size:30px">Mapagkukunan ng Antioxidants</h2></div>
+    <div class="video" data-src="{{v2}}" style="aspect-ratio:402/484"><img src="{{p2}}" alt="" width="402" height="484" loading="lazy"><button class="play" type="button" aria-label="I-play ang video"></button></div>
+    <p>Ang ubas ay mayaman sa mga <b>antioxidant na nagbibigay-proteksiyon sa katawan</b> laban sa mga malalang sakit. Ang <b>resveratrol, isang uri ng antioxidant na matatagpuan sa ubas</b>, ay kilala rin sa pagtutok sa mga selulang nagdudulot ng pamumuo ng kanser.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="benefit">
+    <div class="band"><span class="n">3</span><h2 style="text-transform:none;font-size:24px">Daily Bowl of Grapes adds 5 Years to Your Life.. Nutrition Research</h2></div>
+    <div class="video" data-src="{{v3}}" style="aspect-ratio:405/741"><img src="{{p3}}" alt="" width="405" height="741" loading="lazy"><button class="play" type="button" aria-label="I-play ang video"></button></div>
+    <p>Ang ubas ay <b>mayaman sa bitamina at mineral</b> na makakatulong sa pangangailangan ng iyong katawan. Ang mga ito ay naglalaman ng <b>vitamin C, K, at B-complex, pati na rin ang mga mineral tulad ng potassium at manganese.</b></p>
+    <div class="cta"><a class="buy" href="#order">BUY NOW</a></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="benefit">
+    <div class="band"><span class="n">4</span><h2 style="text-transform:none;font-size:28px">Napagandang Halaman sa Bakuran</h2></div>
+    <div class="video" data-src="{{v4}}" style="aspect-ratio:397/476"><img src="{{p4}}" alt="" width="397" height="476" loading="lazy"><button class="play" type="button" aria-label="I-play ang video"></button></div>
+    <p>Ang ubas ay nagbibigay ng magandang <b>tanawin sa iyong hardin naa aattract nito ang mga ibon at mga tao</b>. Maari mo silang ilagay sa pader, pambalot sa trellis, o gawing espesyal na bahagi ng iyong hardin.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="benefit">
+    <div class="band"><span class="n">5</span><h2 style="text-transform:none;font-size:28px">Pampa-Relax - Melatonin</h2></div>
+    <img class="pic" src="{{i5}}" alt="" width="390" height="280" loading="lazy" style="width:calc(100% - 40px);margin:0 20px">
+    <p>Ang ubas ay <b>naglalaman ng isang natural na sangkap na tinatawag na melatonin</b>, na tumutulong sa <b>pagtulog at nagbibigay ng pakiramdam na magaan</b>.</p>
+    <div class="cta"><a class="buy" href="#order">BUY NOW</a></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="benefit">
+    <div class="band"><span class="n">6</span><h2 class="fira" style="font-size:32px">Delicious - Healthy Recipes</h2></div>
+    <div class="recipes">
+      <figure><img src="{{r1}}" alt="" width="166" height="202" loading="lazy"><figcaption>Grape Salad</figcaption></figure>
+      <figure><img src="{{r2}}" alt="" width="166" height="202" loading="lazy"><figcaption>Grape and Chicken Salad</figcaption></figure>
+      <figure><img src="{{r3}}" alt="" width="166" height="202" loading="lazy"><figcaption>Grape Salsa</figcaption></figure>
+      <figure><img src="{{r4}}" alt="" width="166" height="202" loading="lazy"><figcaption>Roasted Grape Crostini</figcaption></figure>
+      <figure><img src="{{r5}}" alt="" width="166" height="202" loading="lazy"><figcaption>Grape and Cheese Platter</figcaption></figure>
+      <figure><img src="{{r6}}" alt="" width="166" height="202" loading="lazy"><figcaption>Frozen Grape Skewers</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Customer photos -->
+  <section class="thanks">
+    <h2>Thank you customer for you trust and supports..</h2>
+    <div class="photos">
+      <img src="{{c1}}" alt="Customer photo" width="210" height="300" loading="lazy">
+      <img src="{{c2}}" alt="Customer photo" width="210" height="300" loading="lazy">
+      <img src="{{c3}}" alt="Customer photo" width="210" height="300" loading="lazy">
+      <img src="{{c4}}" alt="Customer photo" width="210" height="300" loading="lazy">
+      <img src="{{c5}}" alt="Customer photo" width="210" height="300" loading="lazy">
+      <img src="{{c6}}" alt="Customer photo" width="210" height="300" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Order form -->
+  <section class="order" id="order">
+    <h2>Please Fill Out<br>Order Form Below</h2>
+    <div class="selling"><img src="{{fire}}" alt="" width="86" height="86" loading="lazy"><div><b>652/1250</b><span>SELLING OUT</span></div></div>
+    <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit. Tatawagan ka namin para i-confirm.</p>
+    <form id="order-form" data-price="498" data-addr="search" novalidate>
+      <div class="field">
+        <input id="f-name" name="name" autocomplete="name" placeholder="FULL NAME" aria-label="Full name" required>
+        <div class="field-error" data-error-for="name"></div>
+      </div>
+      <div class="field">
+        <div class="phone-wrap"><span class="cc">+63</span><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="CONTACT NUMBER (9XX XXX XXXX)" aria-label="Contact number" maxlength="16" required><span class="ok" aria-hidden="true">✓</span></div>
+        <div class="field-error" data-error-for="phone"></div>
+      </div>
+      <div class="field">
+        <label for="f-city" hidden>City / Municipality</label>
+        <div class="city-search" id="city-search">
+          <input id="f-city" type="search" autocomplete="off" autocapitalize="words" enterkeyhint="search" placeholder="CITY / BAYAN (i-type, hal. Cabuyao)" aria-autocomplete="list" aria-controls="city-list">
+          <ul id="city-list" class="city-list" role="listbox" hidden></ul>
+        </div>
+        <div class="field-error" data-error-for="district_id"></div>
+        <button type="button" class="addr-manual" id="addr-manual">Hindi makita? Piliin sa listahan (Province / City)</button>
+        <div class="row3" id="addr-manual-box" hidden style="margin-top:8px">
+          <div><select id="f-province" name="province_id" aria-label="Province" required></select><div class="field-error" data-error-for="province_id"></div></div>
+          <div><select id="f-district" name="district_id" aria-label="City" required disabled></select></div>
+        </div>
+      </div>
+      <div class="field">
+        <select id="f-commune" name="commune_id" aria-label="Barangay" required disabled></select>
+        <div class="field-error" data-error-for="commune_id"></div>
+      </div>
+      <div class="field">
+        <input id="f-address" name="address" autocomplete="street-address" placeholder="House number, block number, street name,...." aria-label="House number and street" required>
+        <div class="field-error" data-error-for="address"></div>
+      </div>
+
+      <div class="packs" role="group" aria-label="Pumili ng pack">
+        <label><input type="checkbox" name="packs" value="p5" data-price="498" data-name="5pcs (₱498)">BUY 5PCS - ₱399 + Shipping Fee (₱49) Shipping COD (₱498)</label>
+        <label><input type="checkbox" name="packs" value="p15" data-price="698" data-name="15pcs (₱698)">BUY 15PCS - ₱698 Free Shipping COD</label>
+        <div class="deal"><span>Add only 1 Peso Deal</span><span>🔥HOT SELLING🔥</span></div>
+        <label><input type="checkbox" name="packs" value="p20" data-price="699" data-name="20pcs (₱699)">BUY 20PCS - ₱699 Free Shipping COD</label>
+        <label><input type="checkbox" name="packs" value="p25" data-price="898" data-name="25pcs (₱898)">BUY 25PCS - ₱898 Free Shipping COD</label>
+        <label><input type="checkbox" name="packs" value="p35" data-price="998" data-name="35pcs (₱998)">BUY 35PCS - ₱998 Free Shipping COD</label>
+      </div>
+      <div class="field-error" data-error-for="packs"></div>
+
+      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <div class="cod">CASH ON DELIVERY - COD ✅</div>
+      <button class="finish" type="submit">FINISH ORDER NOW<span id="btn-price"></span></button>
+      <p data-form-status role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Sales policy -->
+  <section class="policy">
+    <h2>SALES POLICY</h2>
+    <div class="grid">
+      <div class="card"><img src="{{g1}}" alt="" width="80" height="80" loading="lazy"><b>FREE DELIVERY</b><span>Free nationwide delivery for 2 units or more</span></div>
+      <div class="card"><img src="{{g2}}" alt="" width="80" height="80" loading="lazy"><b>CUSTOMER SERVICE</b><span>24/7 customer care</span></div>
+      <div class="card"><img src="{{g3}}" alt="" width="80" height="80" loading="lazy"><b>WARRANTY</b><span>The quality is as advertised</span></div>
+      <div class="card"><img src="{{g4}}" alt="" width="80" height="80" loading="lazy"><b>High Quality</b><span>Good product</span></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews">
+    <img class="head" src="{{revgif}}" alt="" width="200" height="200" loading="lazy">
+    <div class="review">
+      <img class="av" src="{{a1}}" alt="" width="92" height="92" loading="lazy">
+      <div>
+        <h3>Maria Endaya</h3>
+        <div class="rate"><img src="{{stars}}" alt="5 stars" width="100" height="59" loading="lazy"><b>Good</b></div>
+        <p>Salamat po super fresh at ready to plant n po ito excited n po ako maitanim ito. next year harvest na!</p>
+        <img class="shot" src="{{rp1}}" alt="Customer photo" width="160" height="213" loading="lazy">
+        <div class="meta"><img src="{{like}}" alt="" width="28" height="30" loading="lazy">LIKE - FEEDBACK 19</div>
+        <div class="where">Reviewed in San Pablo City on March 23, 2023</div>
+      </div>
+    </div>
+    <div class="review">
+      <img class="av" src="{{a2}}" alt="" width="92" height="92" loading="lazy">
+      <div>
+        <h3>Hermilda Samson</h3>
+        <div class="rate"><img src="{{stars}}" alt="5 stars" width="100" height="59" loading="lazy"><b>Good</b></div>
+        <p>Satisfied customer here...<br>hindi ko na napicturan ung iba. 3rd order na po ito.</p>
+        <img class="shot" src="{{rp2}}" alt="Customer photo" width="160" height="213" loading="lazy">
+        <div class="meta"><img src="{{like}}" alt="" width="28" height="30" loading="lazy">LIKE - FEEDBACK 10</div>
+        <div class="where">Reviewed in Cebu City on March 3, 2023</div>
+      </div>
+    </div>
+    <div class="review">
+      <img class="av" src="{{a3}}" alt="" width="92" height="92" loading="lazy">
+      <div>
+        <h3>Catherine Arabejo</h3>
+        <div class="rate"><img src="{{stars}}" alt="5 stars" width="100" height="59" loading="lazy"><b>Good</b></div>
+        <p>Very fast delivery and thank you for the freebies.</p>
+        <img class="shot" src="{{rp3}}" alt="Customer photo" width="160" height="213" loading="lazy">
+        <div class="meta"><img src="{{like}}" alt="" width="28" height="30" loading="lazy">LIKE - FEEDBACK 7</div>
+        <div class="where">Reviewed in Bacolod City on March 3, 2023</div>
+      </div>
+    </div>
+    <div class="typing"><img src="{{typing}}" alt="" width="52" height="33" loading="lazy">Someone is commenting</div>
+    <div class="badges">
+      <img src="{{badges}}" alt="" width="342" height="72" loading="lazy">
+      <div class="labels"><span>Best Price</span><span>Check Goods And Then pay</span><span>Cash On Delivery</span><span>Free Shipping Nationwide</span></div>
+    </div>
+    <div class="cta" style="padding-bottom:16px"><a class="buy" href="#order">BUY NOW</a></div>
+  </section>
+
+  <!-- Planting guide -->
+  <section class="guide">
+    <h2>PARAAN PAGTATANIM</h2>
+    <h3>Paghahanda ng Sanga:</h3>
+    <ol><li>Pumili ng malulusog na sanga na may habang 8-10 pulgada.</li><li>Siguruhing mayroong 3-4 na butil ng ubas sa bawat sanga.</li><li>Putulin ang sanga sa may 45-degree angle gamit ang malinis na kutsilyo.</li></ol>
+    <h3>Pagtatanim:</h3>
+    <ol><li>Pumili ng maayos na paso o lalagyan para sa pagtatanim. Siguruhing may butas para sa pagtatapon ng tubig.</li><li>Punuin ang paso ng pataba o kompost na may kasamang mas mabulaklak na lupa.</li><li>Ilagay ang sanga sa paso, itabi ito ng 2-3 pulgada sa lupa.</li><li>Tiklupin ang lupa sa paligid ng sanga ng maayos.</li></ol>
+    <h3>Pagdidilig:</h3>
+    <ol><li>Bago diligin, siguruhing maayos na basa ang lupa.</li><li>Diligin ang sanga ng Red Cardinal Grapes ng masinsinan. Subukan na hindi ito mababasa nang labis.</li></ol>
+    <h3>Pangangalaga:</h3>
+    <ol><li>Bantayan ang sanga ng Red Cardinal Grapes at tiyakin na laging basa ang lupa nito.</li><li>Puwedeng lagyan ng abonong organiko kada 4-6 na linggo para sa mas mabilis na paglago.</li></ol>
+    <h3>Proteksiyon:</h3>
+    <ol><li>Ilagay ang paso sa lugar na hindi ito masyadong maarawan.</li><li>Kung may posibilidad ng malakas na ulan o bagyo, lagyan ng proteksiyon ang sanga tulad ng mga malalaking dahon o plastic cover.</li></ol>
+    <h3>Pag-aalaga sa Ubas na Lumalaki:</h3>
+    <ol><li>Kapag nagsimula nang lumago ang Red Cardinal Grapes, maaari itong transplantahin sa mas malaking lugar kung kinakailangan.</li><li>Patuloy na alagaan at diligin ang halaman.</li></ol>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Frequently Ask Question</h2>
+    <details><summary>1. Paano ko pwedeng muling paramihin ang Red Cardinal Grapes gamit ang mga sanga?</summary><p>Puwede mong gawin ito sa pamamagitan ng pag-akyat ng mga sanga mula sa malusog na puno ng Red Cardinal Grapes. Pumili ng sanga na may kahalintulad na sukat sa pangunahing puno, putulin ito sa tamang paraan, at itanim sa tamang lupa at kondisyon.</p></details>
+    <details><summary>2. Gaano kadalas dapat diligin ang Red Cardinal Grapes?</summary><p>Ang Red Cardinal Grapes ay nangangailangan ng regular na pagdidilig, lalo na sa mga panahon ng tag-init. Subukan itong diligin nang maayos, ngunit siguruhing hindi ito mababad sa tubig upang maiwasan ang pagsulputan ng mga sakit na dulot ng sobrang kahalumigmigan.</p></details>
+    <details><summary>3. Paano malalaman kung handa na ang ubas na anihin?</summary><p>Ang Red Cardinal Grapes ay kadalasang handa na anihin 100-120 araw mula nang magsimula ang pagbubunga. Maari mong subukan ang tamang kalas o kulay ng ubas, at ito ay dapat na may malasakit at tamis.</p></details>
+    <details><summary>4. Paano alagaan ang Red Cardinal Grapes sa panahon ng tag-ulan?</summary><p>Kapag inaasahan ang malakas na ulan, itakip ang sanga ng Red Cardinal Grapes ng malalaking dahon o gamitin ang plastic cover para maiwasan ang labis na tubig at pagkasira ng prutas.</p></details>
+    <details><summary>5. Kailangan ba ng pagsusuporta o trellis ang mga sanga ng Red Cardinal Grapes?</summary><p>Oo, mas mainam na maglagay ng trellis o suporta para sa mga sanga ng Red Cardinal Grapes. Ito ay makakatulong sa pagbuo ng maayos na kaanyuan ng halaman, mapanatili ang kahalumigmigan, at mapabuti ang paglago ng prutas.</p></details>
+    <details><summary>6. Ano ang mga pangunahing sakit o peste na maaaring abutin ng Red Cardinal Grapes?</summary><p>Ilan sa mga pangunahing peste at sakit na maaaring abutin ng Red Cardinal Grapes ay ang Black Rot, Powdery Mildew, at Aphids. Maari itong kontrolin gamit ang organikong pamamaraan o kemikal na pamatay-pesteng ligtas sa halaman.</p></details>
+    <details><summary>7. Mayroon bang espesyal na pagsisikap na kailangang gawin para sa Red Cardinal Grapes sa unang taon ng pagtatanim?</summary><p>Oo, mahalaga ang regular na pagdidilig, pagsusustento ng mga sanga, at pagbibigay ng maayos na pataba sa unang taon ng pagtatanim upang mabigyan ng tamang sustansiya ang halaman.</p></details>
+    <details><summary>8. Pwedeng ba itanim ang Red Cardinal Grapes sa paso o lalagyan?</summary><p>Oo, maaari mong itanim ang Red Cardinal Grapes sa paso o lalagyan, lalo na kung may limitadong espasyo. Siguruhing may butas sa ilalim para sa tamang pagdaloy ng tubig.</p></details>
+    <details><summary>9. Kailangan ba ng mataas na temperatura para sa paglago ng Red Cardinal Grapes?</summary><p>Ang Red Cardinal Grapes ay mas gusto ang mainit na klima, subalit maaari pa rin itong lumago sa iba't ibang klima. Ang mahalaga ay ang maayos na pag-aalaga at pagbibigay ng mga pangangailangang sustansya.</p></details>
+    <details><summary>10. Ano ang kahalagahan ng pruning sa Red Cardinal Grapes?</summary><p>Ang pruning o pagpuputol ng mga sanga ay mahalaga para sa tamang pagbuo ng puno, pagpapabuti ng sirkulasyon ng hangin, at pagsusustento sa kalusugan ng halaman. Prune sa tamang panahon at gamit ang tamang pamamaraan.</p></details>
+  </section>
+
+  <footer>
+    <h2>Red CardiGrapes PH</h2>
+    <div class="logos">
+      <img src="{{l5}}" alt="" loading="lazy" height="30"><img src="{{l1}}" alt="" loading="lazy" height="30"><img src="{{l2}}" alt="" loading="lazy" height="30">
+      <img src="{{l6}}" alt="" loading="lazy" height="30"><img src="{{l3}}" alt="" loading="lazy" height="30"><img src="{{l7}}" alt="" loading="lazy" height="30">
+      <img src="{{l8}}" alt="" loading="lazy" height="30"><img src="{{l4}}" alt="" loading="lazy" height="30"><img src="{{l9}}" alt="" loading="lazy" height="30">
+    </div>
+    <small>© Red CardiGrapes PH · Cash on delivery nationwide</small>
+  </footer>
+</div>
+
+<div class="sticky hide" id="sticky"><a class="buy" href="#order">BUY NOW</a></div>
+
+<script>
+  // Videos: show the photo first; load and play the video only when tapped,
+  // so the page opens fast on mobile data.
+  document.querySelectorAll(".video[data-src]").forEach(function (box) {
+    box.addEventListener("click", function () {
+      if (box.classList.contains("playing")) return;
+      var img = box.querySelector("img");
+      var v = document.createElement("video");
+      v.src = box.dataset.src; v.poster = img.currentSrc || img.src; v.controls = true; v.playsInline = true; v.autoplay = true;
+      v.setAttribute("playsinline", ""); v.width = img.width; v.height = img.height;
+      img.replaceWith(v);
+      box.classList.add("playing");
+      v.play().catch(function () {});
+    });
+  });
+  // Floating BUY NOW: hidden while the order form is on screen.
+  (function () {
+    var bar = document.getElementById("sticky"), form = document.getElementById("order");
+    if (!("IntersectionObserver" in window)) { bar.classList.remove("hide"); return; }
+    var formVisible = false, top = true;
+    var update = function () { bar.classList.toggle("hide", formVisible || top); };
+    new IntersectionObserver(function (e) { formVisible = e[0].isIntersecting; update(); }).observe(form);
+    window.addEventListener("scroll", function () { var t = scrollY < 300; if (t !== top) { top = t; update(); } }, { passive: true });
+  })();
+</script>
+<script src="/js/order-form.js" defer></script>
+<script src="/js/pixel.js" data-view-content="498" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+// GET /api/health: says which settings are present (never their values),
+// so setup can be checked without opening the Netlify dashboard.
+import { config as app } from "../lib/config.mjs";
+import { json } from "../lib/order.mjs";
+
+export default async () =>
+  json(200, {
+    ok: true,
+    pancake_key_set: Boolean(app.pancake.apiKey),
+    meta_capi_token_set: Boolean(app.meta.capiToken),
+  }, { "Cache-Control": "no-store" });
+
+export const config = { path: "/api/health" };
