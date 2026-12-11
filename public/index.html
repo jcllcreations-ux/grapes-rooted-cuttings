@@ -412,6 +412,12 @@
     .carousel .prev { left: 8px; } .carousel .next { right: 8px; }
     .carousel .dots { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
     .carousel .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; background: #c4d3ad; cursor: pointer; }
+    .rev-carousel .slide.review { display: block; border-radius: 0; box-shadow: none; padding: 20px 18px 22px; }
+    .rev-carousel .review .shot { height: auto; aspect-ratio: 3/4; max-height: 70vh; object-fit: cover; }
+    .rev-carousel .review .av { width: 56px; height: 56px; max-height: none; object-fit: cover; }
+    .rev-carousel .review p { font-size: 19px; line-height: 1.5; }
+    .rev-carousel .review .stars { font-size: 20px; }
+    .rev-carousel .nav { top: auto; bottom: 34%; }
     .carousel .dots button[aria-current="true"] { background: var(--forest); width: 28px; border-radius: 6px; }
   </style>
   <script>document.documentElement.className = "js";</script>
@@ -648,28 +654,35 @@
   <section class="reveal">
     <p class="eyebrow">Reviews</p>
     <h2>Sabi ng Aming <span class="accent">mga Customer</span></h2>
-    <div class="reviews">
-      <article class="review">
-        <div class="who"><img class="av" src="https://content.pancake.vn/web-media/6f/ca/23/37/8ebc64b955b644aa630bdf098ce12229e0c80f0ad379309670366d04-w:400-h:401-l:22424-t:image/jpeg.jpg" alt="" width="48" height="48" loading="lazy"><div><b>Maria Endaya</b><small>San Pablo City</small></div></div>
+    <div class="carousel rev-carousel" aria-roledescription="carousel">
+      <div class="track">
+      <article class="slide review">
+        <div class="who"><img class="av" src="/media/av1.webp" alt="" width="48" height="48" loading="lazy"><div><b>Maria Endaya</b><small>San Pablo City</small></div></div>
         <div class="stars">★★★★★</div>
         <p>Salamat po super fresh at ready to plant n po ito excited n po ako maitanim ito. next year harvest na!</p>
-        <img class="shot" src="https://content.pancake.vn/1/s550x733/fwebp80/02/47/16/dd/325f6510a2f479e72e43774889d7a014ea0efbda30b812110a7e5e4b-w:1537-h:2048-l:250806-t:image/jpeg.jpg" alt="Larawan ng customer" width="400" height="240" loading="lazy">
+        <img class="shot" src="/media/rev1.webp" alt="Larawan ng customer" width="800" height="1066" loading="lazy">
         <div class="meta">👍 19 likes</div>
       </article>
-      <article class="review">
-        <div class="who"><img class="av" src="https://content.pancake.vn/web-media/51/df/90/22/10482a99ca47e9062f11bbd741e376e9dc3e92dffb9e8fed4c954318-w:200-h:200-l:8616-t:image/jpeg.jpg" alt="" width="48" height="48" loading="lazy"><div><b>Hermilda Samson</b><small>Cebu City</small></div></div>
+      <article class="slide review">
+        <div class="who"><img class="av" src="/media/av2.webp" alt="" width="48" height="48" loading="lazy"><div><b>Hermilda Samson</b><small>Cebu City</small></div></div>
         <div class="stars">★★★★★</div>
         <p>Satisfied customer here... hindi ko na napicturan ung iba. 3rd order na po ito.</p>
-        <img class="shot" src="https://content.pancake.vn/1/s552x736/fwebp80/2e/3c/c0/5b/a70eae0d9e41c88dd9b69eb264379064441677ab1c2695bcffedf91e-w:1537-h:2048-l:127667-t:image/jpeg.jpg" alt="Larawan ng customer" width="400" height="240" loading="lazy">
+        <img class="shot" src="/media/rev2.webp" alt="Larawan ng customer" width="800" height="1066" loading="lazy">
         <div class="meta">👍 10 likes</div>
       </article>
-      <article class="review">
-        <div class="who"><img class="av" src="https://content.pancake.vn/web-media/42/5f/59/46/2b8382385b5b7741cb29d59937751ce2c32175ce57cd8b2715e29d03-w:194-h:259-l:6740-t:image/jpeg.jpg" alt="" width="48" height="48" loading="lazy"><div><b>Catherine Arabejo</b><small>Bacolod City</small></div></div>
+      <article class="slide review">
+        <div class="who"><img class="av" src="/media/av3.webp" alt="" width="48" height="48" loading="lazy"><div><b>Catherine Arabejo</b><small>Bacolod City</small></div></div>
         <div class="stars">★★★★★</div>
         <p>Very fast delivery and thank you for the freebies.</p>
-        <img class="shot" src="https://content.pancake.vn/1/s573x764/fwebp80/b7/27/2e/c7/ef9e0c9185e9b8431fefc59642c1352819a1c7a674a5b14eb632b9c8-w:1537-h:2048-l:257670-t:image/jpeg.jpg" alt="Larawan ng customer" width="400" height="240" loading="lazy">
+        <img class="shot" src="/media/rev3.webp" alt="Larawan ng customer" width="800" height="1066" loading="lazy">
         <div class="meta">👍 7 likes</div>
       </article>
+      </div>
+      <button type="button" class="nav prev" aria-label="Nakaraan">‹</button>
+      <button type="button" class="nav next" aria-label="Susunod">›</button>
+      <div class="dots"></div>
+    </div>
+    <div class="reviews">
       <div class="typing"><i><span></span><span></span><span></span></i>Someone is commenting</div>
     </div>
     <div class="badges">
@@ -772,9 +785,7 @@
   })();
   // Customer photo carousel: slow autoplay (6 s per slide) so people can read,
   // swipe or tap arrows any time; stops auto-moving after the visitor touches it.
-  (function () {
-    var root = document.getElementById("cust-carousel");
-    if (!root) return;
+  document.querySelectorAll(".carousel").forEach(function (root) {
     var track = root.querySelector(".track"), slides = root.querySelectorAll(".slide"), dots = root.querySelector(".dots");
     var i = 0, timer = null, userTouched = false, visible = false;
     slides.forEach(function (_, k) {
@@ -794,7 +805,7 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); else { clearInterval(timer); timer = null; } }, { threshold: 0.4 }).observe(root);
     } else { visible = true; start(); }
-  })();
+  });
   // The chosen pack gets a green outline (works on phones without :has support).
   document.querySelectorAll(".pack input").forEach(function (c) {
     c.addEventListener("change", function () {
