@@ -9,7 +9,7 @@ const metaPhone = (phone09) => `63${phone09.slice(1)}`;
 // Sends one Purchase event through the Conversions API. The browser pixel
 // fires the same event with the same event_id, so Meta counts it once.
 // Never throws: a tracking failure must not lose an order.
-export async function sendPurchase({ value, eventId, eventSourceUrl, phone, name, cityName, provinceName, ip, userAgent, fbp, fbc, contentIds }) {
+export async function sendPurchase({ value, eventId, eventSourceUrl, phone, name, cityName, provinceName, ip, userAgent, fbp, fbc, contentIds, test }) {
   const { meta } = config;
   if (!meta.capiToken || !meta.pixelId) return { skipped: "META_CAPI_TOKEN not set" };
 
@@ -48,6 +48,7 @@ export async function sendPurchase({ value, eventId, eventSourceUrl, phone, name
     ],
   };
   if (meta.testEventCode) body.test_event_code = meta.testEventCode;
+  else if (test) body.test_event_code = "TEST_GRAPES_LP"; // shows only in Test Events, never in ad reporting
 
   try {
     const res = await fetch(
@@ -56,7 +57,7 @@ export async function sendPurchase({ value, eventId, eventSourceUrl, phone, name
     );
     const out = await res.json().catch(() => ({}));
     if (!res.ok) console.error("CAPI error", res.status, JSON.stringify(out).slice(0, 500));
-    return { ok: res.ok };
+    return { ok: res.ok, events_received: out.events_received, error: res.ok ? undefined : out?.error?.message };
   } catch (err) {
     console.error("CAPI request failed", err.message);
     return { ok: false };

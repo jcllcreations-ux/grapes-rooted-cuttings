@@ -72,7 +72,7 @@
       // Fire Purchase once per order, with the same event id the server sent
       // to the Conversions API so Meta counts it once.
       var key = "gr_purchase_" + (eid || oid);
-      if (!demo && q.get("dup") !== "1" && v && eid && !sessionStorage.getItem(key)) {
+      if (!demo && q.get("test") !== "1" && q.get("dup") !== "1" && v && eid && !sessionStorage.getItem(key)) {
         sessionStorage.setItem(key, "1");
         window.__purchase = { value: v, eventID: eid };
       }

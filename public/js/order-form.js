@@ -222,6 +222,7 @@
       fbp: cookie("_fbp"),
       fbc: fbc(),
       draft_order_id: store.getItem("gr_draft_id") || "",
+      test: params.get("test") === "1" ? "1" : "",
     };
     UTM.forEach((k) => (p[k] = store.getItem(k) || ""));
     return p;
@@ -366,6 +367,7 @@
       try { localStorage.setItem("gr_ordered", JSON.stringify({ phone: normPhone(p.phone), at: Date.now() })); } catch {}
       const q = new URLSearchParams({ oid: data.order_id || "", v: data.value, eid: eventId });
       if (data.duplicate) q.set("dup", "1"); // already counted: no second Purchase
+      if (data.test) q.set("test", "1"); // test order: no browser Purchase
       // A second order in the same visit must get its own event id and order.
       store.removeItem("gr_event_id");
       store.removeItem("gr_draft_id");

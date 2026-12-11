@@ -63,6 +63,9 @@ export function parseForm(input, { partial = false } = {}) {
       utm,
       pageUrl: clean(input.page_url, 1000),
       eventId: clean(input.event_id, 64),
+      // Test order (?test=1 on the page): tagged in Pancake, and the Purchase
+      // goes to Meta only as a Test Event, so ad data stays clean.
+      test: String(input.test || "") === "1",
       fbp: clean(input.fbp, 200),
       fbc: clean(input.fbc, 400),
     },
@@ -81,6 +84,7 @@ export function buildPancakeOrder(v, { abandoned = false } = {}) {
   const fromFacebook = /^(fb|facebook|ig|instagram|an|msg)$/i.test(v.utm.utm_source || "");
 
   const noteLines = [
+    v.test ? "TEST ORDER (Netlify setup check) - HUWAG I-SHIP, i-cancel/delete" : "",
     abandoned ? "ABANDONED FORM: customer did not submit. Call to follow up." : "",
     v.address ? `address: ${v.address}` : "",
     chosen.length ? `packs: [${chosen.map((p) => p.label).join(", ")}]` : "",

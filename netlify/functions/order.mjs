@@ -57,7 +57,7 @@ export default async (req, context) => {
     });
   }
 
-  await sendPurchase({
+  const capi = await sendPurchase({
     value: total,
     eventId: value.eventId,
     eventSourceUrl: value.pageUrl,
@@ -70,9 +70,10 @@ export default async (req, context) => {
     fbp: value.fbp,
     fbc: value.fbc,
     contentIds: variationIds,
+    test: value.test,
   });
 
-  return json(200, { ok: true, order_id: id, value: total, currency: "PHP", content_ids: variationIds });
+  return json(200, { ok: true, order_id: id, value: total, currency: "PHP", content_ids: variationIds, ...(value.test ? { test: true, capi } : {}) });
 };
 
 export const config = { path: "/api/order" };
