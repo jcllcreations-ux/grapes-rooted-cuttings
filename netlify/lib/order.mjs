@@ -106,10 +106,10 @@ export function buildPancakeOrder(v, { abandoned = false } = {}) {
   ].filter(Boolean);
 
   const order = {
-    bill_full_name: v.name || "(no name yet)",
+    bill_full_name: v.name || "(WALANG PANGALAN - abandoned form)",
     bill_phone_number: v.phone,
     shipping_address: {
-      full_name: v.name || "(no name yet)",
+      full_name: v.name || "(WALANG PANGALAN - abandoned form)",
       phone_number: v.phone,
       address: v.address,
       province_id: v.provinceId || undefined,
