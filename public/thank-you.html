@@ -57,7 +57,7 @@
       // ?demo=1 shows sample details so the page can be previewed (no Purchase is sent).
       var demo = q.get("demo") === "1";
       if (q.get("dup") === "1") document.getElementById("dup-note").hidden = false;
-      if (demo) { o = { name: "Juan Dela Cruz", phone: "09171234567", address: "Purok 3, Barangay Mamatid, Cabuyao, Laguna", product: "15pcs (\u20b1698)" }; set("order-value", "\u20b1698"); }
+      if (demo) { o = { name: "Juan Dela Cruz", phone: "09171234567", address: "Purok 3, Barangay San Isidro, Lipa City, Batangas", product: "15pcs (\u20b1698)" }; set("order-value", "\u20b1698"); }
       set("c-name", o.name); set("c-phone", o.phone); set("c-address", o.address);
       if (o.product) set("c-product", "Rooted grapes cuttings " + o.product + " + free planting guide, soil mix, seedling bags"); else document.getElementById("row-product").style.display = "none";
       if (o.name) set("first-name", ", " + o.name.split(" ")[0].slice(0, 30));
