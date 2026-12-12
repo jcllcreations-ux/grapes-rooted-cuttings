@@ -85,7 +85,7 @@ export default async () => {
       if (list.length < 100 || oldest < stop) break;
     }
     const left = stockSince ? Math.max(0, stock.pcs - soldPcs) : null;
-    return json(200, { items, today, stock_left: left, stock_unit: stock.unit || "pcs", stock_low: left !== null && left < stock.lowAt }, headers);
+    return json(200, { items, today, sold_batch: stockSince ? soldPcs : null, stock_left: left, stock_unit: stock.unit || "pcs", stock_low: left !== null && left < stock.lowAt }, headers);
   } catch (err) {
     console.error("recent-orders", err.message);
     return json(200, { items: [], today: 0 }, { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "public, s-maxage=60" });
