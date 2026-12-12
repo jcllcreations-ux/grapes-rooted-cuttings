@@ -52,8 +52,20 @@
       box.className = "rp-pop"; box.setAttribute("role", "status"); box.setAttribute("aria-live", "polite");
       document.body.appendChild(box);
       var i = 0, shown = 0, timer;
+      // No pop-ups while the visitor is at the order form: they must not cover the fields.
+      var atForm = false, formSec = document.getElementById("order");
+      if (formSec && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          atForm = es[0].isIntersecting;
+          if (atForm) box.classList.remove("on");
+        }, { rootMargin: "120px 0px 120px 0px" }).observe(formSec);
+      }
+      document.addEventListener("focusin", function (e) {
+        if (e.target.closest && e.target.closest("form")) { atForm = true; box.classList.remove("on"); }
+      });
       function next() {
         if (shown >= MAX_SHOWS) return;
+        if (atForm) { timer = setTimeout(next, 4000); return; }
         var o = items[i++ % items.length]; shown++;
         box.innerHTML =
           '<img src="/media/rev2.webp" alt="">' +

@@ -401,6 +401,17 @@
         }
       } catch {}
     }
+    // Barangay box is hidden: find the barangay inside the typed address.
+    if (sel.district.value && !sel.commune.value) {
+      for (let t = 0; t < 12 && sel.commune.options.length < 2; t++) await new Promise((r) => setTimeout(r, 250));
+      const addr = " " + fold($("address").value) + " ";
+      let best = null;
+      [...sel.commune.options].forEach((o) => {
+        const k = fold(o.text).replace(/^(barangay|brgy|bgy|poblacion of) /, "");
+        if (o.value && k.length > 2 && addr.includes(" " + k + " ") && (!best || k.length > best.k.length)) best = { v: o.value, k };
+      });
+      if (best) sel.commune.value = best.v;
+    }
     const p = payload();
     const errors = check(p);
     // City/barangay not picked from the list never blocks the order: it goes in
