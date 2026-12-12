@@ -92,7 +92,6 @@
   const cityBox = document.getElementById("city-search");
   const manualBtn = document.getElementById("addr-manual");
   const manualBox = document.getElementById("addr-manual-box");
-  let addrNudged = false;
   let cityRows = null, cityLoading = null, picked = false, shown = [], active = -1;
   const fold = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   const pretty = (t) => String(t || "").replace(/-/g, " ").toLowerCase().replace(/(^|[\s(])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
@@ -266,7 +265,6 @@
       commune_name: label(sel.commune),
       address: $("address").value,
       city_text: cityInput && !sel.district.value ? cityInput.value : "",
-      addr_unverified: addrNudged ? "1" : "",
       packs: [...form.querySelectorAll('input[name="packs"]:checked')].map((c) => c.value),
       website: $("website") ? $("website").value : "",
       page_url: location.href,
@@ -389,22 +387,30 @@
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (submitted) return;
+    // City typed but not tapped in the list: pick it if the text matches one city.
+    if (cityInput && !sel.district.value && cityInput.value.trim()) {
+      try {
+        await loadCities();
+        const q = fold(cityInput.value);
+        const hits = (cityRows || []).filter((r) => q === r.k || q.startsWith(r.k + " ") || q === r.k + " " + r.kp);
+        const byName = hits.filter((r) => q === r.k || q.startsWith(r.k + " " + r.kp));
+        const pickRow = (byName.length === 1 ? byName : hits.length === 1 ? hits : [])[0];
+        if (pickRow) {
+          shown = [pickRow];
+          choose(0);
+        }
+      } catch {}
+    }
     const p = payload();
     const errors = check(p);
-    // City/barangay not picked from the list: ask once. If they press Order
-    // again, take the order anyway (the confirmation call fixes the address).
+    // City/barangay not picked from the list never blocks the order: it goes in
+    // with the typed city and a note, and the confirmation call fixes it.
     const addrOnly = Object.keys(errors).every((k) => k === "district_id" || k === "commune_id");
-    if (Object.keys(errors).length && addrOnly && !addrNudged) {
-      addrNudged = true;
-      trackStep("AddressNudge", {});
-      if (errors.district_id) errors.district_id += " Kung hindi makita, pindutin ulit ang Order button at tatawagan ka namin para dito.";
-      else if (errors.commune_id) errors.commune_id += " Kung hindi makita, pindutin ulit ang Order button.";
-      return showErrors(errors);
-    }
-    if (Object.keys(errors).length && !(addrOnly && addrNudged)) return showErrors(errors);
-    if (addrOnly && addrNudged && Object.keys(errors).length) {
-      p.addr_unverified = "1";
+    if (Object.keys(errors).length && !addrOnly) return showErrors(errors);
+    if (Object.keys(errors).length) {
       if ((p.address + " " + p.city_text).trim().length < 6) return showErrors({ address: "Ilagay ang buong address (street, barangay, city)." });
+      p.addr_unverified = "1";
+      trackStep("AddressUnverified", {});
     } else p.addr_unverified = "";
     showErrors({});
 
