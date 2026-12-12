@@ -3,7 +3,8 @@
 import { parseForm, buildPancakeOrder, json } from "../lib/order.mjs";
 import { orders, PancakeError } from "../lib/pancake.mjs";
 import { sendPurchase } from "../lib/meta.mjs";
-import { recentForPhone, findDuplicateOrder, findDraft } from "../lib/dedupe.mjs";
+import { recentForPhone, findDuplicateOrder, findDraft, looksDuplicate } from "../lib/dedupe.mjs";
+import { applyTags, TAG } from "../lib/tags.mjs";
 
 const orderId = (res) => res?.data?.id ?? res?.id ?? null;
 
@@ -55,6 +56,15 @@ export default async (req, context) => {
       ok: false,
       error: "Hindi namin na-save ang order. Paki-try ulit o i-message kami sa Facebook.",
     });
+  }
+
+  // Tags for the CSR team: every new order needs a confirmation call; a
+  // second order from the same customer is flagged as a possible duplicate.
+  try {
+    const dupe = await looksDuplicate(value, recent, id);
+    await applyTags(id, [TAG.confirm, dupe && TAG.duplicate]);
+  } catch (err) {
+    console.warn("Tagging skipped", err.message);
   }
 
   const capi = await sendPurchase({

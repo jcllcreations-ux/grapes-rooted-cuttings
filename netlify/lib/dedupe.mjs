@@ -33,3 +33,19 @@ export const findAnyRealOrder = (list) => list.find((o) => (o.items || []).lengt
 // orders is_abandoned_order=true, and those must never be overwritten.
 const isOurDraft = (o) => o.is_abandoned_order && !(o.items || []).length && /ABANDONED FORM/.test(o.note || "");
 export const findDraft = (list) => list.find((o) => isOurDraft(o) && ageMin(o) <= ABANDON_WINDOW_MIN) || null;
+
+// Another real order from the same customer in the last 3 days: same phone,
+// or the same full name (people sometimes use a second number).
+const fold = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const isOtherReal = (o, selfId) => (o.items || []).length && String(o.id) !== String(selfId) && ageMin(o) <= 3 * 24 * 60;
+export async function looksDuplicate({ name }, recent, selfId) {
+  if (recent.some((o) => isOtherReal(o, selfId))) return true;
+  const nm = fold(name);
+  if (nm.length < 6 || !nm.includes(" ")) return false;
+  try {
+    const res = await orders.byPhone(name, 10);
+    return (res.data || []).some((o) => !DEAD.has(Number(o.status)) && isOtherReal(o, selfId) && fold(o.bill_full_name) === nm);
+  } catch {
+    return false;
+  }
+}
