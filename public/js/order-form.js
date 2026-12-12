@@ -249,6 +249,9 @@
     updateSummary();
   });
 
+  // 20 pcs is pre-selected in the page: show its price on the button from the start.
+  if (btnPrice && total()) btnPrice.textContent = " · ₱" + total().toLocaleString("en-PH");
+
   const label = (s) => (s.selectedIndex > 0 ? s.options[s.selectedIndex].text : "");
 
   function payload() {
