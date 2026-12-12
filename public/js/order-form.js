@@ -196,13 +196,17 @@
     });
   }
   // Clear a field's red error as soon as the customer fixes it.
-  form.addEventListener("change", (e) => {
+  const clearErr = (e) => {
     const el = e.target;
     if (!el.name || !el.value) return;
     el.removeAttribute("aria-invalid");
     const slot = form.querySelector(`[data-error-for="${el.name}"]`);
     if (slot) slot.textContent = "";
-  });
+  };
+  // While typing too, not only when leaving the field: a red error that stays
+  // after the address is filled in looks like the form is broken.
+  form.addEventListener("input", clearErr);
+  form.addEventListener("change", clearErr);
 
   // One switch to go back to the old 3 dropdowns: set data-addr="dropdowns" on the form.
   if (form.dataset.addr === "dropdowns" && manualBtn) manualBtn.click();
