@@ -164,7 +164,7 @@
     .cod { text-align: center; color: var(--muted); font-size: 14px; margin: 16px 0 12px; }
     .finish { width: 100%; font-size: 17px; padding: 18px; letter-spacing: .04em; }
     .finish[disabled] { opacity: .7; animation: none; }
-    .live-strip { display: flex; justify-content: center; gap: 10px; margin: 14px auto 0; max-width: 460px; }
+    .live-strip { display: flex; justify-content: center; gap: 10px; margin: 14px auto 0; max-width: 300px; }
     .ls-box { flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 2px solid #c4d3ad; border-radius: 14px; padding: 8px 10px; text-align: center; }
     .ls-lbl { display: block; font-size: 14px; color: #3c4935; line-height: 1.25; }
     .ls-box b { display: block; font-size: 26px; font-weight: 800; color: #b8322b; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
@@ -598,7 +598,6 @@
       <h2>Order Na, <span class="accent">Bayad Pagdating</span></h2>
       <div class="live-strip" id="live-strip">
         <div class="ls-box"><span class="ls-lbl">⏰ Natitira ngayong araw</span><b id="day-left">--:--:--</b></div>
-        <div class="ls-box" id="sold-box" hidden><span class="ls-lbl" id="sold-lbl">🔥 Umorder ngayong araw</span><b id="sold-num"></b></div>
       </div>
     </div>
     <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit.</p>
@@ -869,7 +868,7 @@
   })();
 </script>
 <script src="/js/order-form.js?v=7" defer></script>
-<script src="/js/recent-orders.js?v=3" defer></script>
+<script src="/js/recent-orders.js?v=4" defer></script>
 <script>
 // Real countdown to midnight in the Philippines (the end of today's orders count).
 (function () {

@@ -34,20 +34,8 @@
       // Real count of today's orders in the red bar at the top.
       var n = Number(d.today) || 0, slot = document.getElementById("today-count");
       var txt = "";
-      if (n >= 5) txt += "<b>" + n + "</b> na ang umorder ngayong araw. ";
       if (d.stock_left > 0) txt += "<b>" + Number(d.stock_left).toLocaleString("en-PH") + " " + (d.stock_unit === "bundles" ? "bundles" : "pcs") + "</b> na lang ang natitira sa batch na ito. ";
       if (slot && txt) { slot.innerHTML = txt; slot.hidden = false; }
-      // Real sold count next to the timer: today's orders, or this batch's sales early in the day.
-      var sb = document.getElementById("sold-box");
-      if (sb) {
-        var sold = Number(d.sold_batch) || 0;
-        if (n >= 3) { document.getElementById("sold-num").textContent = n; sb.hidden = false; }
-        else if (sold >= 10) {
-          document.getElementById("sold-lbl").textContent = "🔥 Nabenta sa batch na ito";
-          document.getElementById("sold-num").textContent = sold.toLocaleString("en-PH") + " " + (d.stock_unit === "bundles" ? "bundles" : "pcs");
-          sb.hidden = false;
-        }
-      }
       // Short text for the sticky top bar; "malapit nang maubos" only when stock is really low.
       var top = document.getElementById("topbar-txt"), left = Number(d.stock_left) || 0;
       if (top && left > 0) {
