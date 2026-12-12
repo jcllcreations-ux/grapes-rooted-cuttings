@@ -626,14 +626,14 @@
             <div><select id="f-district" name="district_id" aria-label="City" required disabled></select></div>
           </div>
         </div>
-        <div class="field" hidden>
+        <div class="field">
           <label class="lbl" for="f-commune">Barangay</label>
           <select id="f-commune" name="commune_id" required disabled></select>
           <div class="field-error" data-error-for="commune_id"></div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-address">Barangay, street, house no.</label>
-          <input id="f-address" name="address" autocomplete="street-address" placeholder="Brgy. San Isidro, Purok 2, tapat ng chapel" required>
+          <label class="lbl" for="f-address">House no., street, landmark</label>
+          <input id="f-address" name="address" autocomplete="street-address" placeholder="Blk 8 Lot 28, Rizal St., tapat ng chapel" required>
           <div class="field-error" data-error-for="address"></div>
         </div>
 
@@ -867,7 +867,7 @@
     window.addEventListener("scroll", function () { var t = scrollY < 500; if (t !== top) { top = t; update(); } }, { passive: true });
   })();
 </script>
-<script src="/js/order-form.js?v=8" defer></script>
+<script src="/js/order-form.js?v=9" defer></script>
 <script src="/js/recent-orders.js?v=4" defer></script>
 <script>
 // Real countdown to midnight in the Philippines (the end of today's orders count).
