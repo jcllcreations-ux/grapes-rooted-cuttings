@@ -163,7 +163,13 @@
     .summary b { font-family: var(--display); font-weight: 400; font-size: 24px; color: #fff; }
     .cod { text-align: center; color: var(--muted); font-size: 14px; margin: 16px 0 12px; }
     .finish { width: 100%; font-size: 17px; padding: 18px; letter-spacing: .04em; }
-    .finish[disabled] { opacity: .7; }
+    .finish[disabled] { opacity: .7; animation: none; }
+    /* Finish button: slow, gentle heartbeat; price on its own line */
+    .finish { display: block; line-height: 1.2; animation: hbf 3.2s ease-in-out infinite; }
+    .finish #btn-price { display: block; font-size: .9em; margin-top: 3px; }
+    .finish #btn-price:empty { display: none; }
+    @keyframes hbf { 0%, 45%, 100% { transform: scale(1); } 10% { transform: scale(1.035); } 20% { transform: scale(1); } 30% { transform: scale(1.025); } }
+    @media (prefers-reduced-motion: reduce) { .finish { animation: none; } }
     [data-form-status] { color: #ffd2d2; background: rgba(239,75,75,.15); border: 1px solid rgba(239,75,75,.5); border-radius: 12px; font-size: 14px; text-align: center; margin-top: 12px; padding: 9px; }
     [data-form-status]:empty { display: none; }
     .assure { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
@@ -586,9 +592,9 @@
     <div class="center">
       <p class="eyebrow">Cash on delivery</p>
       <h2>Order Na, <span class="accent">Bayad Pagdating</span></h2>
-      <p class="selling">📞 <span>Tatawagan ka namin para i-confirm bago ipadala</span></p>
+      <p class="selling">🚚 <span>Nationwide delivery, bayad pagdating</span></p>
     </div>
-    <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit. Tatawagan ka namin para i-confirm.</p>
+    <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit.</p>
     <div class="form-card">
       <form id="order-form" data-price="498" data-addr="search" novalidate>
         <div class="field">
@@ -645,7 +651,7 @@
         <button class="btn btn-mint finish" type="submit">FINISH ORDER NOW<span id="btn-price"></span></button>
         <p data-form-status role="alert"></p>
         <ul class="assure">
-          <li>Tatawagan ka namin para i-confirm bago ipadala</li>
+          <li>Nationwide delivery, kahit saan sa Pilipinas</li>
           <li>Libreng planting guide, soil mix at seedling bags</li>
           <li>Check goods, then pay</li>
         </ul>
@@ -855,7 +861,7 @@
     window.addEventListener("scroll", function () { var t = scrollY < 500; if (t !== top) { top = t; update(); } }, { passive: true });
   })();
 </script>
-<script src="/js/order-form.js?v=6" defer></script>
+<script src="/js/order-form.js?v=7" defer></script>
 <script src="/js/recent-orders.js?v=2" defer></script>
 <script src="/js/pixel.js" data-view-content="498" defer></script>
 <script src="/js/ga.js?v=2" defer></script>

@@ -240,7 +240,7 @@
   form.addEventListener("change", (e) => {
     if (e.target.name !== "packs") return;
     const t = total();
-    if (btnPrice) btnPrice.textContent = t ? " · ₱" + t.toLocaleString("en-PH") : "";
+    if (btnPrice) btnPrice.textContent = t ? "₱" + t.toLocaleString("en-PH") : "";
     const slot = form.querySelector('[data-error-for="packs"]');
     if (slot && t) slot.textContent = "";
     trackStep("PackSelected", { currency: "PHP", value: t, content_ids: [e.target.value] });
@@ -249,7 +249,7 @@
   });
 
   // 20 pcs is pre-selected in the page: show its price on the button from the start.
-  if (btnPrice && total()) btnPrice.textContent = " · ₱" + total().toLocaleString("en-PH");
+  if (btnPrice && total()) btnPrice.textContent = "₱" + total().toLocaleString("en-PH");
 
   const label = (s) => (s.selectedIndex > 0 ? s.options[s.selectedIndex].text : "");
 
