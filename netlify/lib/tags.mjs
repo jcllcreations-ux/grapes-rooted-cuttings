@@ -10,11 +10,13 @@ export const TAG = {
 };
 const NAMES = { 45: "Call confirmation needed", 49: "Duplicate Order", 51: "ABANDONED FORM - TAWAGAN" };
 
+// Sets the order's tags to exactly `ids` (an empty list clears them).
 export async function applyTags(id, ids) {
   ids = [...new Set(ids.filter(Boolean))];
-  if (!id || !ids.length) return false;
+  if (!id) return false;
   // Pancake has taken tags both as ids and as {id, name}; try ids first.
-  for (const tags of [ids, ids.map((i) => ({ id: i, name: NAMES[i] }))]) {
+  const tries = ids.length ? [ids, ids.map((i) => ({ id: i, name: NAMES[i] }))] : [[]];
+  for (const tags of tries) {
     try {
       const res = await orders.update(id, { tags });
       const got = (res?.data?.tags || []).map((t) => Number(t?.id ?? t));

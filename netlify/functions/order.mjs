@@ -36,7 +36,7 @@ export default async (req, context) => {
     return json(200, { ok: true, order_id: dup.id, value: total, currency: "PHP", duplicate: true });
   }
 
-  let id;
+  let id, draftUsed = false;
   try {
     // If this visitor was saved earlier as an abandoned form, complete that
     // order instead of creating a duplicate.
@@ -44,6 +44,7 @@ export default async (req, context) => {
     if (draftId) {
       try {
         id = orderId(await orders.update(draftId, order)) ?? draftId;
+        draftUsed = true;
       } catch (err) {
         console.warn("Draft update failed, creating a new order", err.message);
       }
@@ -58,11 +59,14 @@ export default async (req, context) => {
     });
   }
 
-  // Tags for the CSR team: every new order needs a confirmation call; a
-  // second order from the same customer is flagged as a possible duplicate.
+  // Tags for the CSR team (user's rule, Dec 13): a complete order gets no
+  // "Call confirmation needed"; only one whose city/barangay was not picked
+  // does. A second order from the same customer gets "Duplicate Order".
+  // Setting the list also clears the abandoned-form tag when a draft converts.
   try {
     const dupe = await looksDuplicate(value, recent, id);
-    await applyTags(id, [TAG.confirm, dupe && TAG.duplicate]);
+    const tags = [value.addrUnverified && TAG.confirm, dupe && TAG.duplicate].filter(Boolean);
+    if (tags.length || draftUsed) await applyTags(id, tags);
   } catch (err) {
     console.warn("Tagging skipped", err.message);
   }
