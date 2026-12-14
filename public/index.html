@@ -143,6 +143,9 @@
     .city-list li[aria-selected="true"], .city-list li:active, .city-list li:hover { background: rgba(91,183,132,.18); }
     .city-list .none { color: var(--muted); cursor: default; font-size: 14px; }
     .city-search.picked input { border-color: var(--mint); }
+    .city-list .pick-head { cursor: default; font-weight: 800; font-size: 16px; padding: 8px 12px 6px; background: none !important; }
+    .city-hint { margin-top: 8px; background: #fff4c2; border: 2px solid #d4a20b; color: #5a3d00; border-radius: 10px; padding: 10px 12px; font-size: 17px; line-height: 1.35; }
+    .lbl-tip { font-weight: 600; font-size: .85em; opacity: .8; }
     .addr-manual { background: none; border: 0; padding: 6px 0 0 4px; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .packs { display: grid; gap: 10px; margin: 6px 0 4px; }
@@ -614,11 +617,12 @@
           <div class="field-error" data-error-for="phone"></div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-city">City / Bayan</label>
+          <label class="lbl" for="f-city">City / Bayan <small class="lbl-tip">(i-type, tapos pindutin sa listahan)</small></label>
           <div class="city-search" id="city-search">
             <input id="f-city" type="search" autocomplete="off" autocapitalize="words" enterkeyhint="search" placeholder="I-type, hal. Lipa City" aria-autocomplete="list" aria-controls="city-list">
             <ul id="city-list" class="city-list" role="listbox" hidden></ul>
           </div>
+          <div class="city-hint" id="city-hint" hidden>☝️ I-type ang city/bayan, tapos <b>PINDUTIN</b> ang tamang pangalan sa listahan na lalabas.</div>
           <div class="field-error" data-error-for="district_id"></div>
           <button type="button" class="addr-manual" id="addr-manual">Hindi makita? Piliin sa listahan</button>
           <div class="row2" id="addr-manual-box" hidden>
@@ -867,8 +871,8 @@
     window.addEventListener("scroll", function () { var t = scrollY < 500; if (t !== top) { top = t; update(); } }, { passive: true });
   })();
 </script>
-<script src="/js/order-form.js?v=10" defer></script>
-<script src="/js/exit-offer.js?v=1" defer></script>
+<script src="/js/order-form.js?v=11" defer></script>
+<script src="/js/exit-offer.js?v=2" defer></script>
 <script src="/js/recent-orders.js?v=4" defer></script>
 <script>
 // Real countdown to midnight in the Philippines (the end of today's orders count).

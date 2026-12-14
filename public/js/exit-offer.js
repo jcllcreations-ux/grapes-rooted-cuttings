@@ -1,6 +1,7 @@
-// Last-chance pop-up: shown once per visit to someone about to leave without
-// ordering. Phone triggers: the Back button, or 40 s idle after starting the
-// form. Desktop: mouse leaving through the top of the window.
+// Last-chance pop-up: shown once per visit, only to someone actually leaving
+// without ordering. Phones: the Back button. Desktop: the mouse leaving
+// through the top of the window. (No idle timer: slow typists were getting
+// the offer while they were still ordering.)
 // The offer itself is set in OFFER; the order carries exit_offer so the
 // warehouse sees it in the Pancake note.
 (function () {
@@ -92,20 +93,9 @@
     });
   } catch (e) {}
 
-  // 2) Started the form, then stopped for 40 s without sending.
-  var started = false, idle;
-  function poke() {
-    if (!started) return;
-    clearTimeout(idle);
-    idle = setTimeout(function () { show("idle"); }, 40000);
-  }
-  if (form) {
-    form.addEventListener("input", function () { started = true; poke(); });
-    form.addEventListener("submit", function () { shown = true; clearTimeout(idle); }, true);
-  }
-  ["scroll", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, poke, { passive: true }); });
+  if (form) form.addEventListener("submit", function () { shown = true; }, true);
 
-  // 3) Desktop: mouse leaves through the top (toward the tab bar / close).
+  // 2) Desktop: mouse leaves through the top (toward the tab bar / close).
   document.addEventListener("mouseout", function (e) {
     if (!e.relatedTarget && e.clientY <= 0 && window.innerWidth > 900) show("mouse");
   });

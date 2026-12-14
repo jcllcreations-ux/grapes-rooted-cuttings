@@ -98,10 +98,56 @@
   function loadCities() {
     if (!cityLoading) {
       cityLoading = fetch("/api/cities").then((r) => r.json()).then((d) => {
-        cityRows = (d.rows || []).map((r) => ({ pid: r[0], pn: pretty(r[1]), did: r[2], dn: pretty(r[3]), k: fold(r[3]), kp: fold(r[1]) }));
+        cityRows = (d.rows || []).map((r) => {
+          const row = { pid: r[0], pn: pretty(r[1]), did: r[2], dn: pretty(r[3]), k: fold(r[3]), kp: fold(r[1]) };
+          row.v = cityNames(row.k, row.kp);
+          return row;
+        });
       }).catch(() => { cityLoading = null; });
     }
     return cityLoading;
+  }
+  // Ways a buyer may write a city: "Isabela-alicia" -> "alicia",
+  // "Carcar-city" -> "carcar city" / "carcar", "City of Masbate" -> "masbate".
+  function cityNames(k, kp) {
+    const out = new Set([k]);
+    let b = k;
+    if (kp && b.startsWith(kp + " ") && b.length > kp.length + 1) b = b.slice(kp.length + 1);
+    out.add(b);
+    const noCity = b.replace(/^city of /, "").replace(/ city$/, "").trim();
+    if (noCity.length >= 3) out.add(noCity);
+    return [...out].filter((x) => x.length >= 3);
+  }
+  // Cities named anywhere inside a longer text (a full address typed in the
+  // city box or in the address box). A city whose province is also named
+  // ranks first. Returns rows, best first.
+  function citiesIn(text) {
+    const t = " " + fold(text) + " ";
+    if (t.trim().length < 3 || !cityRows) return [];
+    const hits = [];
+    for (const r of cityRows) {
+      let len = 0;
+      for (const n of r.v) if (n.length > len && t.includes(" " + n + " ")) len = n.length;
+      if (!len) continue;
+      const prov = r.kp && (t.includes(" " + r.kp + " ") || t.includes(" " + r.kp.split(" ")[0] + " "));
+      hits.push([prov ? 1 : 0, len, r]);
+    }
+    hits.sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+    return hits.map((h) => h[2]);
+  }
+  // One sure city from a text, or null when it could be more than one.
+  function sureCity(text) {
+    const rows = citiesIn(text);
+    if (!rows.length) return null;
+    const t = " " + fold(text) + " ";
+    const withProv = rows.filter((r) => r.kp && (t.includes(" " + r.kp + " ") || t.includes(" " + r.kp.split(" ")[0] + " ")));
+    if (withProv.length === 1) return withProv[0];
+    if (!withProv.length && rows.length === 1) return rows[0];
+    if (withProv.length > 1) {
+      const best = withProv.filter((r) => Math.max(...r.v.map((n) => (t.includes(" " + n + " ") ? n.length : 0))) === Math.max(...withProv[0].v.map((n) => (t.includes(" " + n + " ") ? n.length : 0))));
+      if (best.length === 1) return best[0];
+    }
+    return null;
   }
   function setOne(select, id, text) {
     fill(select, [{ id, name: text }], text);
@@ -124,10 +170,15 @@
       .sort((a, b) => a[0] - b[0] || a[1] - b[1])
       .slice(0, 8)
       .map((x) => x[2]);
+    if (!shown.length) shown = citiesIn(cityInput.value).slice(0, 6);
     if (!shown.length) {
       cityList.innerHTML = '<li class="none">Walang tugma. Subukan ang ibang spelling, o <u>i-tap dito para piliin sa listahan</u>.</li>';
       cityList.firstChild.addEventListener("mousedown", (e) => { e.preventDefault(); cityList.hidden = true; manualBtn && manualBtn.click(); });
     } else {
+      const head = document.createElement("li");
+      head.className = "pick-head";
+      head.textContent = "👇 PINDUTIN ang city / bayan mo:";
+      cityList.appendChild(head);
       shown.forEach((r, i) => {
         const li = document.createElement("li");
         li.setAttribute("role", "option");
@@ -181,7 +232,18 @@
         choose(active >= 0 ? active : 0);
       } else if (e.key === "Escape") cityList.hidden = true;
     });
-    cityInput.addEventListener("blur", () => setTimeout(() => (cityList.hidden = true), 150));
+    // Left the box without tapping a city: pick it if the text names exactly
+    // one city, otherwise show a big reminder to tap one in the list.
+    const hint = document.getElementById("city-hint");
+    cityInput.addEventListener("blur", () => setTimeout(async () => {
+      cityList.hidden = true;
+      if (picked || !cityInput.value.trim()) { if (hint) hint.hidden = true; return; }
+      await loadCities();
+      const r = sureCity(cityInput.value);
+      if (r) { shown = [r]; choose(0); if (hint) hint.hidden = true; }
+      else if (hint) hint.hidden = false;
+    }, 180));
+    cityInput.addEventListener("focus", () => { if (hint) hint.hidden = true; if (!picked && cityInput.value.trim().length >= 2) loadCities().then(render); });
     if ("requestIdleCallback" in window) requestIdleCallback(loadCities, { timeout: 4000 });
   }
   if (manualBtn) {
@@ -393,13 +455,15 @@
     ev.preventDefault();
     if (submitted) return;
     // City typed but not tapped in the list: pick it if the text matches one city.
-    if (cityInput && !sel.district.value && cityInput.value.trim()) {
+    if (cityInput && !sel.district.value && (cityInput.value.trim() || $("address").value.trim())) {
       try {
         await loadCities();
         const q = fold(cityInput.value);
-        const hits = (cityRows || []).filter((r) => q === r.k || q.startsWith(r.k + " ") || q === r.k + " " + r.kp);
+        const hits = q ? (cityRows || []).filter((r) => q === r.k || q.startsWith(r.k + " ") || q === r.k + " " + r.kp) : [];
         const byName = hits.filter((r) => q === r.k || q.startsWith(r.k + " " + r.kp));
-        const pickRow = (byName.length === 1 ? byName : hits.length === 1 ? hits : [])[0];
+        // Then a city named inside the city text or the street address.
+        const pickRow = (byName.length === 1 ? byName : hits.length === 1 ? hits : [])[0] ||
+          sureCity(cityInput.value) || sureCity($("address").value) || sureCity(cityInput.value + " " + $("address").value);
         if (pickRow) {
           shown = [pickRow];
           choose(0);
