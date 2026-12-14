@@ -277,6 +277,7 @@
       fbc: fbc(),
       draft_order_id: store.getItem("gr_draft_id") || "",
       test: params.get("test") === "1" ? "1" : "",
+      exit_offer: window.grExitOffer || "",
     };
     UTM.forEach((k) => (p[k] = store.getItem(k) || ""));
     return p;

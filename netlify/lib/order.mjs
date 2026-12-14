@@ -17,6 +17,11 @@ const clean = (v, max = 200) =>
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id"];
 
 // Validates the browser's form data. Returns { errors, value }.
+// Last-chance pop-up offers (public/js/exit-offer.js). Text goes in the note.
+const EXIT_OFFERS = {
+  bonus3: "🎁 EXIT OFFER: +3 LIBRENG rooted cuttings - IDAGDAG SA PACK",
+};
+
 export function parseForm(input, { partial = false } = {}) {
   const errors = {};
   const phone = normalizePhone(input.phone);
@@ -70,6 +75,7 @@ export function parseForm(input, { partial = false } = {}) {
       addrUnverified: addrUnverified && !(provinceId && districtId && communeId),
       cityText,
       packs,
+      exitOffer: EXIT_OFFERS[clean(input.exit_offer, 20)] ? clean(input.exit_offer, 20) : "",
       utm,
       pageUrl: clean(input.page_url, 1000),
       eventId: clean(input.event_id, 64),
@@ -100,6 +106,7 @@ export function buildPancakeOrder(v, { abandoned = false } = {}) {
     abandoned ? "TAWAGAN AGAD - ABANDONED FORM: hindi natapos ang order sa landing page. I-call back para ma-confirm." : "",
     v.address ? `address: ${v.address}` : "",
     chosen.length ? `packs: [${chosen.map((p) => p.label).join(", ")}]` : "",
+    v.exitOffer ? EXIT_OFFERS[v.exitOffer] : "",
     abandoned && chosen.length ? `(napili pero hindi na-submit, total PHP ${chosen.reduce((s, p) => s + p.price, 0)})` : "",
     "Netlify landing page",
     v.eventId ? `event_id: ${v.eventId}` : "",
