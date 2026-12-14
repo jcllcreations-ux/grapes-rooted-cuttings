@@ -81,6 +81,8 @@
   // Already accepted earlier in this visit (e.g. page reload): keep the badge.
   try { if (ss.getItem("gr_exit_offer") === OFFER.id) { window.grExitOffer = OFFER.id; addBadge(); } } catch (e) {}
   if (shown) return;
+  // Preview link (?exit=1): open the pop-up after 2 s so the owner can see it.
+  if (/[?&]exit=1/.test(location.search)) setTimeout(function () { show("preview"); }, 2000);
 
   // 1) Back button (phones): one extra history entry catches the first Back.
   try {
