@@ -66,13 +66,13 @@
     }
   }
 
-  load("province", "", sel.province, "Province");
-  fill(sel.district, [], "City / Municipality");
+  load("province", "", sel.province, "Piliin ang province");
+  fill(sel.district, [], "Piliin ang city / bayan");
   fill(sel.commune, [], "Barangay");
 
   sel.province.addEventListener("change", () => {
     fill(sel.commune, [], "Barangay");
-    load("district", `&province_id=${encodeURIComponent(sel.province.value)}`, sel.district, "City / Municipality");
+    load("district", `&province_id=${encodeURIComponent(sel.province.value)}`, sel.district, "Piliin ang city / bayan");
   });
   sel.district.addEventListener("change", () => {
     trackStep("CitySelected", { province: label(sel.province) });
@@ -81,7 +81,7 @@
       "commune",
       `&province_id=${encodeURIComponent(sel.province.value)}&district_id=${encodeURIComponent(sel.district.value)}`,
       sel.commune,
-      "Barangay"
+      "Piliin ang barangay"
     );
   });
 
@@ -214,7 +214,7 @@
       if (picked) {
         picked = false;
         cityBox.classList.remove("picked");
-        fill(sel.district, [], "City / Municipality");
+        fill(sel.district, [], "Piliin ang city / bayan");
         fill(sel.commune, [], "Barangay");
         sel.province.value = "";
       }
@@ -252,8 +252,8 @@
       manualBtn.hidden = true;
       cityBox.hidden = true;
       cityInput.closest("form").querySelector('label[for="f-city"]').hidden = true;
-      load("province", "", sel.province, "Province");
-      fill(sel.district, [], "City / Municipality");
+      load("province", "", sel.province, "Piliin ang province");
+      fill(sel.district, [], "Piliin ang city / bayan");
       fill(sel.commune, [], "Barangay");
     });
   }

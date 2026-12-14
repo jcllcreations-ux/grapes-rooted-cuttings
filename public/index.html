@@ -605,7 +605,7 @@
     </div>
     <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit.</p>
     <div class="form-card">
-      <form id="order-form" data-price="498" data-addr="search" novalidate>
+      <form id="order-form" data-price="498" data-addr="dropdowns" novalidate>
         <div class="field">
           <label class="lbl" for="f-name">Buong pangalan</label>
           <input id="f-name" name="name" autocomplete="name" placeholder="Juan Dela Cruz" required>
@@ -625,9 +625,12 @@
           <div class="city-hint" id="city-hint" hidden>☝️ I-type ang city/bayan, tapos <b>PINDUTIN</b> ang tamang pangalan sa listahan na lalabas.</div>
           <div class="field-error" data-error-for="district_id"></div>
           <button type="button" class="addr-manual" id="addr-manual">Hindi makita? Piliin sa listahan</button>
-          <div class="row2" id="addr-manual-box" hidden>
-            <div><select id="f-province" name="province_id" aria-label="Province" required></select><div class="field-error" data-error-for="province_id"></div></div>
-            <div><select id="f-district" name="district_id" aria-label="City" required disabled></select></div>
+          <div class="addr-drop" id="addr-manual-box" hidden>
+            <label class="lbl" for="f-province">Province</label>
+            <select id="f-province" name="province_id" required></select>
+            <div class="field-error" data-error-for="province_id"></div>
+            <label class="lbl" for="f-district" style="margin-top:14px">City / Bayan</label>
+            <select id="f-district" name="district_id" required disabled></select>
           </div>
         </div>
         <div class="field">
@@ -871,7 +874,7 @@
     window.addEventListener("scroll", function () { var t = scrollY < 500; if (t !== top) { top = t; update(); } }, { passive: true });
   })();
 </script>
-<script src="/js/order-form.js?v=11" defer></script>
+<script src="/js/order-form.js?v=12" defer></script>
 <script src="/js/exit-offer.js?v=2" defer></script>
 <script src="/js/recent-orders.js?v=4" defer></script>
 <script>
