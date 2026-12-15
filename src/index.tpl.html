@@ -500,15 +500,85 @@
       </div>
       <div class="price"><s>₱999</s><b>₱399</b><span>/ 5pcs</span></div>
       <p class="allin">+ shipping fee. Bayad pagdating (COD).</p>
-      <p class="qp-lbl">👇 Pindutin ang gusto mong pack para mag-order:</p>
-      <div class="qpacks">
-        <a class="qp qp-best" href="#order" data-pick="p20"><span class="qp-tag">Pinakasulit</span><b>20 pcs</b><span>₱699 · Free shipping</span></a>
-        <a class="qp" href="#order" data-pick="p5"><b>5 pcs</b><span>₱498</span></a>
-        <a class="qp" href="#order" data-pick="p15"><b>15 pcs</b><span>₱698</span></a>
-        <a class="qp" href="#order" data-pick="p25"><b>25 pcs</b><span>₱898</span></a>
-        <a class="qp" href="#order" data-pick="p35"><b>35 pcs</b><span>₱998</span></a>
+      <p class="qp-cod">👇 Mag-order sa ibaba. Cash on Delivery: babayaran mo pagdating.</p>
+    </div>
+  </section>
+
+  <!-- Order form (moved up Dec 16; was after Customer photos) -->
+  <section class="order" id="order">
+    <div class="center">
+      <p class="eyebrow">Cash on delivery</p>
+      <h2>Order Na, <span class="accent">Bayad Pagdating</span></h2>
+      <div class="live-strip" id="live-strip">
+        <div class="ls-box"><span class="ls-lbl">⏰ Natitira ngayong araw</span><b id="day-left">--:--:--</b></div>
       </div>
-      <p class="qp-cod">Cash on Delivery: babayaran mo pagdating</p>
+    </div>
+    <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit.</p>
+    <div class="form-card">
+      <form id="order-form" data-price="498" data-addr="dropdowns" novalidate>
+        <div class="field">
+          <label class="lbl" for="f-name">Buong pangalan</label>
+          <input id="f-name" name="name" autocomplete="name" placeholder="Juan Dela Cruz" required>
+          <div class="field-error" data-error-for="name"></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-phone">Contact number</label>
+          <div class="phone-wrap"><span class="cc">+63</span><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9XX XXX XXXX" maxlength="16" required><span class="ok" aria-hidden="true">✓</span></div>
+          <div class="field-error" data-error-for="phone"></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-city">City / Bayan <small class="lbl-tip">(i-type, tapos pindutin sa listahan)</small></label>
+          <div class="city-search" id="city-search">
+            <input id="f-city" type="search" autocomplete="off" autocapitalize="words" enterkeyhint="search" placeholder="I-type, hal. Lipa City" aria-autocomplete="list" aria-controls="city-list">
+            <ul id="city-list" class="city-list" role="listbox" hidden></ul>
+          </div>
+          <div class="city-hint" id="city-hint" hidden>☝️ I-type ang city/bayan, tapos <b>PINDUTIN</b> ang tamang pangalan sa listahan na lalabas.</div>
+          <div class="field-error" data-error-for="district_id"></div>
+          <button type="button" class="addr-manual" id="addr-manual">Hindi makita? Piliin sa listahan</button>
+          <div class="addr-drop" id="addr-manual-box" hidden>
+            <label class="lbl" for="f-province">Province</label>
+            <select id="f-province" name="province_id" required></select>
+            <div class="field-error" data-error-for="province_id"></div>
+            <label class="lbl" for="f-district" style="margin-top:14px">City / Bayan</label>
+            <select id="f-district" name="district_id" required disabled></select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-commune">Barangay</label>
+          <select id="f-commune" name="commune_id" required disabled></select>
+          <div class="field-error" data-error-for="commune_id"></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-address">House no., street, landmark</label>
+          <input id="f-address" name="address" autocomplete="street-address" placeholder="Blk 8 Lot 28, Rizal St., tapat ng chapel" required>
+          <div class="field-error" data-error-for="address"></div>
+        </div>
+
+        <span class="lbl" style="margin-top:20px">Pumili ng isang pack</span>
+        <div class="packs" role="group" aria-label="Pumili ng pack">
+          <label class="pack"><input type="radio" name="packs" value="p5" data-price="498" data-name="5pcs (₱498)"><span class="box"></span><span class="t"><b>5 pcs</b><small>₱399 + ₱99 shipping</small></span><span class="p">₱498</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p15" data-price="698" data-name="15pcs (₱698)"><span class="box"></span><span class="t"><b>15 pcs</b><small>Free shipping</small></span><span class="p">₱698</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p20" checked data-price="699" data-name="20pcs (₱699)"><span class="tag">Pinakasulit</span><span class="box"></span><span class="t"><b>20 pcs</b><small>Free shipping · ₱1 lang ang dagdag sa 15 pcs</small></span><span class="p">₱699</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p25" data-price="898" data-name="25pcs (₱898)"><span class="box"></span><span class="t"><b>25 pcs</b><small>Free shipping</small></span><span class="p">₱898</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p35" data-price="998" data-name="35pcs (₱998)"><span class="box"></span><span class="t"><b>35 pcs</b><small>Free shipping</small></span><span class="p">₱998</span></label>
+        </div>
+        <div class="field-error" data-error-for="packs"></div>
+
+        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+
+        <div class="summary" id="order-summary" hidden>
+          <div class="row"><span>Ihanda pagdating</span><b id="sum-total"></b></div>
+          <div class="row"><span id="sum-pack"></span><span id="sum-eta"></span></div>
+        </div>
+        <p class="cod">✅ Cash on Delivery: bayad pagdating ng order</p>
+        <button class="btn btn-mint finish" type="submit">FINISH ORDER NOW<span id="btn-price"></span></button>
+        <p data-form-status role="alert"></p>
+        <ul class="assure">
+          <li>Nationwide delivery, kahit saan sa Pilipinas</li>
+          <li>Libreng planting guide, soil mix at seedling bags</li>
+          <li>Check goods, then pay</li>
+        </ul>
+      </form>
     </div>
   </section>
 
@@ -612,83 +682,6 @@
     </div>
   </section>
 
-  <!-- Order form -->
-  <section class="order" id="order">
-    <div class="center">
-      <p class="eyebrow">Cash on delivery</p>
-      <h2>Order Na, <span class="accent">Bayad Pagdating</span></h2>
-      <div class="live-strip" id="live-strip">
-        <div class="ls-box"><span class="ls-lbl">⏰ Natitira ngayong araw</span><b id="day-left">--:--:--</b></div>
-      </div>
-    </div>
-    <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit.</p>
-    <div class="form-card">
-      <form id="order-form" data-price="498" data-addr="dropdowns" novalidate>
-        <div class="field">
-          <label class="lbl" for="f-name">Buong pangalan</label>
-          <input id="f-name" name="name" autocomplete="name" placeholder="Juan Dela Cruz" required>
-          <div class="field-error" data-error-for="name"></div>
-        </div>
-        <div class="field">
-          <label class="lbl" for="f-phone">Contact number</label>
-          <div class="phone-wrap"><span class="cc">+63</span><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9XX XXX XXXX" maxlength="16" required><span class="ok" aria-hidden="true">✓</span></div>
-          <div class="field-error" data-error-for="phone"></div>
-        </div>
-        <div class="field">
-          <label class="lbl" for="f-city">City / Bayan <small class="lbl-tip">(i-type, tapos pindutin sa listahan)</small></label>
-          <div class="city-search" id="city-search">
-            <input id="f-city" type="search" autocomplete="off" autocapitalize="words" enterkeyhint="search" placeholder="I-type, hal. Lipa City" aria-autocomplete="list" aria-controls="city-list">
-            <ul id="city-list" class="city-list" role="listbox" hidden></ul>
-          </div>
-          <div class="city-hint" id="city-hint" hidden>☝️ I-type ang city/bayan, tapos <b>PINDUTIN</b> ang tamang pangalan sa listahan na lalabas.</div>
-          <div class="field-error" data-error-for="district_id"></div>
-          <button type="button" class="addr-manual" id="addr-manual">Hindi makita? Piliin sa listahan</button>
-          <div class="addr-drop" id="addr-manual-box" hidden>
-            <label class="lbl" for="f-province">Province</label>
-            <select id="f-province" name="province_id" required></select>
-            <div class="field-error" data-error-for="province_id"></div>
-            <label class="lbl" for="f-district" style="margin-top:14px">City / Bayan</label>
-            <select id="f-district" name="district_id" required disabled></select>
-          </div>
-        </div>
-        <div class="field">
-          <label class="lbl" for="f-commune">Barangay</label>
-          <select id="f-commune" name="commune_id" required disabled></select>
-          <div class="field-error" data-error-for="commune_id"></div>
-        </div>
-        <div class="field">
-          <label class="lbl" for="f-address">House no., street, landmark</label>
-          <input id="f-address" name="address" autocomplete="street-address" placeholder="Blk 8 Lot 28, Rizal St., tapat ng chapel" required>
-          <div class="field-error" data-error-for="address"></div>
-        </div>
-
-        <span class="lbl" style="margin-top:20px">Pumili ng isang pack</span>
-        <div class="packs" role="group" aria-label="Pumili ng pack">
-          <label class="pack"><input type="radio" name="packs" value="p5" data-price="498" data-name="5pcs (₱498)"><span class="box"></span><span class="t"><b>5 pcs</b><small>₱399 + ₱99 shipping</small></span><span class="p">₱498</span></label>
-          <label class="pack"><input type="radio" name="packs" value="p15" data-price="698" data-name="15pcs (₱698)"><span class="box"></span><span class="t"><b>15 pcs</b><small>Free shipping</small></span><span class="p">₱698</span></label>
-          <label class="pack"><input type="radio" name="packs" value="p20" checked data-price="699" data-name="20pcs (₱699)"><span class="tag">Pinakasulit</span><span class="box"></span><span class="t"><b>20 pcs</b><small>Free shipping · ₱1 lang ang dagdag sa 15 pcs</small></span><span class="p">₱699</span></label>
-          <label class="pack"><input type="radio" name="packs" value="p25" data-price="898" data-name="25pcs (₱898)"><span class="box"></span><span class="t"><b>25 pcs</b><small>Free shipping</small></span><span class="p">₱898</span></label>
-          <label class="pack"><input type="radio" name="packs" value="p35" data-price="998" data-name="35pcs (₱998)"><span class="box"></span><span class="t"><b>35 pcs</b><small>Free shipping</small></span><span class="p">₱998</span></label>
-        </div>
-        <div class="field-error" data-error-for="packs"></div>
-
-        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-
-        <div class="summary" id="order-summary" hidden>
-          <div class="row"><span>Ihanda pagdating</span><b id="sum-total"></b></div>
-          <div class="row"><span id="sum-pack"></span><span id="sum-eta"></span></div>
-        </div>
-        <p class="cod">✅ Cash on Delivery: bayad pagdating ng order</p>
-        <button class="btn btn-mint finish" type="submit">FINISH ORDER NOW<span id="btn-price"></span></button>
-        <p data-form-status role="alert"></p>
-        <ul class="assure">
-          <li>Nationwide delivery, kahit saan sa Pilipinas</li>
-          <li>Libreng planting guide, soil mix at seedling bags</li>
-          <li>Check goods, then pay</li>
-        </ul>
-      </form>
-    </div>
-  </section>
 
   <!-- Sales policy -->
   <section class="reveal">
