@@ -76,6 +76,12 @@
     .offer .top { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: 8px; }
     .offer .cut { width: 135%; max-width: 190px; margin: -50px 0 -6px -22%; filter: drop-shadow(0 20px 26px rgba(0,0,0,.5)); }
     .offer h2 { font-size: 29px; }
+    .mini-revs { margin: 18px 0 16px; padding: 14px; border-radius: 18px; background: #fff; border: 1px solid #cfe0bf; }
+    .mr-h { font-weight: 800; font-size: 18px; text-align: center; margin-bottom: 10px; color: #263322; }
+    .mr { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #e6efdc; }
+    .mr img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid #91B45D; }
+    .mr b { display: block; font-size: 15px; color: #365C26; }
+    .mr span { display: block; font-size: 17px; line-height: 1.35; color: #263322; }
     .qp-lbl { margin: 18px 0 10px; font-size: 18px; font-weight: 700; text-align: center; }
     .qpacks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .qp { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 12px 8px; border: 2px solid #365C26; border-radius: 16px; background: #fff; color: #263322; text-decoration: none; text-align: center; }
@@ -512,6 +518,12 @@
       <div class="live-strip" id="live-strip">
         <div class="ls-box"><span class="ls-lbl">⏰ Natitira ngayong araw</span><b id="day-left">--:--:--</b></div>
       </div>
+    </div>
+    <div class="mini-revs" aria-label="Sabi ng mga customer">
+      <p class="mr-h">⭐⭐⭐⭐⭐ Sabi ng mga customer</p>
+      <div class="mr"><img src="/media/av2.webp" alt="" width="44" height="44" loading="lazy"><div><b>Hermilda S. · Cebu City</b><span>"Satisfied customer here… 3rd order na po ito."</span></div></div>
+      <div class="mr"><img src="/media/av1.webp" alt="" width="44" height="44" loading="lazy"><div><b>Maria E. · San Pablo City</b><span>"Salamat po super fresh at ready to plant n po ito…"</span></div></div>
+      <div class="mr"><img src="/media/av3.webp" alt="" width="44" height="44" loading="lazy"><div><b>Catherine A. · Bacolod City</b><span>"Very fast delivery and thank you for the freebies."</span></div></div>
     </div>
     <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit.</p>
     <div class="form-card">
