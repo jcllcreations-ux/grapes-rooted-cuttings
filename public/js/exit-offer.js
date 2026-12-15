@@ -88,7 +88,11 @@
   // 1) Back button (phones): one extra history entry catches the first Back.
   try {
     history.pushState({ xo: 1 }, "", location.href);
-    window.addEventListener("popstate", function () {
+    // Tapping an "Order Now" link (#order) also fires popstate: that is not
+    // leaving. Only a Back that lands on the original page (no #hash, not our
+    // own extra entry) counts.
+    window.addEventListener("popstate", function (e) {
+      if ((e.state && e.state.xo) || location.hash) return;
       if (!show("back")) history.back();
     });
   } catch (e) {}
