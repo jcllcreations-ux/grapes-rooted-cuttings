@@ -76,6 +76,16 @@
     .offer .top { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: 8px; }
     .offer .cut { width: 135%; max-width: 190px; margin: -50px 0 -6px -22%; filter: drop-shadow(0 20px 26px rgba(0,0,0,.5)); }
     .offer h2 { font-size: 29px; }
+    .qp-lbl { margin: 18px 0 10px; font-size: 18px; font-weight: 700; text-align: center; }
+    .qpacks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .qp { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 12px 8px; border: 2px solid #365C26; border-radius: 16px; background: #fff; color: #263322; text-decoration: none; text-align: center; }
+    .qp b { font-size: 22px; line-height: 1.1; }
+    .qp span { font-size: 17px; font-weight: 600; }
+    .qp:active { transform: scale(.98); }
+    .qp-best { grid-column: 1 / -1; background: #365C26; color: #fff; min-height: 88px; padding-top: 20px; margin-top: 8px; }
+    .qp-best b { font-size: 25px; }
+    .qp-tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #f2b705; color: #263322; font-size: 14px !important; font-weight: 800 !important; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
+    .qp-cod { margin-top: 10px; text-align: center; font-size: 16px; opacity: .85; }
     .offer .plus { color: var(--gold); font-family: var(--display); font-size: 22px; margin-top: 6px; }
     .freebies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
     .freebies figure { margin: 0; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.25; }
@@ -490,7 +500,15 @@
       </div>
       <div class="price"><s>₱999</s><b>₱399</b><span>/ 5pcs</span></div>
       <p class="allin">+ shipping fee. Bayad pagdating (COD).</p>
-      <a class="btn btn-mint btn-block" href="#order">Order Now · Cash on Delivery</a>
+      <p class="qp-lbl">👇 Pindutin ang gusto mong pack para mag-order:</p>
+      <div class="qpacks">
+        <a class="qp qp-best" href="#order" data-pick="p20"><span class="qp-tag">Pinakasulit</span><b>20 pcs</b><span>₱699 · Free shipping</span></a>
+        <a class="qp" href="#order" data-pick="p5"><b>5 pcs</b><span>₱498</span></a>
+        <a class="qp" href="#order" data-pick="p15"><b>15 pcs</b><span>₱698</span></a>
+        <a class="qp" href="#order" data-pick="p25"><b>25 pcs</b><span>₱898</span></a>
+        <a class="qp" href="#order" data-pick="p35"><b>35 pcs</b><span>₱998</span></a>
+      </div>
+      <p class="qp-cod">Cash on Delivery: babayaran mo pagdating</p>
     </div>
   </section>
 
@@ -874,8 +892,8 @@
     window.addEventListener("scroll", function () { var t = scrollY < 500; if (t !== top) { top = t; update(); } }, { passive: true });
   })();
 </script>
-<script src="/js/order-form.js?v=12" defer></script>
-<script src="/js/exit-offer.js?v=3" defer></script>
+<script src="/js/order-form.js?v=13" defer></script>
+<script src="/js/exit-offer.js?v=4" defer></script>
 <script src="/js/recent-orders.js?v=4" defer></script>
 <script>
 // Real countdown to midnight in the Philippines (the end of today's orders count).

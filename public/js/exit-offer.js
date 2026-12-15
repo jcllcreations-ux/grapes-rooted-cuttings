@@ -36,6 +36,12 @@
     "#xo p{font-size:19px;line-height:1.45;margin:0 0 18px}" +
     "#xo .xy{display:block;width:100%;border:0;border-radius:12px;background:#2e7d32;color:#fff;font-size:21px;font-weight:800;padding:18px 12px;cursor:pointer}" +
     "#xo .xn{display:block;width:100%;border:0;background:none;color:#555;font-size:17px;text-decoration:underline;padding:14px 8px 4px;cursor:pointer}" +
+    "#xo .xb{max-height:94vh;overflow-y:auto}" +
+    "#xo .xph{margin:14px 0 2px;padding-top:14px;border-top:1px solid #ddd}" +
+    "#xo .xph p{font-size:18px;margin:0 0 10px}" +
+    "#xo .xph input{width:100%;box-sizing:border-box;font-size:22px;padding:14px;border:2px solid #365C26;border-radius:12px;margin-bottom:10px;text-align:center}" +
+    "#xo .xpb{display:block;width:100%;border:0;border-radius:12px;background:#f2b705;color:#263322;font-size:20px;font-weight:800;padding:16px 12px;cursor:pointer}" +
+    "#xo .xerr{color:#b71c1c;font-size:16px;margin:6px 0 0;display:none}" +
     ".xo-badge{background:#e8f5e9;border:2px solid #2e7d32;color:#1b5e20;font-size:18px;font-weight:800;border-radius:12px;padding:12px;margin:0 0 14px;text-align:center}";
 
   function addBadge() {
@@ -69,10 +75,29 @@
       try { ss.setItem("gr_exit_offer", OFFER.id); } catch (e) {}
       close(); addBadge(); track("ExitOfferAccepted");
       if (orderSec) orderSec.scrollIntoView({ behavior: "smooth", block: "start" });
-      var n = document.getElementById("name");
+      var n = document.getElementById("f-name");
       if (n && !n.value) setTimeout(function () { n.focus({ preventScroll: true }); }, 700);
     };
     o.querySelector(".xn").onclick = function () { close(); track("ExitOfferDeclined"); if (why === "back") history.back(); };
+    // Started the form but no number yet: let them leave just a number for a call-back.
+    if (window.grFormStarted && window.grFormStarted() && !(window.grHasPhone && window.grHasPhone())) {
+      var ph = document.createElement("div");
+      ph.className = "xph";
+      ph.innerHTML = '<p><b>Busy ka ba ngayon?</b> Iwan lang ang number mo, kami na ang tatawag para tapusin ang order.</p>' +
+        '<input type="tel" inputmode="numeric" maxlength="16" placeholder="09XX XXX XXXX" aria-label="Contact number">' +
+        '<button type="button" class="xpb">📞 TAWAGAN AKO</button><p class="xerr">Paki-check ang number (11 digits, nagsisimula sa 09).</p>';
+      o.querySelector(".xb").insertBefore(ph, o.querySelector(".xn"));
+      ph.querySelector(".xpb").onclick = function () {
+        var btn = this, v = ph.querySelector("input").value;
+        btn.disabled = true;
+        Promise.resolve(window.grLeavePhone(v)).then(function (ok) {
+          btn.disabled = false;
+          if (!ok) { ph.querySelector(".xerr").style.display = "block"; return; }
+          o.querySelector(".xb").innerHTML = '<h3>Salamat po! 🙏</h3><p>Tatawagan ka namin sa lalong madaling panahon para ma-confirm ang order mo.</p><button type="button" class="xy">OK</button>';
+          o.querySelector(".xy").onclick = close;
+        });
+      };
+    }
     o.addEventListener("click", function (e) { if (e.target === o) close(); });
     document.body.appendChild(o);
     track("ExitOfferShown");

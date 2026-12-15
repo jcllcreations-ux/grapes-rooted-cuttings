@@ -33,6 +33,8 @@
     if (window.gaEvent) window.gaEvent("form_step", { step: name });
   };
 
+  const trackCustom = (name, data) => { try { window.fbq && window.fbq("trackCustom", name, data || {}); } catch {} };
+
   // Accepts 9XX XXX XXXX, 09XX..., 639XX... or +639XX...; returns 09XXXXXXXXX or "".
   const normPhone = (v) => {
     let d = String(v || "").replace(/\D/g, "");
@@ -401,6 +403,26 @@
   };
   $("phone").addEventListener("input", tidyPhone);
   $("phone").addEventListener("blur", tidyPhone);
+  // For the exit pop-up: did they start the form, and let them leave just a number.
+  window.grFormStarted = () => started && !submitted;
+  window.grHasPhone = () => phoneOk($("phone").value);
+  window.grLeavePhone = async (ph) => {
+    $("phone").value = ph;
+    tidyPhone();
+    if (!phoneOk($("phone").value)) return false;
+    await saveDraft(false);
+    trackCustom("ExitPhoneLeft", {});
+    return true;
+  };
+
+  // Quick pack buttons near the top: pick the pack in the form, then go to it.
+  document.querySelectorAll("[data-pick]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const r = form.querySelector(`input[name="packs"][value="${a.dataset.pick}"]`);
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+      trackCustom("QuickPack", { pack: a.dataset.pick });
+    });
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") saveDraft(true);
   });
