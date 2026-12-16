@@ -127,7 +127,14 @@ export function buildPancakeOrder(v, { abandoned = false } = {}) {
     },
     items: abandoned
       ? []
-      : chosen.map((p) => ({ product_id: p.productId, variation_id: p.variationId, quantity: 1 })),
+      : chosen.map((p) => ({
+          product_id: p.productId,
+          variation_id: p.variationId,
+          quantity: 1,
+          ...(p.listPrice && p.listPrice > p.price
+            ? { retail_price: p.listPrice, discount_each_product: p.listPrice - p.price }
+            : {}),
+        })),
     warehouse_id: pancake.warehouseId,
     shipping_fee: 0,
     status: 0,
