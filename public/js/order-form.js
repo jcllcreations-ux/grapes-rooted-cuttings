@@ -466,7 +466,7 @@
     if (!p.district_id || !p.province_id) e.district_id = "I-type ang city o bayan mo at piliin sa listahan.";
     if (!p.commune_id) e.commune_id = "Piliin ang barangay.";
     if (p.address.trim().length < 4) e.address = "Ilagay ang house no., street at landmark.";
-    if (!p.packs.length) e.packs = "Pumili ng isang pack (5, 15, 20, 25 o 35 pcs).";
+    if (!p.packs.length) e.packs = "Pumili ng isang pack (10, 15, 20, 25 o 35 pcs).";
     return e;
   }
 

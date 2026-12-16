@@ -413,6 +413,22 @@
     .hero h1, .hero p.sub { text-shadow: 0 2px 10px rgba(0,0,0,.45); }
     [hidden] { display: none !important; }
     input::placeholder { color: #6b7a60; }
+    /* 10pcs promo, guarantee, easy form (Dec 16) */
+    .dbl { text-align: center; font-size: 18px; font-weight: 700; color: #b3261e; margin: 0 0 6px; }
+    .guar { display: grid; gap: 4px; margin: 4px 0 12px; padding: 14px 16px; border: 2px solid var(--forest); border-radius: 16px; background: #f1f7e8; color: var(--deep); font-size: 17px; line-height: 1.45; }
+    .guar > b { font-size: 18px; letter-spacing: .02em; }
+    .step-h { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px; font-size: 21px; font-weight: 800; color: var(--deep); }
+    .step-h:first-of-type { margin-top: 0; }
+    .step-h i { font-style: normal; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: #fff; font-size: 18px; }
+    #order-form .lbl { font-size: 18px; color: var(--deep); }
+    #order-form .lbl .opt { font-weight: 600; font-size: 15px; color: var(--muted); }
+    #order-form input, #order-form select { font-size: 19px; min-height: 60px; border-width: 2px; }
+    #order-form .pack { padding: 18px 16px; border-width: 2px; }
+    #order-form .pack .t b { font-size: 21px; }
+    #order-form .pack .t small { font-size: 15.5px; }
+    #order-form .pack .p { font-size: 24px; }
+    #order-form .pack:has(input:checked) { border-color: var(--forest); background: #eef6e3; }
+    #order-form .finish { font-size: 21px; padding: 22px; }
     /* Hero layout that never overlaps, on any screen height */
     .hero { justify-content: flex-start; min-height: 100vh; min-height: 100svh; }
     .hero .spacer { flex: 1 1 24px; min-height: 24px; }
@@ -504,8 +520,10 @@
         <figure><img src="https://content.pancake.vn/1/fwebp80/50/fc/4d/47/d394c54138443ab15046ef25bea92353f6a379fde072546f651eb575-w:520-h:353-l:484914-t:image/png.png" alt="" width="72" height="72">Complete<br>Soil Mix</figure>
         <figure><img src="https://content.pancake.vn/1/s486x486/fwebp80/1b/15/e6/f7/88a5b0c243c0ffdd85f72a3f18f723241cb89dd0ec8e7efd808f62b7-w:1024-h:1024-l:709310-t:image/png.png" alt="" width="72" height="72" style="object-fit:contain;padding:6px">Seedling<br>Bags</figure>
       </div>
-      <div class="price"><s>₱999</s><b>₱399</b><span>/ 5pcs</span></div>
-      <p class="allin">+ shipping fee. Bayad pagdating (COD).</p>
+      <p class="dbl">🎉 DOBLE NA! <b>10 pcs</b> na, dating 5 pcs lang</p>
+      <div class="price"><s>₱999</s><b>₱498</b><span>/ 10 pcs</span></div>
+      <p class="allin">Kasama na ang shipping. Bayad pagdating (COD).</p>
+      <div class="guar" id="garantiya"><b>🛡️ GARANTIYA</b><span>Buhay at <b>ready itanim</b> pagdating. Kung may patay o sira pagdating, i-message lang kami ng litrato at <b>papalitan namin nang libre</b>.</span></div>
       <p class="qp-cod">👇 Mag-order sa ibaba. Cash on Delivery: babayaran mo pagdating.</p>
     </div>
   </section>
@@ -528,16 +546,28 @@
     <p class="already" id="already-ordered" hidden>✓ <b>Natanggap na namin ang order mo kanina.</b> Hindi na kailangang mag-order ulit.</p>
     <div class="form-card">
       <form id="order-form" data-price="498" data-addr="dropdowns" novalidate>
+        <p class="step-h"><i>1</i> Ilan ang gusto mo?</p>
+        <div class="packs" role="group" aria-label="Pumili ng pack">
+          <label class="pack"><input type="radio" name="packs" value="p5" data-price="498" data-name="10pcs (₱498)"><span class="box"></span><span class="t"><b>10 pcs</b><small>Kasama na shipping</small></span><span class="p">₱498</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p15" data-price="698" data-name="15pcs (₱698)"><span class="box"></span><span class="t"><b>15 pcs</b><small>Free shipping</small></span><span class="p">₱698</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p20" checked data-price="699" data-name="20pcs (₱699)"><span class="tag">Pinakasulit</span><span class="box"></span><span class="t"><b>20 pcs</b><small>Free shipping</small></span><span class="p">₱699</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p25" data-price="898" data-name="25pcs (₱898)"><span class="box"></span><span class="t"><b>25 pcs</b><small>Free shipping</small></span><span class="p">₱898</span></label>
+          <label class="pack"><input type="radio" name="packs" value="p35" data-price="998" data-name="35pcs (₱998)"><span class="box"></span><span class="t"><b>35 pcs</b><small>Free shipping</small></span><span class="p">₱998</span></label>
+        </div>
+        <div class="field-error" data-error-for="packs"></div>
+
+        <p class="step-h"><i>2</i> Sino ang tatanggap?</p>
         <div class="field">
-          <label class="lbl" for="f-name">Buong pangalan</label>
+          <label class="lbl" for="f-name">Pangalan</label>
           <input id="f-name" name="name" autocomplete="name" placeholder="Juan Dela Cruz" required>
           <div class="field-error" data-error-for="name"></div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-phone">Contact number</label>
+          <label class="lbl" for="f-phone">Cellphone number</label>
           <div class="phone-wrap"><span class="cc">+63</span><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9XX XXX XXXX" maxlength="16" required><span class="ok" aria-hidden="true">✓</span></div>
           <div class="field-error" data-error-for="phone"></div>
         </div>
+        <p class="step-h"><i>3</i> Saan ipapadala?</p>
         <div class="field">
           <label class="lbl" for="f-city">City / Bayan <small class="lbl-tip">(i-type, tapos pindutin sa listahan)</small></label>
           <div class="city-search" id="city-search">
@@ -556,25 +586,16 @@
           </div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-commune">Barangay</label>
+          <label class="lbl" for="f-commune">Barangay <small class="opt">(kung alam)</small></label>
           <select id="f-commune" name="commune_id" required disabled></select>
           <div class="field-error" data-error-for="commune_id"></div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-address">House no., street, landmark</label>
-          <input id="f-address" name="address" autocomplete="street-address" placeholder="Blk 8 Lot 28, Rizal St., tapat ng chapel" required>
+          <label class="lbl" for="f-address">Bahay no., kalye, palatandaan</label>
+          <input id="f-address" name="address" autocomplete="street-address" placeholder="hal. Blk 8 Lot 28, Rizal St., tapat ng chapel" required>
           <div class="field-error" data-error-for="address"></div>
         </div>
 
-        <span class="lbl" style="margin-top:20px">Pumili ng isang pack</span>
-        <div class="packs" role="group" aria-label="Pumili ng pack">
-          <label class="pack"><input type="radio" name="packs" value="p5" data-price="498" data-name="5pcs (₱498)"><span class="box"></span><span class="t"><b>5 pcs</b><small>₱399 + ₱99 shipping</small></span><span class="p">₱498</span></label>
-          <label class="pack"><input type="radio" name="packs" value="p15" data-price="698" data-name="15pcs (₱698)"><span class="box"></span><span class="t"><b>15 pcs</b><small>Free shipping</small></span><span class="p">₱698</span></label>
-          <label class="pack"><input type="radio" name="packs" value="p20" checked data-price="699" data-name="20pcs (₱699)"><span class="tag">Pinakasulit</span><span class="box"></span><span class="t"><b>20 pcs</b><small>Free shipping · ₱1 lang ang dagdag sa 15 pcs</small></span><span class="p">₱699</span></label>
-          <label class="pack"><input type="radio" name="packs" value="p25" data-price="898" data-name="25pcs (₱898)"><span class="box"></span><span class="t"><b>25 pcs</b><small>Free shipping</small></span><span class="p">₱898</span></label>
-          <label class="pack"><input type="radio" name="packs" value="p35" data-price="998" data-name="35pcs (₱998)"><span class="box"></span><span class="t"><b>35 pcs</b><small>Free shipping</small></span><span class="p">₱998</span></label>
-        </div>
-        <div class="field-error" data-error-for="packs"></div>
 
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
 
@@ -582,13 +603,14 @@
           <div class="row"><span>Ihanda pagdating</span><b id="sum-total"></b></div>
           <div class="row"><span id="sum-pack"></span><span id="sum-eta"></span></div>
         </div>
-        <p class="cod">✅ Cash on Delivery: bayad pagdating ng order</p>
+        <p class="cod">✅ Cash on Delivery: bayad pagdating ng order<br>🛡️ Garantiyang buhay at ready itanim, o papalitan nang libre</p>
         <button class="btn btn-mint finish" type="submit">FINISH ORDER NOW<span id="btn-price"></span></button>
         <p data-form-status role="alert"></p>
         <ul class="assure">
           <li>Nationwide delivery, kahit saan sa Pilipinas</li>
           <li>Libreng planting guide, soil mix at seedling bags</li>
           <li>Check goods, then pay</li>
+          <li>Garantiya: buhay pagdating o papalitan namin</li>
         </ul>
       </form>
     </div>
@@ -700,7 +722,7 @@
     <p class="eyebrow">Sales policy</p>
     <h2>Bakit Sa <span class="accent">Amin Bumili</span></h2>
     <div class="policy">
-      <div><img src="https://content.pancake.vn/web-media/3f/e3/bb/bb/8d6a579d3b7c3aa6e96186974cfd0850673493e2d2228a1d9a39e8d8-w:150-h:150-l:12254-t:image/gif.gif" alt="" width="58" height="58" loading="lazy"><b>Free Shipping</b><span>Free shipping sa 15 pcs pataas</span></div>
+      <div><img src="https://content.pancake.vn/web-media/3f/e3/bb/bb/8d6a579d3b7c3aa6e96186974cfd0850673493e2d2228a1d9a39e8d8-w:150-h:150-l:12254-t:image/gif.gif" alt="" width="58" height="58" loading="lazy"><b>Free Shipping</b><span>Kasama na ang shipping sa lahat ng pack</span></div>
       <div><img src="https://content.pancake.vn/web-media/90/b5/d2/07/6e44168062153877040538981a15f1e75bfadc2d69ad75a55ebdd097-w:150-h:150-l:12843-t:image/gif.gif" alt="" width="58" height="58" loading="lazy"><b>Customer Service</b><span>24/7 customer care</span></div>
       <div><img src="https://content.pancake.vn/web-media/ec/4e/31/21/61a64fd5bc8a458d5484067e7dc2db231f8c629248c06323f80a5530-w:150-h:150-l:17720-t:image/gif.gif" alt="" width="58" height="58" loading="lazy"><b>Warranty</b><span>The quality is as advertised</span></div>
       <div><img src="https://content.pancake.vn/web-media/43/ce/85/a8/1d5534adf252fcb958a70c431345eda654a94d8cd91da2073c096122-w:150-h:150-l:15563-t:image/gif.gif" alt="" width="58" height="58" loading="lazy"><b>High Quality</b><span>Good product</span></div>
@@ -746,7 +768,7 @@
       <div data-i="₱">Best Price</div>
       <div data-i="✓">Check Goods, Then Pay</div>
       <div data-i="⌂">Cash On Delivery</div>
-      <div data-i="➜">Free Shipping sa 15 pcs pataas</div>
+      <div data-i="➜">Kasama na ang shipping sa lahat ng pack</div>
     </div>
   </section>
 
@@ -789,7 +811,7 @@
   <div class="final reveal">
     <p class="eyebrow" style="justify-content:center">Simulan na</p>
     <h2>Itanim Na ang <span class="accent">Sarili Mong Ubas</span></h2>
-    <p>5 pcs rooted cuttings sa ₱399, may libreng bonus, bayad pagdating.</p>
+    <p>10 pcs rooted cuttings sa ₱498, kasama na shipping at libreng bonus, bayad pagdating.</p>
     <a class="btn btn-mint" href="#order">Order Now</a>
   </div>
 
@@ -805,7 +827,7 @@
 </div>
 
 <a class="topbar" id="topbar" href="#order"><span class="pulse"></span><span id="topbar-txt"><b>Limitado bawat batch.</b> Order na ngayon!</span><span class="go">Order ›</span></a>
-<div class="sticky hide" id="sticky"><div class="in"><span>5 pcs<br><b>₱399</b></span><a class="btn btn-mint" href="#order">Order Now</a></div></div>
+<div class="sticky hide" id="sticky"><div class="in"><span>10 pcs<br><b>₱498</b></span><a class="btn btn-mint" href="#order">Order Now</a></div></div>
 
 <script>
   // Hero background video: make sure it plays (some phones need a nudge),
@@ -897,7 +919,7 @@
     window.addEventListener("scroll", function () { var t = scrollY < 500; if (t !== top) { top = t; update(); } }, { passive: true });
   })();
 </script>
-<script src="/js/order-form.js?v=14" defer></script>
+<script src="/js/order-form.js?v=15" defer></script>
 <script src="/js/exit-offer.js?v=5" defer></script>
 <script src="/js/form-funnel.js?v=1" defer></script>
 <script src="/js/scroll-track.js?v=1" defer></script>

@@ -21,8 +21,14 @@ export const config = {
   // includes the ₱49 shipping, exactly like the Webcake orders).
   products: {
     p5: {
-      name: "BUY 5PCS - 498",
-      label: "BUY 5PCS - ₱399 + Shipping Fee (₱99) Shipping COD (₱498)",
+      // Since the 10pcs promo the ₱498 pack sends 10 pcs. The Pancake item is
+      // still named "BUY 5PCS - 498", so the note tells the warehouse.
+      name: "BUY 10PCS - ₱498",
+      label: "BUY 10PCS - ₱498 (kasama na shipping) COD",
+      pcs: 10,
+      oldPcs: 5,
+      pcsFrom: "2099-01-01T00:00:00Z", // set to the go-live time when published
+      warehouseNote: "📦 10 PCS ANG IPADALA (₱498 promo) - ang item sa Pancake ay 'BUY 5PCS - 498' pa, pero 10 pcs na ang laman.",
       productId: "e0ab817a-10fb-421d-80a2-c272fb86040d",
       variationId: "a17c0243-7799-4fd2-b263-859e2f39c83d",
       price: 498,

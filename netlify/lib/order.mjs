@@ -52,7 +52,7 @@ export function parseForm(input, { partial = false } = {}) {
   // One or more packs (the form uses checkboxes, like the Webcake page).
   const raw = Array.isArray(input.packs) ? input.packs : String(input.packs || "").split(",");
   const packs = [...new Set(raw.map((k) => clean(k, 10).toLowerCase()).filter((k) => config.products[k]))];
-  if (!packs.length && !partial) errors.packs = "Pumili ng pack (5, 15, 20, 25 o 35 pcs).";
+  if (!packs.length && !partial) errors.packs = "Pumili ng pack (10, 15, 20, 25 o 35 pcs).";
 
   const utm = {};
   for (const k of UTM_KEYS) {
@@ -106,6 +106,7 @@ export function buildPancakeOrder(v, { abandoned = false } = {}) {
     abandoned ? "TAWAGAN AGAD - ABANDONED FORM: hindi natapos ang order sa landing page. I-call back para ma-confirm." : "",
     v.address ? `address: ${v.address}` : "",
     chosen.length ? `packs: [${chosen.map((p) => p.label).join(", ")}]` : "",
+    ...(abandoned ? [] : chosen.map((p) => p.warehouseNote).filter(Boolean)),
     v.exitOffer ? EXIT_OFFERS[v.exitOffer] : "",
     abandoned && chosen.length ? `(napili pero hindi na-submit, total PHP ${chosen.reduce((s, p) => s + p.price, 0)})` : "",
     "Netlify landing page",

@@ -14,12 +14,17 @@ const WINDOW_HOURS = 48;
 const MAX_ITEMS = 10;
 const EXCLUDED_STATUS = new Set([4, 5, 6, 7, 15]); // returning, returned, canceled, removed
 const TEST_ORDER_IDS = new Set([11162]);
-const PCS_BY_VARIATION = Object.fromEntries(
-  Object.entries(site.products).map(([k, p]) => [p.variationId, Number(k.slice(1))])
+// Pieces in a pack at order time t (the ₱498 pack went from 5 to 10 pcs).
+const PACK_BY_VARIATION_OBJ = Object.fromEntries(
+  Object.entries(site.products).map(([k, p]) => [p.variationId, p])
 );
-const PACK_BY_VARIATION = Object.fromEntries(
-  Object.entries(site.products).map(([k, p]) => [p.variationId, k.slice(1) + " pcs"])
-);
+const pcsOf = (variationId, t) => {
+  const p = PACK_BY_VARIATION_OBJ[variationId];
+  if (!p) return 0;
+  const key = Object.keys(site.products).find((k) => site.products[k] === p);
+  const now = p.pcs || Number(key.slice(1));
+  return p.oldPcs && p.pcsFrom && t < Date.parse(p.pcsFrom) ? p.oldPcs : now;
+};
 
 const title = (t) =>
   String(t || "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().toLowerCase()
@@ -74,11 +79,11 @@ export default async () => {
         if (!isReal(o)) continue;
         if (t >= manilaMidnight) today++;
         if (stockSince && t >= stockSince)
-          for (const it of o.items || []) soldPcs += (stock.unit === "pcs" ? PCS_BY_VARIATION[it.variation_id] || 0 : PCS_BY_VARIATION[it.variation_id] ? 1 : 0) * (Number(it.quantity) || 1);
+          for (const it of o.items || []) soldPcs += (stock.unit === "pcs" ? pcsOf(it.variation_id, t) : pcsOf(it.variation_id, t) ? 1 : 0) * (Number(it.quantity) || 1);
         if (items.length >= MAX_ITEMS || t < cutoff) continue;
         const name = shortName(o.bill_full_name || o.shipping_address?.full_name);
         const where = place(o.shipping_address || {});
-        const pack = (o.items || []).map((it) => PACK_BY_VARIATION[it.variation_id]).find(Boolean) || "rooted cuttings";
+        const pack = (o.items || []).map((it) => pcsOf(it.variation_id, t)).filter(Boolean).map((n) => n + " pcs")[0] || "rooted cuttings";
         if (!name || !where) continue;
         items.push({ name, place: where, pack, at: new Date(t).toISOString() });
       }
