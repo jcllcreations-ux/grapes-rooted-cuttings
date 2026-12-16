@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grapes · Live traffic</title>
+  <style>
+    :root { color-scheme: light dark; --ok: #2e7d32; --warn: #b26a00; --bad: #c62828; }
+    body { font: 16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 16px; max-width: 720px; margin-inline: auto; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { opacity: .7; font-size: 13px; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .card { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 12px; padding: 12px; }
+    .lab { font-size: 13px; opacity: .75; }
+    .big { font-size: 30px; font-weight: 700; }
+    .note { font-size: 13px; opacity: .75; }
+    .alert { border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-weight: 600; }
+    .alert.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+    .alert.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); }
+    .alert.bad { background: color-mix(in srgb, var(--bad) 18%, transparent); }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); margin-right: 6px; animation: p 1.6s infinite; }
+    @keyframes p { 50% { opacity: .3; } }
+  </style>
+</head>
+<body>
+  <h1><span class="dot"></span>Grapes live traffic</h1>
+  <p class="sub">growerhubcollector.shop · refreshes every 20 seconds · updated <span id="at">—</span> Manila time</p>
+  <div id="alert" class="alert ok">Loading…</div>
+  <div class="grid">
+    <div class="card"><div class="lab">On the site now</div><div class="big" id="live_now">—</div><div class="note">active in the last 2 min</div></div>
+    <div class="card"><div class="lab">Visits today</div><div class="big" id="visits_today">—</div><div class="note"><span id="visits_last_hour">—</span> in the last hour</div></div>
+    <div class="card"><div class="lab">Bounce rate, last 2 h</div><div class="big" id="bounce_rate_2h">—</div><div class="note">of <span id="finished_visits_2h">—</span> visits · normal <span id="bounce_rate_normal">—</span></div></div>
+    <div class="card"><div class="lab">Bounce rate today</div><div class="big" id="bounce_rate_today">—</div><div class="note">left at top section <span id="left_at_top_today">—</span> · median stay <span id="median_seconds_today">—</span></div></div>
+  </div>
+  <p class="note" id="rules"></p>
+  <script>
+    (function () {
+      var pct = function (v) { return v == null ? "—" : v + "%"; };
+      var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      function load() {
+        fetch("/api/traffic", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+          set("at", new Date(d.at).toLocaleTimeString("en-PH", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" }));
+          set("live_now", d.live_now); set("visits_today", d.visits_today); set("visits_last_hour", d.visits_last_hour);
+          set("bounce_rate_2h", pct(d.bounce_rate_2h)); set("finished_visits_2h", d.finished_visits_2h); set("bounce_rate_normal", pct(d.bounce_rate_normal));
+          set("bounce_rate_today", pct(d.bounce_rate_today)); set("left_at_top_today", pct(d.left_at_top_today));
+          set("median_seconds_today", d.median_seconds_today == null ? "—" : d.median_seconds_today + " s");
+          set("rules", d.rules);
+          var a = document.getElementById("alert");
+          a.className = "alert " + d.alert_level;
+          a.textContent = d.alert_level === "ok" ? "✓ Bounce rate is normal." : "⚠ " + d.alert_text;
+        }).catch(function () { set("alert", "Could not load traffic. Retrying…"); });
+      }
+      load();
+      setInterval(load, 20000);
+    })();
+  </script>
+</body>
+</html>

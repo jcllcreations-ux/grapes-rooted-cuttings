@@ -25,6 +25,7 @@
   var orderSec = document.getElementById("order");
 
   function track(name) {
+    try { window.gsTap && window.gsTap("exit:" + name.replace(/^Exit/, "")); } catch (e) {}
     try { window.fbq && window.fbq("trackCustom", name, { offer: OFFER.id }); } catch (e) {}
     try { window.gtag && window.gtag("event", name.toLowerCase(), { offer: OFFER.id }); } catch (e) {}
   }

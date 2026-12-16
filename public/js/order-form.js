@@ -412,6 +412,7 @@
     if (!phoneOk($("phone").value)) return false;
     await saveDraft(false);
     trackCustom("ExitPhoneLeft", {});
+    try { window.gsTap && window.gsTap("exit:PhoneLeft"); } catch {}
     return true;
   };
 
