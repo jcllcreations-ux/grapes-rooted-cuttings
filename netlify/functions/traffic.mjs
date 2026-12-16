@@ -28,7 +28,8 @@ export default async (req) => {
   const now = Date.now();
   const today = phDay(now), yday = phDay(now - 86400e3);
   const past = [1, 2, 3].map((i) => phDay(now - i * 86400e3));
-  const [pingsT, pingsY, endsT, ...endsPast] = await Promise.all([
+  const [formT, ordT, pingsT, pingsY, endsT, ...endsPast] = await Promise.all([
+    readDay("form-funnel", today), readDay("site-orders", today),
     readDay("live-visits", today), readDay("live-visits", yday), readDay("scroll-depth", today),
     ...past.map((d) => readDay("scroll-depth", d)),
   ]);
@@ -38,6 +39,27 @@ export default async (req) => {
 
   // Visits today: every visit id seen by either tracker today.
   const sidsToday = new Set([...pingsT.map((p) => p.sid), ...endsT.map((v) => v.sid)]);
+
+  // Orders and drafts that came through this site today (from /api/order and /api/abandoned).
+  const ordersToday = ordT.filter((o) => o.kind === "order");
+  const draftsToday = ordT.filter((o) => o.kind === "draft");
+  const salesToday = ordersToday.reduce((s, o) => s + (o.total || 0), 0);
+  // Form: who started, where they stopped (first empty field), who sent it.
+  const F = ["name", "phone", "province_id", "district_id", "commune_id", "address"];
+  const FL = { name: "Pangalan", phone: "Number", province_id: "Province", district_id: "City", commune_id: "Barangay", address: "Address" };
+  const stopAt = (r) => (r.submits && !Object.keys(r.errors || {}).length ? "sent" : !r.phone_ok && r.filled?.phone ? "phone" : F.find((f) => !r.filled?.[f]) || "sent");
+  const formStops = {};
+  for (const r of formT) { const k = stopAt(r); formStops[k] = (formStops[k] || 0) + 1; }
+  // Sections: share of today's finished visits that reached each one, in page order.
+  const SECTIONS = ["hero", "offer", "order-form", "rooted", "objections", "benefit1", "benefit2", "benefit3", "benefit4", "benefit5", "recipes", "customers", "policy", "reviews", "guide", "faq", "footer"];
+  const reach = SECTIONS.map((k) => {
+    const i = SECTIONS.indexOf(k);
+    const n = endsT.filter((v) => SECTIONS.indexOf(v.deepest) >= i || (v.seen || []).includes(k)).length;
+    return { section: k, visits: n, pct: endsT.length ? Math.round((100 * n) / endsT.length) : null };
+  });
+  const taps = {};
+  for (const v of endsT) for (const [k, c] of Object.entries(v.clicks || {})) taps[k] = (taps[k] || 0) + c;
+  const visitsN = sidsToday.size;
   const startedLastHour = pings.filter((p) => ago(p.first) <= 60).length;
   const ended2h = [...endsT, ...(endsPast[0] || [])].filter((v) => ago(v.at) <= 120);
   const base = endsPast.flat();
@@ -63,6 +85,16 @@ export default async (req) => {
     normal_based_on: base.length,
     left_at_top_today: rate(endsT, (v) => !v.deepest || v.deepest === "hero"),
     median_seconds_today: secs.length ? secs[Math.floor(secs.length / 2)] : null,
+    orders_today: ordersToday.length,
+    sales_today: salesToday,
+    drafts_today: draftsToday.length,
+    conversion_today: visitsN ? Math.round((1000 * ordersToday.length) / visitsN) / 10 : null,
+    form_starts_today: formT.length,
+    form_start_rate_today: visitsN ? Math.round((100 * formT.length) / visitsN) : null,
+    form_stops_today: Object.fromEntries(["sent", ...F].map((k) => [k === "sent" ? "Nag-submit" : "Huminto sa " + FL[k], formStops[k] || 0])),
+    sections_reached_today: reach,
+    exit_popup_today: { shown: taps["exit:OfferShown"] || 0, accepted: taps["exit:OfferAccepted"] || 0, declined: taps["exit:OfferDeclined"] || 0, left_number: taps["exit:PhoneLeft"] || 0 },
+    taps_today: taps,
     alert_level: level,
     alert_text: note,
     rules: `Bounce = left in under 10 s with no button tap. Warning when the last 2 hours (at least ${MIN_VISITS} visits) are ${JUMP_WARN}+ points above the 3-day normal; serious at ${JUMP_BAD}+ points or ${HIGH}%+.`,

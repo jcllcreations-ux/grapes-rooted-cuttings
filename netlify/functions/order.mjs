@@ -5,6 +5,7 @@ import { orders, PancakeError } from "../lib/pancake.mjs";
 import { sendPurchase } from "../lib/meta.mjs";
 import { recentForPhone, findDuplicateOrder, findDraft, looksDuplicate } from "../lib/dedupe.mjs";
 import { applyTags, TAG } from "../lib/tags.mjs";
+import { noteSiteOrder } from "../lib/sitestats.mjs";
 
 const orderId = (res) => res?.data?.id ?? res?.id ?? null;
 
@@ -70,6 +71,8 @@ export default async (req, context) => {
   } catch (err) {
     console.warn("Tagging skipped", err.message);
   }
+
+  if (!value.test) await noteSiteOrder("order", id, total, { exit_offer: value.exitOffer ? 1 : 0, draft: draftUsed ? 1 : 0 });
 
   const capi = await sendPurchase({
     value: total,

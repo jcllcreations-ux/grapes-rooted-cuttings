@@ -1,55 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Grapes · Live traffic</title>
+  <title>Grapes · Live na takbo ng website</title>
   <style>
-    :root { color-scheme: light dark; --ok: #2e7d32; --warn: #b26a00; --bad: #c62828; }
-    body { font: 16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 16px; max-width: 720px; margin-inline: auto; }
-    h1 { font-size: 20px; margin: 0 0 4px; }
-    .sub { opacity: .7; font-size: 13px; margin: 0 0 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .card { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 12px; padding: 12px; }
-    .lab { font-size: 13px; opacity: .75; }
-    .big { font-size: 30px; font-weight: 700; }
-    .note { font-size: 13px; opacity: .75; }
-    .alert { border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-weight: 600; }
-    .alert.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); }
-    .alert.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); }
-    .alert.bad { background: color-mix(in srgb, var(--bad) 18%, transparent); }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); margin-right: 6px; animation: p 1.6s infinite; }
+    :root { --ok: #2e7d32; --warn: #b26a00; --bad: #c62828; --ink: #1d2a17; --line: #dfe8d6; --bg: #f5f8f1; }
+    * { box-sizing: border-box; }
+    body { font: 17px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 16px; max-width: 760px; margin-inline: auto; color: var(--ink); background: var(--bg); }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    h2 { font-size: 18px; margin: 22px 0 8px; }
+    .sub { opacity: .7; font-size: 14px; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .card.hi { border-color: #91B45D; background: #f1f7ea; }
+    .lab { font-size: 14px; opacity: .75; }
+    .big { font-size: 32px; font-weight: 800; line-height: 1.15; }
+    .note { font-size: 14px; opacity: .75; }
+    .alert { border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-weight: 700; }
+    .alert.ok { background: #e3f1e4; } .alert.warn { background: #fdefd6; } .alert.bad { background: #fbe0e0; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); margin-right: 6px; animation: p 1.6s infinite; }
     @keyframes p { 50% { opacity: .3; } }
+    .bars { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px; }
+    .bar { display: grid; grid-template-columns: 150px 1fr 70px; gap: 10px; align-items: center; padding: 6px 0; font-size: 15px; }
+    .bar .t { height: 14px; border-radius: 7px; background: #e8efe0; overflow: hidden; }
+    .bar .t i { display: block; height: 100%; background: #365C26; border-radius: 7px; }
+    .bar .n { text-align: right; font-weight: 700; }
+    .bar.sent .t i { background: #2e7d32; } .bar.stop .t i { background: #c77d0a; }
+    @media (max-width: 420px) { .bar { grid-template-columns: 112px 1fr 58px; font-size: 14px; } }
   </style>
 </head>
 <body>
-  <h1><span class="dot"></span>Grapes live traffic</h1>
-  <p class="sub">growerhubcollector.shop · refreshes every 20 seconds · updated <span id="at">—</span> Manila time</p>
-  <div id="alert" class="alert ok">Loading…</div>
+  <h1><span class="dot"></span>Grapes: live na takbo ng website</h1>
+  <p class="sub">growerhubcollector.shop · nagre-refresh tuwing 20 segundo · huling update <span id="at">—</span> (oras sa Manila) · bilang mula 12 AM ngayong araw</p>
+  <div id="alert" class="alert ok">Naglo-load…</div>
+
   <div class="grid">
-    <div class="card"><div class="lab">On the site now</div><div class="big" id="live_now">—</div><div class="note">active in the last 2 min</div></div>
-    <div class="card"><div class="lab">Visits today</div><div class="big" id="visits_today">—</div><div class="note"><span id="visits_last_hour">—</span> in the last hour</div></div>
-    <div class="card"><div class="lab">Bounce rate, last 2 h</div><div class="big" id="bounce_rate_2h">—</div><div class="note">of <span id="finished_visits_2h">—</span> visits · normal <span id="bounce_rate_normal">—</span></div></div>
-    <div class="card"><div class="lab">Bounce rate today</div><div class="big" id="bounce_rate_today">—</div><div class="note">left at top section <span id="left_at_top_today">—</span> · median stay <span id="median_seconds_today">—</span></div></div>
+    <div class="card hi"><div class="lab">Nasa site ngayon</div><div class="big" id="live_now">—</div><div class="note">aktibo sa huling 2 minuto</div></div>
+    <div class="card"><div class="lab">Bumisita ngayong araw</div><div class="big" id="visits_today">—</div><div class="note"><span id="visits_last_hour">—</span> sa huling 1 oras</div></div>
+    <div class="card hi"><div class="lab">Order ngayong araw</div><div class="big" id="orders_today">—</div><div class="note">₱<span id="sales_today">—</span> · conversion <b id="conversion_today">—</b></div></div>
+    <div class="card"><div class="lab">Nag-iwan ng number (hindi natapos)</div><div class="big" id="drafts_today">—</div><div class="note">abandoned form, tatawagan</div></div>
+    <div class="card"><div class="lab">Bounce, huling 2 oras</div><div class="big" id="bounce_rate_2h">—</div><div class="note">sa <span id="finished_visits_2h">—</span> bisita · karaniwan <span id="bounce_rate_normal">—</span></div></div>
+    <div class="card"><div class="lab">Bounce ngayong araw</div><div class="big" id="bounce_rate_today">—</div><div class="note">umalis sa pinakataas <span id="left_at_top_today">—</span> · median na tagal <span id="median_seconds_today">—</span></div></div>
   </div>
-  <p class="note" id="rules"></p>
+
+  <h2>📝 Order form ngayong araw</h2>
+  <p class="note">Nagsimula sa form: <b id="form_starts_today">—</b> (<span id="form_start_rate_today">—</span> ng bumisita). Saan sila huminto:</p>
+  <div class="bars" id="form"></div>
+
+  <h2>📜 Hanggang saan nag-scroll</h2>
+  <p class="note">Ilang % ng bisita ngayong araw ang umabot sa bawat bahagi ng page (pababa ang ayos).</p>
+  <div class="bars" id="sections"></div>
+
+  <h2>🚪 Pop-up bago umalis</h2>
+  <div class="grid">
+    <div class="card"><div class="lab">Lumabas</div><div class="big" id="xo_shown">—</div></div>
+    <div class="card"><div class="lab">Kinuha ang +3 libre</div><div class="big" id="xo_accepted">—</div></div>
+    <div class="card"><div class="lab">Nag-iwan ng number</div><div class="big" id="xo_left_number">—</div></div>
+    <div class="card"><div class="lab">"Hindi na, salamat"</div><div class="big" id="xo_declined">—</div></div>
+  </div>
+
+  <p class="note" id="rules" style="margin-top:18px"></p>
   <script>
     (function () {
+      var NAMES = { hero: "Video sa itaas", offer: "Presyo / alok", "order-form": "Order form", rooted: "Bakit rooted", objections: "Mga alinlangan", benefit1: "Benefit 1", benefit2: "Benefit 2", benefit3: "Benefit 3", benefit4: "Benefit 4", benefit5: "Benefit 5", recipes: "Recipes", customers: "Litrato ng customer", policy: "Sales policy", reviews: "Reviews", guide: "Paano magtanim", faq: "FAQ", footer: "Pinakababa" };
       var pct = function (v) { return v == null ? "—" : v + "%"; };
-      var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v == null ? "—" : v; };
+      function bars(el, rows, max) {
+        el.innerHTML = "";
+        rows.forEach(function (r) {
+          var d = document.createElement("div");
+          d.className = "bar " + (r.cls || "");
+          var w = max ? Math.round((100 * r.n) / max) : 0;
+          d.innerHTML = '<span></span><div class="t"><i style="width:' + w + '%"></i></div><span class="n"></span>';
+          d.children[0].textContent = r.label;
+          d.children[2].textContent = r.text;
+          el.appendChild(d);
+        });
+      }
       function load() {
         fetch("/api/traffic", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
           set("at", new Date(d.at).toLocaleTimeString("en-PH", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" }));
-          set("live_now", d.live_now); set("visits_today", d.visits_today); set("visits_last_hour", d.visits_last_hour);
-          set("bounce_rate_2h", pct(d.bounce_rate_2h)); set("finished_visits_2h", d.finished_visits_2h); set("bounce_rate_normal", pct(d.bounce_rate_normal));
+          ["live_now", "visits_today", "visits_last_hour", "orders_today", "drafts_today", "finished_visits_2h", "form_starts_today"].forEach(function (k) { set(k, d[k]); });
+          set("sales_today", (d.sales_today || 0).toLocaleString("en-PH"));
+          set("conversion_today", pct(d.conversion_today));
+          set("form_start_rate_today", pct(d.form_start_rate_today));
+          set("bounce_rate_2h", pct(d.bounce_rate_2h)); set("bounce_rate_normal", pct(d.bounce_rate_normal));
           set("bounce_rate_today", pct(d.bounce_rate_today)); set("left_at_top_today", pct(d.left_at_top_today));
-          set("median_seconds_today", d.median_seconds_today == null ? "—" : d.median_seconds_today + " s");
-          set("rules", d.rules);
+          set("median_seconds_today", d.median_seconds_today == null ? "—" : d.median_seconds_today + " seg");
+          var fs = d.form_stops_today || {}, fmax = d.form_starts_today || 0;
+          bars(document.getElementById("form"), Object.keys(fs).map(function (k) {
+            return { label: k, n: fs[k], text: fs[k] + (fmax ? " · " + Math.round((100 * fs[k]) / fmax) + "%" : ""), cls: k === "Nag-submit" ? "sent" : "stop" };
+          }), fmax);
+          bars(document.getElementById("sections"), (d.sections_reached_today || []).map(function (s) {
+            return { label: NAMES[s.section] || s.section, n: s.pct || 0, text: pct(s.pct) };
+          }), 100);
+          var x = d.exit_popup_today || {};
+          set("xo_shown", x.shown); set("xo_accepted", x.accepted); set("xo_left_number", x.left_number); set("xo_declined", x.declined);
+          set("rules", "Bounce = umalis sa loob ng 10 segundo nang walang pinindot. Conversion = order mula sa site ÷ bumisita ngayong araw. Bilang ito ng website mismo (hindi doble tulad ng pixel). Babala kapag ang huling 2 oras ay 10+ puntos na mas mataas sa karaniwan ng nakaraang 3 araw.");
           var a = document.getElementById("alert");
           a.className = "alert " + d.alert_level;
-          a.textContent = d.alert_level === "ok" ? "✓ Bounce rate is normal." : "⚠ " + d.alert_text;
-        }).catch(function () { set("alert", "Could not load traffic. Retrying…"); });
+          a.textContent = d.alert_level === "ok" ? "✓ Normal ang bounce rate." : "⚠ " + d.alert_text;
+        }).catch(function () { set("alert", "Hindi ma-load. Susubukan ulit…"); });
       }
       load();
       setInterval(load, 20000);

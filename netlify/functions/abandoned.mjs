@@ -5,6 +5,7 @@ import { parseForm, buildPancakeOrder, json } from "../lib/order.mjs";
 import { orders } from "../lib/pancake.mjs";
 import { recentForPhone, findAnyRealOrder, findDraft } from "../lib/dedupe.mjs";
 import { applyTags, TAG } from "../lib/tags.mjs";
+import { noteSiteOrder } from "../lib/sitestats.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json(405, { ok: false });
@@ -30,6 +31,7 @@ export default async (req) => {
     const res = existing ? await orders.update(existing, order) : await orders.create(order);
     const id = res?.data?.id || res?.id || existing || null;
     if (id && !existing) await applyTags(id, [TAG.confirm, TAG.abandoned]).catch(() => {});
+    if (id && !existing && !value.test) await noteSiteOrder("draft", id, 0, { exit_phone: input.exit_phone ? 1 : 0 });
     return json(200, { ok: true, draft_order_id: id });
   } catch (err) {
     console.error("Abandoned save failed", err.message, JSON.stringify(err.body || {}).slice(0, 300));
