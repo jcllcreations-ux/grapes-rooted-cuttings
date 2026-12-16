@@ -27,7 +27,7 @@ export const config = {
       label: "BUY 10PCS - ₱399 + Shipping Fee (₱50) COD (₱449)",
       pcs: 10,
       oldPcs: 5,
-      pcsFrom: "2099-01-01T00:00:00Z", // set to the go-live time when published
+      pcsFrom: "2026-12-16T03:07:00Z", // go-live of the 10pcs promo
       warehouseNote: "📦 10 PCS ANG IPADALA (₱449 promo: ₱399 + ₱50 shipping) - ang item sa Pancake ay 'BUY 5PCS - 498' pa, pero 10 pcs na ang laman at ₱449 ang singil.",
       productId: "e0ab817a-10fb-421d-80a2-c272fb86040d",
       variationId: "a17c0243-7799-4fd2-b263-859e2f39c83d",
