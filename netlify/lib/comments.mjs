@@ -136,12 +136,20 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
     try {
       const pt = await pageToken(s, pageId);
       // Organic posts and ad (dark) posts. updated_time moves when someone comments.
-      const lists = await Promise.all([
-        graph(`${pageId}/published_posts`, { fields: "id,updated_time", limit: "25", access_token: pt }).catch(() => ({ data: [] })),
-        graph(`${pageId}/ads_posts`, { fields: "id,updated_time", limit: "50", include_inline_create: "true", access_token: pt }).catch(() => ({ data: [] })),
+      const listErr = (what) => (e) => {
+        report.errors.push(`${name} ${what}: ${e.message}`);
+        return { data: [] };
+      };
+      const [pub, ads] = await Promise.all([
+        graph(`${pageId}/published_posts`, { fields: "id,updated_time", limit: "25", access_token: pt }).catch(listErr("posts")),
+        graph(`${pageId}/ads_posts`, { fields: "id,updated_time", limit: "50", include_inline_create: "true", access_token: pt }).catch(listErr("ad posts")),
       ]);
-      const posts = [...new Map(lists.flatMap((l) => l.data || []).map((p) => [p.id, p])).values()]
-        .filter((p) => !p.updated_time || new Date(p.updated_time) >= since);
+      // Organic posts: skip ones untouched since the last run. Ad posts: always check
+      // (their updated_time does not move when people comment).
+      const organic = (pub.data || []).filter((p) => !p.updated_time || new Date(p.updated_time) >= since);
+      const posts = [...new Map([...organic, ...(ads.data || [])].map((p) => [p.id, p])).values()];
+      stat.posts = posts.length;
+      stat.ad_posts = (ads.data || []).length;
       const comments = (
         await pool(posts, 8, (p) =>
           graph(`${p.id}/comments`, {
@@ -151,7 +159,13 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
             limit: "100",
             fields: "id,message,from{id,name},created_time,is_hidden,can_hide,permalink_url",
             access_token: pt,
-          }).then((r) => (r.data || []).map((c) => ({ ...c, post: p.id }))),
+          })
+            .then((r) => (r.data || []).map((c) => ({ ...c, post: p.id })))
+            .catch((e) => {
+              stat.comment_errors = (stat.comment_errors || 0) + 1;
+              if (stat.comment_errors === 1) report.errors.push(`${name} comments: ${e.message}`);
+              return [];
+            }),
         )
       ).flatMap((r) => (Array.isArray(r) ? r : []));
 
