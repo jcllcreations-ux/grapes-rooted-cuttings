@@ -8,6 +8,7 @@ export default async () =>
     ok: true,
     pancake_key_set: Boolean(app.pancake.apiKey),
     meta_capi_token_set: Boolean(app.meta.capiToken),
+    meta_pages_token_set: Boolean(process.env.META_PAGES_TOKEN),
   }, { "Cache-Control": "no-store" });
 
 export const config = { path: "/api/health" };
