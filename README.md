@@ -27,7 +27,7 @@ Packs and prices are set on the server in `netlify/lib/config.mjs` (5pcs ₱498 
 | --- | --- | --- |
 | `PANCAKE_API_KEY` | Yes | API key for shop 860015689 (Pancake POS, Settings, Advanced/API) |
 | `META_CAPI_TOKEN` | Recommended | Conversions API token for pixel 1508683817645325 (Events Manager, Settings, Conversions API) |
-| `META_PAGES_TOKEN` | For the comment watch | System User token that can manage the 11 grapes pages (`pages_read_engagement`, `pages_manage_engagement`, `pages_read_user_content`) |
+| `META_PAGES_TOKEN` | For the comment watch | Long-lived user token from the "Page Comment Guard" Meta app (`pages_show_list`, `pages_read_engagement`, `pages_manage_engagement`, `pages_read_user_content`, plus `pages_manage_ads` + `ads_management` for comments on ad posts). Page tokens made from it are cached and never expire. |
 | `META_TEST_EVENT_CODE` | Only while testing | Test code from Events Manager's Test events tab |
 | `PANCAKE_ORDER_SOURCE_ID` | Optional | A Pancake order source id, e.g. a "Netlify LP" source |
 
