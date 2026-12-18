@@ -10,7 +10,7 @@
   <meta property="og:image" content="{{hero_poster}}">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%87%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://content.pancake.vn">
-  <link rel="preload" as="image" href="/media/hero-g.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/media/hs-c9.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/outfit.woff2" crossorigin>
   <style>
     @font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url(/fonts/marcellus-400.woff2) format("woff2"); }
@@ -429,6 +429,35 @@
     #order-form .pack .p { font-size: 24px; }
     #order-form .pack:has(input:checked) { border-color: var(--forest); background: #eef6e3; }
     #order-form .finish { font-size: 21px; padding: 22px; }
+    /* Sticky bar: COD line + bigger button (Dec 18) */
+    .sticky .st-cod { max-width: 448px; margin: 0 auto 6px; text-align: center; font-size: 15px; font-weight: 600; color: var(--deep); background: #fff; border: 2px solid var(--forest); border-radius: 999px; padding: 5px 12px; }
+    .sticky .st-cod b { font-family: var(--body); font-size: 15px; font-weight: 800; color: var(--forest); }
+    .sticky .in { padding: 8px 8px 8px 22px; }
+    .sticky .st-btn { flex: 1 1 auto; max-width: 240px; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 8px 18px; line-height: 1.1; }
+    .sticky .in .st-btn .st-t, .sticky .in .st-btn small { color: #2a1d00; line-height: 1.1; white-space: nowrap; }
+    .sticky .st-btn .st-t { font-size: 21px; font-weight: 900; letter-spacing: .02em; }
+    @media (max-width: 360px) { .sticky .st-btn .st-t { font-size: 18px; } .sticky .st-cod, .sticky .st-cod b { font-size: 14px; } }
+    .sticky .in .st-btn small { font-size: 13.5px; font-weight: 700; opacity: .85; }
+    @media (min-width: 700px) { .sticky .st-cod { max-width: 568px; } }
+    /* Hero carousel + yellow CTA (Dec 18) */
+    .hero { min-height: 0 !important; justify-content: flex-start; background: var(--deep); }
+    .hero::after { display: none; }
+    .hcar { position: relative; margin: 14px -22px 0; aspect-ratio: 1/1; overflow: hidden; background: #1b2616; }
+    .hs-track { display: flex; height: 100%; transition: transform .45s ease; touch-action: pan-y; }
+    .hs { flex: 0 0 100%; height: 100%; }
+    .hs video, .hs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hs-badge { position: absolute; left: 12px; top: 12px; z-index: 2; background: rgba(255,255,255,.95); color: var(--deep); font-weight: 800; font-size: 14px; border-radius: 999px; padding: 6px 12px; }
+    .hthumbs { display: flex; gap: 8px; margin: 10px -22px 18px; padding: 0 22px; overflow-x: auto; scrollbar-width: none; }
+    .hthumbs::-webkit-scrollbar { display: none; }
+    .ht { position: relative; flex: 0 0 60px; height: 60px; padding: 0; border: 3px solid transparent; border-radius: 12px; overflow: hidden; background: none; opacity: .65; cursor: pointer; }
+    .ht img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ht i { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-style: normal; font-size: 16px; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+    .ht.on { border-color: #ffd85a; opacity: 1; }
+    .hero h1, .hero p.sub { text-shadow: none; }
+    .hero .btn-mint.hero-cta { background: linear-gradient(180deg, #ffd85a, #f5a524); color: #2a1d00; min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.1; box-shadow: 0 10px 28px rgba(245,165,36,.35); animation: hb 2.8s ease-in-out infinite; }
+    .hero-cta span { font-size: 22px; font-weight: 900; letter-spacing: .02em; }
+    .hero-cta small { font-size: 14px; font-weight: 700; opacity: .85; }
+    @media (prefers-reduced-motion: reduce) { .hero .btn-mint.hero-cta { animation: none; } .hs-track { transition: none; } }
     /* Hero layout that never overlaps, on any screen height */
     .hero { justify-content: flex-start; min-height: 100vh; min-height: 100svh; }
     .hero .spacer { flex: 1 1 24px; min-height: 24px; }
@@ -479,7 +508,14 @@
     .rev-carousel .review .stars { font-size: 20px; }
     .rev-carousel .nav { top: auto; bottom: 34%; }
     .carousel .dots button[aria-current="true"] { background: var(--forest); width: 28px; border-radius: 6px; }
-  </style>
+  /* Direct offer headline (Dec 18) */
+.hero .h-price{margin:6px 0 10px;font-size:22px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero .h-price s{color:#c9d3c4;font-weight:500}
+.hero .h-price b{font-size:40px;color:#ffd85a;line-height:1}
+.hero .h-off{background:#e5372d;color:#fff;font-size:16px;padding:4px 10px;border-radius:8px}
+.hero .h-pts{list-style:none;padding:0;margin:0 0 16px;font-size:18px;line-height:1.5;color:#fff}
+.hero .h-pts li{margin:4px 0}
+</style>
   <script>document.documentElement.className = "js";</script>
 </head>
 <body>
@@ -487,15 +523,22 @@
 
   <!-- Hero -->
   <header data-sec="hero" class="hero" id="top">
-    <video class="bgv" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="/media/hero-g.webp" aria-hidden="true"><source src="/media/hero-g2.mp4" type="video/mp4"></video>
     <div class="scarcity" role="note"><span class="pulse"></span><span><span id="today-count" hidden></span><b>Limitado ang rooted cuttings bawat batch.</b> Order na habang may stock!</span></div>
     <div class="brand">Red CardiGrapes <span>COD Nationwide</span></div>
-    <div class="spacer"></div>
+    <div class="hcar" id="hcar" aria-roledescription="carousel">
+      <div class="hs-track"><div class="hs" data-i="0"><video muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback src="/media/hs-c9.mp4" preload="auto" poster="/media/hs-c9.webp" aria-label="Nursery ng rooted grape cuttings"></video></div><div class="hs" data-i="1"><video muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback data-src="/media/hs-c11.mp4" preload="none" poster="/media/hs-c11.webp" aria-label="Pagtatanim ng rooted cutting na may ugat"></video></div><div class="hs" data-i="2"><img src="/media/hs-fruit.webp" alt="Bunga ng Red Cardinal na ubas" width="540" height="676" loading="lazy" decoding="async"></div><div class="hs" data-i="3"><video muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback data-src="/media/hs-c13.mp4" preload="none" poster="/media/hs-c13.webp" aria-label="Pag-empake ng order bago ipadala"></video></div><div class="hs" data-i="4"><img src="/media/hs-nursery.webp" alt="Daan-daang rooted cuttings sa nursery" width="540" height="676" loading="lazy" decoding="async"></div><div class="hs" data-i="5"><video muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback data-src="/media/hs-c4.mp4" preload="none" poster="/media/hs-c4.webp" aria-label="Mga tanim na ubas na lumalago"></video></div></div>
+    </div>
+    <div class="hthumbs" role="tablist"><button type="button" class="ht on" data-i="0" aria-label="Slide 1"><img src="/media/th-c9.webp" alt="" width="60" height="60" loading="lazy"><i>▶</i></button><button type="button" class="ht" data-i="1" aria-label="Slide 2"><img src="/media/th-c11.webp" alt="" width="60" height="60" loading="lazy"><i>▶</i></button><button type="button" class="ht" data-i="2" aria-label="Slide 3"><img src="/media/th-fruit.webp" alt="" width="60" height="60" loading="lazy"></button><button type="button" class="ht" data-i="3" aria-label="Slide 4"><img src="/media/th-c13.webp" alt="" width="60" height="60" loading="lazy"><i>▶</i></button><button type="button" class="ht" data-i="4" aria-label="Slide 5"><img src="/media/th-nursery.webp" alt="" width="60" height="60" loading="lazy"></button><button type="button" class="ht" data-i="5" aria-label="Slide 6"><img src="/media/th-c4.webp" alt="" width="60" height="60" loading="lazy"><i>▶</i></button></div>
     <p class="rooted"><img src="{{cuttings}}" alt="" width="40" height="40"><span><b>Rooted na, may ugat na</b><small>Red Cardinal · handa nang itanim</small></span></p>
-    <h1>Sekreto sa Tamang Pagtatanim ng Ubas, <span class="accent">Ibabahagi Namin Sa'yo</span></h1>
-    <p class="sub">Magtanim ng sariling ubas sa bahay. May ugat na at handa nang itanim. <b>Libre</b> ang planting guide, soil mix at seedling bags.</p>
+    <h1>10 pcs Rooted Grape Cuttings <span class="accent">Promo Ngayon!</span></h1>
+    <p class="h-price"><s>₱999</s> <b>₱399</b> <span class="h-off">Tipid ₱600</span></p>
+    <ul class="h-pts">
+      <li>✅ <b>+₱50 shipping lang</b>, bayad pagdating (COD)</li>
+      <li>✅ <b>Libre</b> planting guide, soil mix at seedling bags</li>
+      <li>✅ Patay pagdating? <b>Papalitan namin nang libre</b></li>
+    </ul>
     <div class="actions">
-      <a class="btn btn-mint" href="#order">Order Now · Cash on Delivery</a>
+      <a class="btn btn-mint hero-cta" href="#order"><span>ORDER NOW ➜</span><small>Cash on Delivery · Bayad pagdating</small></a>
     </div>
     <div class="trust">
       <div><b>May ugat</b>rooted na, itanim agad</div>
@@ -827,9 +870,48 @@
 </div>
 
 <a class="topbar" id="topbar" href="#order"><span class="pulse"></span><span id="topbar-txt"><b>Limitado bawat batch.</b> Order na ngayon!</span><span class="go">Order ›</span></a>
-<div class="sticky hide" id="sticky"><div class="in"><span>10 pcs<br><b>₱399</b></span><a class="btn btn-mint" href="#order">Order Now</a></div></div>
+<div class="sticky hide" id="sticky"><p class="st-cod">🚚 <b>Cash on Delivery</b> · Nationwide</p><div class="in"><span>10 pcs<br><b>₱399</b></span><a class="btn btn-mint st-btn" href="#order"><span class="st-t">ORDER NOW ➜</span><small>Bayad pagdating</small></a></div></div>
 
 <script>
+  // Hero carousel: a video plays to its end, a photo stays 4 s, then the next slide.
+  // Thumbnails and swipes jump to a slide. Videos load only when their turn comes.
+  (function () {
+    var car = document.getElementById("hcar"); if (!car) return;
+    var track = car.querySelector(".hs-track"), slides = car.querySelectorAll(".hs"), th = document.querySelectorAll(".ht");
+    var n = slides.length, cur = 0, timer = null, onScreen = true;
+    var vidOf = function (i) { return slides[i].querySelector("video"); };
+    var load = function (v) { if (v && !v.getAttribute("src") && v.dataset.src) { v.src = v.dataset.src; v.preload = "auto"; } };
+    var next = function () { show((cur + 1) % n); };
+    function show(i) {
+      clearTimeout(timer);
+      var old = vidOf(cur); if (old && old !== vidOf(i)) old.pause();
+      cur = i; track.style.transform = "translateX(" + (-100 * i) + "%)";
+      th.forEach(function (b, k) { b.classList.toggle("on", k === i); });
+      var on = th[i]; if (on && on.scrollIntoView) on.parentNode.scrollTo({ left: on.offsetLeft - 22, behavior: "smooth" });
+      load(vidOf((i + 1) % n));
+      run();
+    }
+    function run() {
+      clearTimeout(timer); if (!onScreen) return;
+      var v = vidOf(cur);
+      if (v) {
+        load(v); v.muted = true; v.currentTime = 0;
+        var p = v.play(); if (p && p.catch) p.catch(function () { timer = setTimeout(next, 6000); });
+        timer = setTimeout(next, 15000); // safety if "ended" never fires
+      } else timer = setTimeout(next, 4000);
+    }
+    slides.forEach(function (s) { var v = s.querySelector("video"); if (v) v.addEventListener("ended", function () { if (vidOf(cur) === v) next(); }); });
+    th.forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
+    var x0 = null;
+    track.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show((cur + (dx < 0 ? 1 : n - 1)) % n); }, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      onScreen = es[0].isIntersecting;
+      if (onScreen) run(); else { clearTimeout(timer); var v = vidOf(cur); if (v) v.pause(); }
+    }, { threshold: 0.25 }).observe(car);
+    ["touchstart", "click"].forEach(function (ev) { window.addEventListener(ev, function once() { var v = vidOf(cur); if (v && v.paused && onScreen) v.play().catch(function () {}); window.removeEventListener(ev, once); }, { passive: true }); });
+    run();
+  })();
   // Hero background video: make sure it plays (some phones need a nudge),
   // and try again on the first touch or scroll if the phone blocked autoplay.
   (function () {

@@ -6,6 +6,7 @@ import { sendPurchase } from "../lib/meta.mjs";
 import { recentForPhone, findDuplicateOrder, findDraft, looksDuplicate } from "../lib/dedupe.mjs";
 import { applyTags, TAG } from "../lib/tags.mjs";
 import { noteSiteOrder } from "../lib/sitestats.mjs";
+import { emailNewOrder } from "../lib/notify.mjs";
 
 const orderId = (res) => res?.data?.id ?? res?.id ?? null;
 
@@ -74,6 +75,9 @@ export default async (req, context) => {
 
   if (!value.test) await noteSiteOrder("order", id, total, { exit_offer: value.exitOffer ? 1 : 0, draft: draftUsed ? 1 : 0 });
 
+  // Real-time email to the owner (runs alongside CAPI; never blocks the order).
+  const mail = emailNewOrder({ id, total, value, chosen, draftUsed, test: value.test });
+
   const capi = await sendPurchase({
     value: total,
     eventId: value.eventId,
@@ -90,7 +94,9 @@ export default async (req, context) => {
     test: value.test,
   });
 
-  return json(200, { ok: true, order_id: id, value: total, currency: "PHP", content_ids: variationIds, ...(value.test ? { test: true, capi } : {}) });
+  const email = await mail;
+
+  return json(200, { ok: true, order_id: id, value: total, currency: "PHP", content_ids: variationIds, ...(value.test ? { test: true, capi, email } : {}) });
 };
 
 export const config = { path: "/api/order" };

@@ -39,3 +39,6 @@ Packs and prices are set on the server in `netlify/lib/config.mjs` (5pcs ₱498 
 - [ ] One test order: right pack, price, address and `p_utm_*` in Pancake. Then delete it.
 - [ ] Purchase shows once (browser + server merged) in Events Manager Test events.
 - [ ] Then point ads (or the domain) here. Not before.
+
+## Order email
+Every completed site order emails the owner in real time (netlify/lib/notify.mjs, Resend). Needs RESEND_API_KEY and NOTIFY_EMAIL in Netlify; /api/health shows order_email_set. /api/notify-test sends a sample on deploy previews only.
