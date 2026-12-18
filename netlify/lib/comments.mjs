@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Comment watch: reads new comments on the grapes pages' posts AND ad posts
 // through the Graph API and hides bad ones (hide only, never delete).
 // Rules come from the owner (Dec 18 2026): hide foul words, spam/competitors,
@@ -97,7 +98,10 @@ export const store = () => getStore("comment-watch");
 // kept in the blob store: the watch keeps working after the user token
 // (60 days) runs out. A System User token works the same way.
 async function pageToken(s, pageId) {
-  const cache = (await s.get("page-tokens", { type: "json" })) || {};
+  // When a new user token is pasted (e.g. with more permissions), start over.
+  const mark = createHash("sha256").update(USER_TOKEN() || "").digest("hex").slice(0, 12);
+  let cache = (await s.get("page-tokens", { type: "json" })) || {};
+  if (USER_TOKEN() && cache._from !== mark) cache = { _from: mark };
   if (cache[pageId]) {
     try {
       await graph(pageId, { fields: "id", access_token: cache[pageId] });
