@@ -429,6 +429,16 @@
     #order-form .pack .p { font-size: 24px; }
     #order-form .pack:has(input:checked) { border-color: var(--forest); background: #eef6e3; }
     #order-form .finish { font-size: 21px; padding: 22px; }
+    /* Sticky bar: COD line + bigger button (Dec 18) */
+    .sticky .st-cod { max-width: 448px; margin: 0 auto 6px; text-align: center; font-size: 15px; font-weight: 600; color: var(--deep); background: #fff; border: 2px solid var(--forest); border-radius: 999px; padding: 5px 12px; }
+    .sticky .st-cod b { font-family: var(--body); font-size: 15px; font-weight: 800; color: var(--forest); }
+    .sticky .in { padding: 8px 8px 8px 22px; }
+    .sticky .st-btn { flex: 1 1 auto; max-width: 240px; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 8px 18px; line-height: 1.1; }
+    .sticky .in .st-btn .st-t, .sticky .in .st-btn small { color: #2a1d00; line-height: 1.1; white-space: nowrap; }
+    .sticky .st-btn .st-t { font-size: 21px; font-weight: 900; letter-spacing: .02em; }
+    @media (max-width: 360px) { .sticky .st-btn .st-t { font-size: 18px; } .sticky .st-cod, .sticky .st-cod b { font-size: 14px; } }
+    .sticky .in .st-btn small { font-size: 13.5px; font-weight: 700; opacity: .85; }
+    @media (min-width: 700px) { .sticky .st-cod { max-width: 568px; } }
     /* Hero layout that never overlaps, on any screen height */
     .hero { justify-content: flex-start; min-height: 100vh; min-height: 100svh; }
     .hero .spacer { flex: 1 1 24px; min-height: 24px; }
@@ -827,7 +837,7 @@
 </div>
 
 <a class="topbar" id="topbar" href="#order"><span class="pulse"></span><span id="topbar-txt"><b>Limitado bawat batch.</b> Order na ngayon!</span><span class="go">Order ›</span></a>
-<div class="sticky hide" id="sticky"><div class="in"><span>10 pcs<br><b>₱399</b></span><a class="btn btn-mint" href="#order">Order Now</a></div></div>
+<div class="sticky hide" id="sticky"><p class="st-cod">🚚 <b>Cash on Delivery</b> · Nationwide</p><div class="in"><span>10 pcs<br><b>₱399</b></span><a class="btn btn-mint st-btn" href="#order"><span class="st-t">ORDER NOW ➜</span><small>Bayad pagdating</small></a></div></div>
 
 <script>
   // Hero background video: make sure it plays (some phones need a nudge),
