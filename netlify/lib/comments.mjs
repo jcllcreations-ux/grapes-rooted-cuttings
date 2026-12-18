@@ -1,0 +1,189 @@
+// Comment watch: reads new comments on the grapes pages' posts AND ad posts
+// through the Graph API and hides bad ones (hide only, never delete).
+// Rules come from the owner (Dec 18 2026): hide foul words, spam/competitors,
+// scam/budol/peke accusations and complaints about the product. Normal
+// questions and praise stay. Anything borderline is kept and listed as
+// "unsure" for the owner to decide.
+import { getStore } from "@netlify/blobs";
+
+const env = (n, f) => (process.env[n] === undefined || process.env[n] === "" ? f : process.env[n]);
+
+// The 11 grapes pages (ids from Meta). Override with WATCH_PAGE_IDS="id,id".
+export const PAGES = {
+  "113480615187720": "Vineyard Delight",
+  "148886481632493": "Farmacia Agriph",
+  "107516355695784": "Grape Vines PH",
+  "1584334544765441": "Grape Hub PH",
+  "1480648608467602": "Verdant Haven",
+  "1556135477579087": "VineCraft PH",
+  "996923706838329": "Green Haven Farm",
+  "179532548571328": "Farm Yard Ph",
+  "126916273847699": "Farmer Crops",
+  "190068747530714": "Organikong Sakahan",
+  "108241752320540": "Buhay Bukid",
+};
+
+const GRAPH = () => `https://graph.facebook.com/${env("META_GRAPH_VERSION", "v22.0")}`;
+// A token that can manage the pages: a long-lived user token (Graph API
+// Explorer + "Extend") or a System User token, with pages_show_list,
+// pages_read_engagement, pages_manage_engagement, pages_read_user_content.
+const USER_TOKEN = () => env("META_PAGES_TOKEN", "");
+
+// Clear cases: hidden right away.
+const HIDE = new RegExp(
+  [
+    // foul words
+    "putang ?ina", "tang ?ina", "\\bputa\\b", "\\bpota\\b", "\\bgago\\b", "\\bgaga\\b", "\\btanga\\b", "\\bbobo\\b",
+    "\\bulol\\b", "tarantado", "\\bleche\\b", "\\bkupal\\b", "pakyu", "inutil", "bwisit", "\\bfuck", "\\bshit\\b", "bullshit",
+    // scam / fake accusations
+    "\\bscam", "budol", "\\bpeke\\b", "\\bfake\\b", "manloloko", "nanloko", "niloko", "\\bmodus\\b", "estafa",
+    "sinungaling", "kasinungalingan", "hindi totoo", "hindi tutoo", "di totoo", "d totoo", "ereport", "ireport",
+    "wag kayo maniwala", "huwag kayo maniwala", "magnegosyo kayo ng tama",
+    // product complaints
+    "patay", "namatay", "\\btuyo", "tuyot", "dry stem", "walang ugat", "wlang ugat", "wala namang ugat", "walang buhay",
+    "bulok", "hindi tumubo", "di tumubo", "hindi dumating", "di dumating", "d dumating", "\\bsira\\b", "palpak", "sablay",
+    "panget", "pangit", "sayang pera", "sayang lang", "nagsisi", "wag kayo bumili", "huwag bumili", "wag bumili",
+    "di worth it", "not worth", "\\brefund", "kalunos", "kalonos", "pangatong",
+    // spam / competitors
+    "pm me", "check my page", "mas mura dito", "bit\\.ly",
+  ].join("|"),
+  "i",
+);
+
+// Borderline: kept visible, listed for the owner.
+const UNSURE = new RegExp(
+  [
+    "\\bmahal\\b", "overprice", "wala pa", "kailan darating", "matagal", "\\bdelay", "\\blate\\b", "\\bingat",
+    "totoo ba", "legit ba", "legit po ba", "reklamo", "palitan", "replace", "\\bwag\\b", "huwag", "di na", "hindi na",
+    "galit", "disappoint", "nakakadismaya", "kawawa", "ibalik", "\\bpera\\b", "sana all",
+  ].join("|"),
+  "i",
+);
+
+export const classify = (text) => (HIDE.test(text) ? "hide" : UNSURE.test(text) ? "unsure" : "ok");
+
+async function graph(path, params = {}, method = "GET") {
+  const url = new URL(`${GRAPH()}/${path}`);
+  const opts = { method };
+  if (method === "GET") for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  else opts.body = new URLSearchParams(params);
+  const res = await fetch(url, opts);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body.error) {
+    const e = new Error(body?.error?.message || `HTTP ${res.status}`);
+    e.body = body;
+    throw e;
+  }
+  return body;
+}
+
+// Runs fn over items with at most n at once.
+async function pool(items, n, fn) {
+  const out = [];
+  let i = 0;
+  const run = async () => {
+    while (i < items.length) {
+      const idx = i++;
+      out[idx] = await fn(items[idx]).catch((e) => ({ error: e.message }));
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, run));
+  return out;
+}
+
+export const store = () => getStore("comment-watch");
+
+// Page tokens made from a long-lived user token never expire, so they are
+// kept in the blob store: the watch keeps working after the user token
+// (60 days) runs out. A System User token works the same way.
+async function pageToken(s, pageId) {
+  const cache = (await s.get("page-tokens", { type: "json" })) || {};
+  if (cache[pageId]) {
+    try {
+      await graph(pageId, { fields: "id", access_token: cache[pageId] });
+      return cache[pageId];
+    } catch {}
+  }
+  const { access_token } = await graph(pageId, { fields: "access_token", access_token: USER_TOKEN() });
+  if (!access_token) throw new Error("no page token (does the token's account manage this page?)");
+  cache[pageId] = access_token;
+  await s.setJSON("page-tokens", cache);
+  return access_token;
+}
+
+export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
+  const started = Date.now();
+  const s = store();
+  const state = (await s.get("state", { type: "json" })) || {};
+  const now = new Date();
+  // Look back a bit more than the gap since the last run, so nothing slips.
+  const since = state.lastRun ? new Date(new Date(state.lastRun).getTime() - 15 * 60e3) : new Date(Date.now() - 48 * 3600e3);
+  const sinceUnix = Math.floor(since.getTime() / 1000);
+  const ids = env("WATCH_PAGE_IDS", "") ? env("WATCH_PAGE_IDS", "").split(",") : Object.keys(PAGES);
+  const report = { ran_at: now.toISOString(), since: since.toISOString(), dry_run: dryRun, pages: {}, hidden: [], unsure: [], errors: [] };
+  if (!USER_TOKEN() && !(await s.get("page-tokens"))) {
+    report.errors.push("META_PAGES_TOKEN not set");
+    return report;
+  }
+
+  for (const pageId of ids) {
+    if (Date.now() - started > deadlineMs) {
+      report.errors.push(`time up before page ${pageId}`);
+      break;
+    }
+    const name = PAGES[pageId] || pageId;
+    const stat = (report.pages[name] = { checked: 0, hidden: 0, unsure: 0 });
+    try {
+      const pt = await pageToken(s, pageId);
+      // Organic posts and ad (dark) posts. updated_time moves when someone comments.
+      const lists = await Promise.all([
+        graph(`${pageId}/published_posts`, { fields: "id,updated_time", limit: "25", access_token: pt }).catch(() => ({ data: [] })),
+        graph(`${pageId}/ads_posts`, { fields: "id,updated_time", limit: "50", include_inline_create: "true", access_token: pt }).catch(() => ({ data: [] })),
+      ]);
+      const posts = [...new Map(lists.flatMap((l) => l.data || []).map((p) => [p.id, p])).values()]
+        .filter((p) => !p.updated_time || new Date(p.updated_time) >= since);
+      const comments = (
+        await pool(posts, 8, (p) =>
+          graph(`${p.id}/comments`, {
+            filter: "stream",
+            order: "reverse_chronological",
+            since: String(sinceUnix),
+            limit: "100",
+            fields: "id,message,from{id,name},created_time,is_hidden,can_hide,permalink_url",
+            access_token: pt,
+          }).then((r) => (r.data || []).map((c) => ({ ...c, post: p.id }))),
+        )
+      ).flatMap((r) => (Array.isArray(r) ? r : []));
+
+      for (const c of comments) {
+        if (c.is_hidden || c.from?.id === pageId) continue;
+        if (new Date(c.created_time) < since) continue;
+        stat.checked++;
+        const text = String(c.message || "");
+        const verdict = classify(text);
+        const row = { page: name, name: c.from?.name || "", text: text.slice(0, 300), at: c.created_time, link: c.permalink_url || "", id: c.id };
+        if (verdict === "hide" && c.can_hide !== false) {
+          if (!dryRun) await graph(c.id, { is_hidden: "true", access_token: pt }, "POST");
+          stat.hidden++;
+          report.hidden.push(row);
+        } else if (verdict === "unsure") {
+          stat.unsure++;
+          report.unsure.push(row);
+        }
+      }
+    } catch (e) {
+      report.errors.push(`${name}: ${e.message}`);
+    }
+  }
+
+  if (!dryRun) {
+    const keep = (arr, add, n) => [...add, ...(arr || [])].slice(0, n);
+    await s.setJSON("state", {
+      lastRun: report.errors.some((e) => e.startsWith("time up")) ? state.lastRun || since.toISOString() : now.toISOString(),
+      hidden: keep(state.hidden, report.hidden, 300),
+      unsure: keep(state.unsure, report.unsure, 200),
+      runs: keep(state.runs, [{ at: report.ran_at, pages: report.pages, errors: report.errors }], 50),
+    });
+  }
+  return report;
+}

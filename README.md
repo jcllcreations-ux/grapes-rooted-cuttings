@@ -12,6 +12,8 @@ A fast copy of the grape cuttings page (growerhubcollector.shop), built the same
 | `public/js/pixel.js` | Meta Pixel 1508683817645325 (same as Webcake): PageView, ViewContent. The form adds InitiateCheckout |
 | `/api/order` | Creates the order in Pancake (or completes an abandoned one), then sends Purchase to the Conversions API with the same event id |
 | `/api/abandoned` | Saves a visitor who typed a valid phone but didn't submit, as a ₱0 order with no items (same as Webcake's abandoned-cart leads) |
+| comment-watch (scheduled, every 20 min) | Reads new comments on the 11 grapes pages' posts and ad posts and hides bad ones (foul, spam, scam/peke, product complaints). Borderline ones stay visible and are listed. Rules in `netlify/lib/comments.mjs` |
+| `/api/comment-report` | What the watch hid and was unsure about. `?run=1` runs it now, `&dry=1` lists without hiding |
 | `/api/geo`, `/api/cities` | Pancake's own province, city and barangay lists, cached at Netlify's edge |
 
 Packs and prices are set on the server in `netlify/lib/config.mjs` (5pcs ₱498 incl. ₱49 shipping, 15pcs ₱698, 20pcs ₱699, 25pcs ₱898, 35pcs ₱998). More than one pack can be ticked, like the Webcake form. Orders carry the ad's `utm_*` tags in Pancake's `p_utm_*` fields.
@@ -25,6 +27,7 @@ Packs and prices are set on the server in `netlify/lib/config.mjs` (5pcs ₱498 
 | --- | --- | --- |
 | `PANCAKE_API_KEY` | Yes | API key for shop 860015689 (Pancake POS, Settings, Advanced/API) |
 | `META_CAPI_TOKEN` | Recommended | Conversions API token for pixel 1508683817645325 (Events Manager, Settings, Conversions API) |
+| `META_PAGES_TOKEN` | For the comment watch | System User token that can manage the 11 grapes pages (`pages_read_engagement`, `pages_manage_engagement`, `pages_read_user_content`) |
 | `META_TEST_EVENT_CODE` | Only while testing | Test code from Events Manager's Test events tab |
 | `PANCAKE_ORDER_SOURCE_ID` | Optional | A Pancake order source id, e.g. a "Netlify LP" source |
 
