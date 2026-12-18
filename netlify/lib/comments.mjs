@@ -24,8 +24,9 @@ export const PAGES = {
 };
 
 const GRAPH = () => `https://graph.facebook.com/${env("META_GRAPH_VERSION", "v22.0")}`;
-// A token that can manage the pages (System User token from Business Settings,
-// with pages_read_engagement + pages_manage_engagement + pages_read_user_content).
+// A token that can manage the pages: a long-lived user token (Graph API
+// Explorer + "Extend") or a System User token, with pages_show_list,
+// pages_read_engagement, pages_manage_engagement, pages_read_user_content.
 const USER_TOKEN = () => env("META_PAGES_TOKEN", "");
 
 // Clear cases: hidden right away.
@@ -92,6 +93,24 @@ async function pool(items, n, fn) {
 
 export const store = () => getStore("comment-watch");
 
+// Page tokens made from a long-lived user token never expire, so they are
+// kept in the blob store: the watch keeps working after the user token
+// (60 days) runs out. A System User token works the same way.
+async function pageToken(s, pageId) {
+  const cache = (await s.get("page-tokens", { type: "json" })) || {};
+  if (cache[pageId]) {
+    try {
+      await graph(pageId, { fields: "id", access_token: cache[pageId] });
+      return cache[pageId];
+    } catch {}
+  }
+  const { access_token } = await graph(pageId, { fields: "access_token", access_token: USER_TOKEN() });
+  if (!access_token) throw new Error("no page token (does the token's account manage this page?)");
+  cache[pageId] = access_token;
+  await s.setJSON("page-tokens", cache);
+  return access_token;
+}
+
 export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
   const started = Date.now();
   const s = store();
@@ -102,7 +121,7 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
   const sinceUnix = Math.floor(since.getTime() / 1000);
   const ids = env("WATCH_PAGE_IDS", "") ? env("WATCH_PAGE_IDS", "").split(",") : Object.keys(PAGES);
   const report = { ran_at: now.toISOString(), since: since.toISOString(), dry_run: dryRun, pages: {}, hidden: [], unsure: [], errors: [] };
-  if (!USER_TOKEN()) {
+  if (!USER_TOKEN() && !(await s.get("page-tokens"))) {
     report.errors.push("META_PAGES_TOKEN not set");
     return report;
   }
@@ -115,8 +134,7 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
     const name = PAGES[pageId] || pageId;
     const stat = (report.pages[name] = { checked: 0, hidden: 0, unsure: 0 });
     try {
-      const { access_token: pt } = await graph(pageId, { fields: "access_token", access_token: USER_TOKEN() });
-      if (!pt) throw new Error("no page token (is the page assigned to the token?)");
+      const pt = await pageToken(s, pageId);
       // Organic posts and ad (dark) posts. updated_time moves when someone comments.
       const lists = await Promise.all([
         graph(`${pageId}/published_posts`, { fields: "id,updated_time", limit: "25", access_token: pt }).catch(() => ({ data: [] })),
