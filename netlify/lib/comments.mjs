@@ -42,7 +42,7 @@ const HIDE = new RegExp(
     "patay", "namatay", "\\btuyo", "tuyot", "dry stem", "walang ugat", "wlang ugat", "wala namang ugat", "walang buhay",
     "bulok", "hindi tumubo", "di tumubo", "hindi dumating", "di dumating", "d dumating", "\\bsira\\b", "palpak", "sablay",
     "panget", "pangit", "sayang pera", "sayang lang", "nagsisi", "wag kayo bumili", "huwag bumili", "wag bumili",
-    "di worth it", "not worth", "\\brefund",
+    "di worth it", "not worth", "\\brefund", "kalunos", "kalonos", "pangatong",
     // spam / competitors
     "pm me", "check my page", "mas mura dito", "bit\\.ly",
   ].join("|"),
