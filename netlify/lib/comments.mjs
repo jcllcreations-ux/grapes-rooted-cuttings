@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Comment watch: reads new comments on the grapes pages' posts AND ad posts
 // through the Graph API and hides bad ones (hide only, never delete).
 // Rules come from the owner (Dec 18 2026): hide foul words, spam/competitors,
@@ -97,7 +98,10 @@ export const store = () => getStore("comment-watch");
 // kept in the blob store: the watch keeps working after the user token
 // (60 days) runs out. A System User token works the same way.
 async function pageToken(s, pageId) {
-  const cache = (await s.get("page-tokens", { type: "json" })) || {};
+  // When a new user token is pasted (e.g. with more permissions), start over.
+  const mark = createHash("sha256").update(USER_TOKEN() || "").digest("hex").slice(0, 12);
+  let cache = (await s.get("page-tokens", { type: "json" })) || {};
+  if (USER_TOKEN() && cache._from !== mark) cache = { _from: mark };
   if (cache[pageId]) {
     try {
       await graph(pageId, { fields: "id", access_token: cache[pageId] });
@@ -126,22 +130,31 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
     return report;
   }
 
-  for (const pageId of ids) {
+  // Pages run 4 at a time so all 11 fit in one scheduled run.
+  await pool(ids, 4, async (pageId) => {
     if (Date.now() - started > deadlineMs) {
       report.errors.push(`time up before page ${pageId}`);
-      break;
+      return;
     }
     const name = PAGES[pageId] || pageId;
     const stat = (report.pages[name] = { checked: 0, hidden: 0, unsure: 0 });
     try {
       const pt = await pageToken(s, pageId);
       // Organic posts and ad (dark) posts. updated_time moves when someone comments.
-      const lists = await Promise.all([
-        graph(`${pageId}/published_posts`, { fields: "id,updated_time", limit: "25", access_token: pt }).catch(() => ({ data: [] })),
-        graph(`${pageId}/ads_posts`, { fields: "id,updated_time", limit: "50", include_inline_create: "true", access_token: pt }).catch(() => ({ data: [] })),
+      const listErr = (what) => (e) => {
+        report.errors.push(`${name} ${what}: ${e.message}`);
+        return { data: [] };
+      };
+      const [pub, ads] = await Promise.all([
+        graph(`${pageId}/published_posts`, { fields: "id,updated_time", limit: "25", access_token: pt }).catch(listErr("posts")),
+        graph(`${pageId}/ads_posts`, { fields: "id,updated_time", limit: "50", include_inline_create: "true", access_token: pt }).catch(listErr("ad posts")),
       ]);
-      const posts = [...new Map(lists.flatMap((l) => l.data || []).map((p) => [p.id, p])).values()]
-        .filter((p) => !p.updated_time || new Date(p.updated_time) >= since);
+      // Organic posts: skip ones untouched since the last run. Ad posts: always check
+      // (their updated_time does not move when people comment).
+      const organic = (pub.data || []).filter((p) => !p.updated_time || new Date(p.updated_time) >= since);
+      const posts = [...new Map([...organic, ...(ads.data || [])].map((p) => [p.id, p])).values()];
+      stat.posts = posts.length;
+      stat.ad_posts = (ads.data || []).length;
       const comments = (
         await pool(posts, 8, (p) =>
           graph(`${p.id}/comments`, {
@@ -151,11 +164,21 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
             limit: "100",
             fields: "id,message,from{id,name},created_time,is_hidden,can_hide,permalink_url",
             access_token: pt,
-          }).then((r) => (r.data || []).map((c) => ({ ...c, post: p.id }))),
+          })
+            .then((r) => (r.data || []).map((c) => ({ ...c, post: p.id })))
+            .catch((e) => {
+              stat.comment_errors = (stat.comment_errors || 0) + 1;
+              if (stat.comment_errors === 1) report.errors.push(`${name} comments: ${e.message}`);
+              return [];
+            }),
         )
       ).flatMap((r) => (Array.isArray(r) ? r : []));
 
+      const seenIds = new Set();
       for (const c of comments) {
+        // The same comment can come back through both an organic post and its ad post.
+        if (seenIds.has(c.id)) continue;
+        seenIds.add(c.id);
         if (c.is_hidden || c.from?.id === pageId) continue;
         if (new Date(c.created_time) < since) continue;
         stat.checked++;
@@ -174,7 +197,7 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
     } catch (e) {
       report.errors.push(`${name}: ${e.message}`);
     }
-  }
+  });
 
   if (!dryRun) {
     const keep = (arr, add, n) => [...add, ...(arr || [])].slice(0, n);
