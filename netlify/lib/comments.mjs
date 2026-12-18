@@ -130,10 +130,11 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
     return report;
   }
 
-  for (const pageId of ids) {
+  // Pages run 4 at a time so all 11 fit in one scheduled run.
+  await pool(ids, 4, async (pageId) => {
     if (Date.now() - started > deadlineMs) {
       report.errors.push(`time up before page ${pageId}`);
-      break;
+      return;
     }
     const name = PAGES[pageId] || pageId;
     const stat = (report.pages[name] = { checked: 0, hidden: 0, unsure: 0 });
@@ -173,7 +174,11 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
         )
       ).flatMap((r) => (Array.isArray(r) ? r : []));
 
+      const seenIds = new Set();
       for (const c of comments) {
+        // The same comment can come back through both an organic post and its ad post.
+        if (seenIds.has(c.id)) continue;
+        seenIds.add(c.id);
         if (c.is_hidden || c.from?.id === pageId) continue;
         if (new Date(c.created_time) < since) continue;
         stat.checked++;
@@ -192,7 +197,7 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
     } catch (e) {
       report.errors.push(`${name}: ${e.message}`);
     }
-  }
+  });
 
   if (!dryRun) {
     const keep = (arr, add, n) => [...add, ...(arr || [])].slice(0, n);
