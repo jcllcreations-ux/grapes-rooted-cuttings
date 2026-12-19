@@ -208,7 +208,9 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
   if (!dryRun) {
     const keep = (arr, add, n) => [...add, ...(arr || [])].slice(0, n);
     await s.setJSON("state", {
-      lastRun: report.errors.some((e) => e.startsWith("time up")) ? state.lastRun || since.toISOString() : now.toISOString(),
+      // Keep the old start point when the run did not finish or a page failed (e.g. expired
+      // token), so the next good run goes back and checks what was missed.
+      lastRun: report.errors.length ? state.lastRun || since.toISOString() : now.toISOString(),
       hidden: keep(state.hidden, report.hidden, 300),
       unsure: keep(state.unsure, report.unsure, 200),
       runs: keep(state.runs, [{ at: report.ran_at, pages: report.pages, errors: report.errors }], 50),

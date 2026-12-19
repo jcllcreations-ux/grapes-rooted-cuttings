@@ -19,7 +19,9 @@ export default async (req) => {
     return json(200, report, headers);
   }
   if (u.searchParams.get("run") === "1") {
-    const report = await runWatch({ dryRun: u.searchParams.get("dry") === "1" });
+    // &hours=N looks back N hours (max 72) instead of since the last run, to catch up after a gap.
+    const hours = Math.min(72, Math.max(0, Number(u.searchParams.get("hours")) || 0));
+    const report = await runWatch({ dryRun: u.searchParams.get("dry") === "1", sinceHours: hours });
     return json(200, report, headers);
   }
   const state = (await store().get("state", { type: "json" })) || {};
