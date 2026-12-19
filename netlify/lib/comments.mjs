@@ -219,7 +219,7 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
         stat.checked++;
         const text = String(c.message || "");
         const verdict = reportOnly ? classifyKalan(text) : classify(text);
-        const row = { page: name, name: c.from?.name || "", text: text.slice(0, 300), at: c.created_time, link: c.permalink_url || "", id: c.id };
+        const row = { page: name, page_id: pageId, name: c.from?.name || "", text: text.slice(0, 300), at: c.created_time, link: c.permalink_url || "", id: c.id };
         if (reportOnly && verdict !== "ok") {
           // Never hide on report-only pages: list it for the owner.
           stat.unsure++;
@@ -250,4 +250,28 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
     });
   }
   return report;
+}
+
+// Hides ONE comment the watch flagged on a report-only page, after the owner said yes.
+// Only ids already listed in state.unsure can be hidden this way.
+export async function hideFlagged(commentId) {
+  const s = store();
+  const state = (await s.get("state", { type: "json" })) || {};
+  const row = (state.unsure || []).find((r) => r.id === commentId);
+  if (!row) return { ok: false, error: "not in the flagged list" };
+  let pageId = row.page_id;
+  if (!pageId) {
+    const byName = { ...REPORT_PAGES, ...(await managedPages().catch(() => ({}))) };
+    pageId = Object.keys(byName).find((id) => byName[id] === row.page);
+  }
+  if (!pageId) return { ok: false, error: "page not found" };
+  const pt = await pageToken(s, pageId);
+  await graph(commentId, { is_hidden: "true", access_token: pt }, "POST");
+  const done = { ...row, hidden_on_ok: new Date().toISOString() };
+  await s.setJSON("state", {
+    ...state,
+    unsure: (state.unsure || []).filter((r) => r.id !== commentId),
+    hidden: [done, ...(state.hidden || [])].slice(0, 300),
+  });
+  return { ok: true, hidden: done };
 }
