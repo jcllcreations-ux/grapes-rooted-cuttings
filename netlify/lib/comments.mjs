@@ -24,6 +24,16 @@ export const PAGES = {
   "108241752320540": "Buhay Bukid",
 };
 
+// Used-oil kalan pages (owner asked Dec 19 2026): REPORT ONLY. Nothing is hidden
+// here; comments the rules flag are listed for the owner's OK ("would_hide").
+export const REPORT_PAGES = {
+  "1462447443621680": "Used Oil Kalan Pagawaan Supplier",
+  "135568259633278": "Home Store Ph",
+};
+// GrillSmith pages (owner asked Dec 19 2026), also REPORT ONLY: every page the
+// token manages whose name matches, so new GrillSmith pages are picked up too.
+const REPORT_NAME = /grill ?smith/i;
+
 const GRAPH = () => `https://graph.facebook.com/${env("META_GRAPH_VERSION", "v22.0")}`;
 // A token that can manage the pages: a long-lived user token (Graph API
 // Explorer + "Extend") or a System User token, with pages_show_list,
@@ -62,6 +72,19 @@ const UNSURE = new RegExp(
 );
 
 export const classify = (text) => (HIDE.test(text) ? "hide" : UNSURE.test(text) ? "unsure" : "ok");
+
+// Extra complaint words for the kalan (stove) and grill products.
+const KALAN_FLAG = new RegExp(
+  [
+    "hindi gumagana", "di gumagana", "d gumagana", "ayaw gumana", "ayaw umapoy", "walang apoy", "mahina ang apoy",
+    "mausok", "umuusok", "\\bsumabog", "\\bsunog", "nasunog", "delikado", "\\btumatagas", "\\btagas", "\\bleak",
+    "kalawang", "kinakalawang", "\\bbutas", "manipis", "\\bbasag", "\\bnabasag", "\\bdepekto", "\\bdefect",
+    "out of quality", "low quality", "poor quality", "mababang kalidad", "marupok", "nabali", "natanggal", "kulang",
+    "iba ang dumating", "iba dumating", "beware",
+  ].join("|"),
+  "i",
+);
+export const classifyKalan = (text) => (KALAN_FLAG.test(text) ? "hide" : classify(text));
 
 async function graph(path, params = {}, method = "GET") {
   const url = new URL(`${GRAPH()}/${path}`);
@@ -129,7 +152,12 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
   // Look back a bit more than the gap since the last run, so nothing slips.
   const since = sinceHours ? new Date(Date.now() - sinceHours * 3600e3) : state.lastRun ? new Date(new Date(state.lastRun).getTime() - 15 * 60e3) : new Date(Date.now() - 48 * 3600e3);
   const sinceUnix = Math.floor(since.getTime() / 1000);
-  const ids = pageIds || (env("WATCH_PAGE_IDS", "") ? env("WATCH_PAGE_IDS", "").split(",") : Object.keys(PAGES));
+  const reportPages = { ...REPORT_PAGES };
+  if (!pageIds && USER_TOKEN()) {
+    const all = await managedPages().catch(() => ({}));
+    for (const [id, n] of Object.entries(all)) if (REPORT_NAME.test(n) && !PAGES[id]) reportPages[id] = n;
+  }
+  const ids = pageIds || (env("WATCH_PAGE_IDS", "") ? env("WATCH_PAGE_IDS", "").split(",") : [...Object.keys(PAGES), ...Object.keys(reportPages)]);
   const report = { ran_at: now.toISOString(), since: since.toISOString(), dry_run: dryRun, pages: {}, hidden: [], unsure: [], errors: [] };
   if (!USER_TOKEN() && !(await s.get("page-tokens"))) {
     report.errors.push("META_PAGES_TOKEN not set");
@@ -142,7 +170,8 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
       report.errors.push(`time up before page ${pageId}`);
       return;
     }
-    const name = PAGES[pageId] || names[pageId] || pageId;
+    const name = PAGES[pageId] || reportPages[pageId] || names[pageId] || pageId;
+    const reportOnly = Boolean(reportPages[pageId]) || Boolean(pageIds && !PAGES[pageId]);
     const stat = (report.pages[name] = { checked: 0, hidden: 0, unsure: 0 });
     try {
       const pt = await pageToken(s, pageId);
@@ -189,9 +218,13 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
         if (new Date(c.created_time) < since) continue;
         stat.checked++;
         const text = String(c.message || "");
-        const verdict = classify(text);
+        const verdict = reportOnly ? classifyKalan(text) : classify(text);
         const row = { page: name, name: c.from?.name || "", text: text.slice(0, 300), at: c.created_time, link: c.permalink_url || "", id: c.id };
-        if (verdict === "hide" && c.can_hide !== false) {
+        if (reportOnly && verdict !== "ok") {
+          // Never hide on report-only pages: list it for the owner.
+          stat.unsure++;
+          report.unsure.push({ ...row, would_hide: verdict === "hide" });
+        } else if (verdict === "hide" && c.can_hide !== false) {
           if (!dryRun) await graph(c.id, { is_hidden: "true", access_token: pt }, "POST");
           stat.hidden++;
           report.hidden.push(row);
