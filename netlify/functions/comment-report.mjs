@@ -1,14 +1,27 @@
 // GET /api/comment-report: what the comment watch hid and what it was unsure
 // about (public comments only; no tokens or private data).
 // ?run=1 runs a check now; add &dry=1 to only list, without hiding.
-import { runWatch, store } from "../lib/comments.mjs";
+// ?try=other[&match=grill] lists what it WOULD hide on the token's other pages (never hides).
+import { PAGES, managedPages, runWatch, store } from "../lib/comments.mjs";
 import { json } from "../lib/order.mjs";
 
 export default async (req) => {
   const u = new URL(req.url);
   const headers = { "Cache-Control": "no-store" };
+  // ?try=other&dry=1 : dry run on the token's OTHER pages (not the grapes ones), nothing hidden.
+  if (u.searchParams.get("try") === "other") {
+    const all = await managedPages().catch(() => ({}));
+    const filter = (u.searchParams.get("match") || "").toLowerCase();
+    const names = Object.fromEntries(
+      Object.entries(all).filter(([id, n]) => !PAGES[id] && (!filter || n.toLowerCase().includes(filter))),
+    );
+    const report = await runWatch({ dryRun: true, pageIds: Object.keys(names), names, sinceHours: 48 });
+    return json(200, report, headers);
+  }
   if (u.searchParams.get("run") === "1") {
-    const report = await runWatch({ dryRun: u.searchParams.get("dry") === "1" });
+    // &hours=N looks back N hours (max 72) instead of since the last run, to catch up after a gap.
+    const hours = Math.min(72, Math.max(0, Number(u.searchParams.get("hours")) || 0));
+    const report = await runWatch({ dryRun: u.searchParams.get("dry") === "1", sinceHours: hours });
     return json(200, report, headers);
   }
   const state = (await store().get("state", { type: "json" })) || {};

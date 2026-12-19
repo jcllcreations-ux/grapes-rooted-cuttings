@@ -115,15 +115,21 @@ async function pageToken(s, pageId) {
   return access_token;
 }
 
-export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
+// Pages the token's account manages (name by id), for trying the watch on other pages.
+export async function managedPages() {
+  const r = await graph("me/accounts", { fields: "id,name", limit: "100", access_token: USER_TOKEN() });
+  return Object.fromEntries((r.data || []).map((p) => [p.id, p.name]));
+}
+
+export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = null, names = {}, sinceHours = 0 } = {}) {
   const started = Date.now();
   const s = store();
   const state = (await s.get("state", { type: "json" })) || {};
   const now = new Date();
   // Look back a bit more than the gap since the last run, so nothing slips.
-  const since = state.lastRun ? new Date(new Date(state.lastRun).getTime() - 15 * 60e3) : new Date(Date.now() - 48 * 3600e3);
+  const since = sinceHours ? new Date(Date.now() - sinceHours * 3600e3) : state.lastRun ? new Date(new Date(state.lastRun).getTime() - 15 * 60e3) : new Date(Date.now() - 48 * 3600e3);
   const sinceUnix = Math.floor(since.getTime() / 1000);
-  const ids = env("WATCH_PAGE_IDS", "") ? env("WATCH_PAGE_IDS", "").split(",") : Object.keys(PAGES);
+  const ids = pageIds || (env("WATCH_PAGE_IDS", "") ? env("WATCH_PAGE_IDS", "").split(",") : Object.keys(PAGES));
   const report = { ran_at: now.toISOString(), since: since.toISOString(), dry_run: dryRun, pages: {}, hidden: [], unsure: [], errors: [] };
   if (!USER_TOKEN() && !(await s.get("page-tokens"))) {
     report.errors.push("META_PAGES_TOKEN not set");
@@ -136,7 +142,7 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
       report.errors.push(`time up before page ${pageId}`);
       return;
     }
-    const name = PAGES[pageId] || pageId;
+    const name = PAGES[pageId] || names[pageId] || pageId;
     const stat = (report.pages[name] = { checked: 0, hidden: 0, unsure: 0 });
     try {
       const pt = await pageToken(s, pageId);
@@ -202,7 +208,9 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000 } = {}) {
   if (!dryRun) {
     const keep = (arr, add, n) => [...add, ...(arr || [])].slice(0, n);
     await s.setJSON("state", {
-      lastRun: report.errors.some((e) => e.startsWith("time up")) ? state.lastRun || since.toISOString() : now.toISOString(),
+      // Keep the old start point when the run did not finish or a page failed (e.g. expired
+      // token), so the next good run goes back and checks what was missed.
+      lastRun: report.errors.length ? state.lastRun || since.toISOString() : now.toISOString(),
       hidden: keep(state.hidden, report.hidden, 300),
       unsure: keep(state.unsure, report.unsure, 200),
       runs: keep(state.runs, [{ at: report.ran_at, pages: report.pages, errors: report.errors }], 50),
