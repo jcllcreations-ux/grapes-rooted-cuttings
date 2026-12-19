@@ -14,11 +14,37 @@ const MIN_VISITS = 10;       // fewer finished visits than this: too few to judg
 const HIGH = 60;             // bounce rate this high or more is abnormal on its own
 const JUMP_WARN = 10, JUMP_BAD = 20; // points above the 3-day normal
 
+// Reads every record of one day. Thousands of visits a day means thousands of
+// blob reads, so they run 48 at a time instead of all at once (all at once made
+// the function fail once traffic passed ~1,500 visits a day).
 async function readDay(name, day) {
   const store = getStore(name);
   const { blobs } = await store.list({ prefix: day + "/" });
-  const rows = await Promise.all(blobs.map(({ key }) => store.get(key, { type: "json" }).catch(() => null)));
-  return rows.filter(Boolean).map((r, i) => ({ ...r, sid: r.sid || blobs[i].key.split("/")[1] }));
+  const rows = new Array(blobs.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < blobs.length) {
+      const i = next++;
+      rows[i] = await store.get(blobs[i].key, { type: "json" }).catch(() => null);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(48, blobs.length) }, worker));
+  return rows.map((r, i) => (r ? { ...r, sid: r.sid || blobs[i].key.split("/")[1] } : null)).filter(Boolean);
+}
+
+// A finished day never changes, so its bounce numbers are worked out once and
+// kept. At most one missing day is worked out per request, so no single call
+// has to read several days of visits.
+async function pastBounce(days) {
+  const cache = getStore("traffic-cache");
+  const hits = await Promise.all(days.map((d) => cache.get("bounce/" + d, { type: "json" }).catch(() => null)));
+  const miss = hits.findIndex((h) => !h);
+  if (miss >= 0) {
+    const vs = await readDay("scroll-depth", days[miss]);
+    hits[miss] = { n: vs.length, bounced: vs.filter(bounced).length };
+    await cache.setJSON("bounce/" + days[miss], hits[miss]).catch(() => {});
+  }
+  return hits.filter(Boolean);
 }
 
 const bounced = (v) => v.sec < 10 && !Object.keys(v.clicks || {}).length;
@@ -28,10 +54,14 @@ export default async (req) => {
   const now = Date.now();
   const today = phDay(now), yday = phDay(now - 86400e3);
   const past = [1, 2, 3].map((i) => phDay(now - i * 86400e3));
-  const [formT, ordT, pingsT, pingsY, endsT, ...endsPast] = await Promise.all([
+  // Minutes since Manila midnight: yesterday's records only matter just after midnight.
+  const minsToday = ((now + 8 * 3600e3) % 86400e3) / 60e3;
+  const none = async () => [];
+  const [formT, ordT, pingsT, pingsY, endsT, endsY, basePast] = await Promise.all([
     readDay("form-funnel", today), readDay("site-orders", today),
-    readDay("live-visits", today), readDay("live-visits", yday), readDay("scroll-depth", today),
-    ...past.map((d) => readDay("scroll-depth", d)),
+    readDay("live-visits", today), minsToday < 65 ? readDay("live-visits", yday) : none(),
+    readDay("scroll-depth", today), minsToday < 125 ? readDay("scroll-depth", yday) : none(),
+    pastBounce(past),
   ]);
   const ago = (iso) => (now - Date.parse(iso)) / 60e3;
   const pings = [...pingsT, ...pingsY];
@@ -61,10 +91,10 @@ export default async (req) => {
   for (const v of endsT) for (const [k, c] of Object.entries(v.clicks || {})) taps[k] = (taps[k] || 0) + c;
   const visitsN = sidsToday.size;
   const startedLastHour = pings.filter((p) => ago(p.first) <= 60).length;
-  const ended2h = [...endsT, ...(endsPast[0] || [])].filter((v) => ago(v.at) <= 120);
-  const base = endsPast.flat();
+  const ended2h = [...endsT, ...endsY].filter((v) => ago(v.at) <= 120);
+  const baseN = basePast.reduce((t, d) => t + d.n, 0), baseB = basePast.reduce((t, d) => t + d.bounced, 0);
 
-  const b2h = rate(ended2h, bounced), bToday = rate(endsT, bounced), bBase = rate(base, bounced);
+  const b2h = rate(ended2h, bounced), bToday = rate(endsT, bounced), bBase = baseN ? Math.round((100 * baseB) / baseN) : null;
   let level = "ok", note = "";
   if (ended2h.length >= MIN_VISITS && b2h != null) {
     const jump = bBase == null ? 0 : b2h - bBase;
@@ -82,7 +112,7 @@ export default async (req) => {
     bounce_rate_2h: b2h,
     finished_visits_2h: ended2h.length,
     bounce_rate_normal: bBase,
-    normal_based_on: base.length,
+    normal_based_on: baseN,
     left_at_top_today: rate(endsT, (v) => !v.deepest || v.deepest === "hero"),
     median_seconds_today: secs.length ? secs[Math.floor(secs.length / 2)] : null,
     orders_today: ordersToday.length,
@@ -98,7 +128,7 @@ export default async (req) => {
     alert_level: level,
     alert_text: note,
     rules: `Bounce = left in under 10 s with no button tap. Warning when the last 2 hours (at least ${MIN_VISITS} visits) are ${JUMP_WARN}+ points above the 3-day normal; serious at ${JUMP_BAD}+ points or ${HIGH}%+.`,
-  });
+  }, { "Netlify-CDN-Cache-Control": "public, max-age=60" });
 };
 
 export const config = { path: "/api/traffic" };
