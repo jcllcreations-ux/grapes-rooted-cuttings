@@ -37,6 +37,7 @@ export default async (req) => {
     runs: (state.runs || []).slice(0, 12),
     unsure: state.unsure || [],
     hidden: state.hidden || [],
+    replied: (await store().get("replied", { type: "json" })) || {},
   }, headers);
 };
 
