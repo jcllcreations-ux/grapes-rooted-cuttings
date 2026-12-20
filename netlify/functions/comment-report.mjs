@@ -1,8 +1,9 @@
 // GET /api/comment-report: what the comment watch hid and what it was unsure
 // about (public comments only; no tokens or private data).
 // ?run=1 runs a check now; add &dry=1 to only list, without hiding.
+// ?hide=<commentId> hides one already-flagged comment (report-only pages, owner's OK).
 // ?try=other[&match=grill] lists what it WOULD hide on the token's other pages (never hides).
-import { PAGES, managedPages, runWatch, store } from "../lib/comments.mjs";
+import { PAGES, hideFlagged, managedPages, runWatch, store } from "../lib/comments.mjs";
 import { json } from "../lib/order.mjs";
 
 export default async (req) => {
@@ -18,6 +19,11 @@ export default async (req) => {
     const report = await runWatch({ dryRun: true, pageIds: Object.keys(names), names, sinceHours: 48 });
     return json(200, report, headers);
   }
+  // ?hide=<commentId>: hide one comment from the flagged list (owner approved it).
+  if (u.searchParams.get("hide")) {
+    const r = await hideFlagged(u.searchParams.get("hide")).catch((e) => ({ ok: false, error: e.message }));
+    return json(r.ok ? 200 : 400, r, headers);
+  }
   if (u.searchParams.get("run") === "1") {
     // &hours=N looks back N hours (max 72) instead of since the last run, to catch up after a gap.
     const hours = Math.min(72, Math.max(0, Number(u.searchParams.get("hours")) || 0));
@@ -31,6 +37,7 @@ export default async (req) => {
     runs: (state.runs || []).slice(0, 12),
     unsure: state.unsure || [],
     hidden: state.hidden || [],
+    replied: (await store().get("replied", { type: "json" })) || {},
   }, headers);
 };
 

@@ -1,3 +1,4 @@
+import { REPLIES } from "./replies.mjs";
 import { createHash } from "node:crypto";
 // Comment watch: reads new comments on the grapes pages' posts AND ad posts
 // through the Graph API and hides bad ones (hide only, never delete).
@@ -219,11 +220,11 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
         stat.checked++;
         const text = String(c.message || "");
         const verdict = reportOnly ? classifyKalan(text) : classify(text);
-        const row = { page: name, name: c.from?.name || "", text: text.slice(0, 300), at: c.created_time, link: c.permalink_url || "", id: c.id };
-        if (reportOnly && verdict !== "ok") {
-          // Never hide on report-only pages: list it for the owner.
+        const row = { page: name, page_id: pageId, name: c.from?.name || "", text: text.slice(0, 300), at: c.created_time, link: c.permalink_url || "", id: c.id };
+        if (reportOnly && verdict === "unsure") {
+          // Kalan / GrillSmith: clear bad comments are hidden (owner, Dec 20); unsure ones are listed.
           stat.unsure++;
-          report.unsure.push({ ...row, would_hide: verdict === "hide" });
+          report.unsure.push({ ...row, would_hide: false });
         } else if (verdict === "hide" && c.can_hide !== false) {
           if (!dryRun) await graph(c.id, { is_hidden: "true", access_token: pt }, "POST");
           stat.hidden++;
@@ -238,6 +239,8 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
     }
   });
 
+  if (!dryRun) await postReplies(s, report);
+
   if (!dryRun) {
     const keep = (arr, add, n) => [...add, ...(arr || [])].slice(0, n);
     await s.setJSON("state", {
@@ -250,4 +253,46 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
     });
   }
   return report;
+}
+
+// Hides ONE comment the watch flagged on a report-only page, after the owner said yes.
+// Only ids already listed in state.unsure can be hidden this way.
+export async function hideFlagged(commentId) {
+  const s = store();
+  const state = (await s.get("state", { type: "json" })) || {};
+  const row = (state.unsure || []).find((r) => r.id === commentId);
+  if (!row) return { ok: false, error: "not in the flagged list" };
+  let pageId = row.page_id;
+  if (!pageId) {
+    const byName = { ...REPORT_PAGES, ...(await managedPages().catch(() => ({}))) };
+    pageId = Object.keys(byName).find((id) => byName[id] === row.page);
+  }
+  if (!pageId) return { ok: false, error: "page not found" };
+  const pt = await pageToken(s, pageId);
+  await graph(commentId, { is_hidden: "true", access_token: pt }, "POST");
+  const done = { ...row, hidden_on_ok: new Date().toISOString() };
+  await s.setJSON("state", {
+    ...state,
+    unsure: (state.unsure || []).filter((r) => r.id !== commentId),
+    hidden: [done, ...(state.hidden || [])].slice(0, 300),
+  });
+  return { ok: true, hidden: done };
+}
+
+// Posts the owner-approved replies in ./replies.mjs that were not posted yet.
+async function postReplies(s, report) {
+  const done = (await s.get("replied", { type: "json" })) || {};
+  report.replied = [];
+  for (const r of REPLIES) {
+    if (done[r.comment]) continue;
+    try {
+      const pt = await pageToken(s, r.page);
+      const res = await graph(`${r.comment}/comments`, { message: r.text, access_token: pt }, "POST");
+      done[r.comment] = { at: new Date().toISOString(), id: res.id };
+      report.replied.push({ comment: r.comment, id: res.id });
+    } catch (e) {
+      (report.reply_errors ||= []).push(`${r.comment}: ${e.message}`);
+    }
+  }
+  await s.setJSON("replied", done);
 }
