@@ -5,13 +5,15 @@
 // Never throws and never waits more than 4 s: a mail problem must not touch the order.
 const KEY = () => process.env.RESEND_API_KEY || "";
 const TO = () => (process.env.NOTIFY_EMAIL || "").split(",").map((s) => s.trim()).filter(Boolean);
-export const notifyReady = () => Boolean(KEY() && TO().length);
+// Turned OFF Dec 21 2026 on the owner's request. Set to true to send order emails again.
+const ORDER_EMAIL_ON = false;
+export const notifyReady = () => ORDER_EMAIL_ON && Boolean(KEY() && TO().length);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const peso = (n) => "₱" + Number(n || 0).toLocaleString("en-PH");
 
 export async function emailNewOrder({ id, total, value, chosen = [], draftUsed = false, test = false }) {
-  if (!notifyReady()) return { sent: false, reason: "not set up" };
+  if (!notifyReady()) return { sent: false, reason: ORDER_EMAIL_ON ? "not set up" : "turned off" };
   const packs = chosen.map((p) => p.name).join(", ") || "-";
   const place = [value.communeName, value.districtName, value.provinceName].filter(Boolean).join(", ");
   const time = new Date().toLocaleString("en-PH", { timeZone: "Asia/Manila", dateStyle: "medium", timeStyle: "short" });
