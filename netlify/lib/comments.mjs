@@ -33,7 +33,8 @@ export const REPORT_PAGES = {
 };
 // GrillSmith pages (owner asked Dec 19 2026), also REPORT ONLY: every page the
 // token manages whose name matches, so new GrillSmith pages are picked up too.
-const REPORT_NAME = /grill ?smith/i;
+// GrillSmith pages and the BlazeFor grill page (owner OK Dec 22), matched by name.
+const REPORT_NAME = /grill ?smith|blaze ?for/i;
 
 const GRAPH = () => `https://graph.facebook.com/${env("META_GRAPH_VERSION", "v22.0")}`;
 // A token that can manage the pages: a long-lived user token (Graph API
