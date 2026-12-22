@@ -95,7 +95,8 @@ async function graph(path, params = {}, method = "GET") {
   const opts = { method };
   if (method === "GET") for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   else opts.body = new URLSearchParams(params);
-  const res = await fetch(url, opts);
+  // A slow Graph call must not hold up the whole run (scheduled functions stop at 30 s).
+  const res = await fetch(url, { ...opts, signal: AbortSignal.timeout(8000) });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || body.error) {
     const e = new Error(body?.error?.message || `HTTP ${res.status}`);
@@ -177,6 +178,7 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
     const name = PAGES[pageId] || reportPages[pageId] || names[pageId] || pageId;
     const reportOnly = Boolean(reportPages[pageId]) || Boolean(pageIds && !PAGES[pageId]);
     const stat = (report.pages[name] = { checked: 0, hidden: 0, unsure: 0 });
+    const pageStart = Date.now();
     try {
       const pt = await pageToken(s, pageId);
       // Organic posts and ad (dark) posts. updated_time moves when someone comments.
@@ -196,14 +198,14 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
       stat.ad_posts = (ads.data || []).length;
       const comments = (
         await pool(posts, 8, (p) =>
-          graph(`${p.id}/comments`, {
+          (Date.now() - started > deadlineMs + 2000 ? Promise.reject(new Error("time up")) : graph(`${p.id}/comments`, {
             filter: "stream",
             order: "reverse_chronological",
             since: String(sinceUnix),
             limit: "100",
             fields: "id,message,from{id,name},created_time,is_hidden,can_hide,permalink_url",
             access_token: pt,
-          })
+          }))
             .then((r) => (r.data || []).map((c) => ({ ...c, post: p.id })))
             .catch((e) => {
               stat.comment_errors = (stat.comment_errors || 0) + 1;
@@ -212,6 +214,7 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
             }),
         )
       ).flatMap((r) => (Array.isArray(r) ? r : []));
+      stat.ms = Date.now() - pageStart;
 
       const seenIds = new Set();
       for (const c of comments) {
