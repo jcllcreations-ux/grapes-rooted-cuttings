@@ -35,8 +35,8 @@ export const REPORT_PAGES = {
 // token manages whose name matches, so new GrillSmith pages are picked up too.
 // GrillSmith pages and the BlazeFor grill page (owner OK Dec 22), matched by name.
 const REPORT_NAME = /grill ?smith|blaze ?for/i;
-// Pages where the bot only LISTS bad comments (never hides) until the owner says otherwise.
-const LIST_ONLY_NAME = /blaze ?for/i;
+// Pages where the bot only LISTS bad comments (never hides). Empty now: BlazeFor auto-hides (owner, Dec 22 7 PM).
+const LIST_ONLY_NAME = /$^/;
 
 const GRAPH = () => `https://graph.facebook.com/${env("META_GRAPH_VERSION", "v22.0")}`;
 // A token that can manage the pages: a long-lived user token (Graph API
