@@ -12,6 +12,9 @@ import { stock } from "../lib/stock.mjs";
 
 const WINDOW_HOURS = 48;
 const MAX_ITEMS = 10;
+const PAGE_SIZE = 100;
+const PAGES_AT_ONCE = 5; // read side by side: one by one took 10 s by Dec 23
+const MAX_PAGES = 60; // every order since the stock count must be read, or stock_left goes back up
 const EXCLUDED_STATUS = new Set([4, 5, 6, 7, 15]); // returning, returned, canceled, removed
 const TEST_ORDER_IDS = new Set([11162]);
 // Pieces in a pack at order time t (the ₱498 pack went from 5 to 10 pcs).
@@ -47,6 +50,9 @@ function place(addr = {}) {
   return city || prov || "";
 }
 
+// One quick second try, so a short Pancake hiccup doesn't hide the counter.
+const readPage = (page) => orders.recent(PAGE_SIZE, page).catch(() => orders.recent(PAGE_SIZE, page));
+
 const isReal = (o) =>
   !EXCLUDED_STATUS.has(Number(o.status)) &&
   !TEST_ORDER_IDS.has(Number(o.id)) &&
@@ -68,11 +74,14 @@ export default async () => {
     let today = 0, soldPcs = 0;
     const stockSince = stock.pcs && stock.since ? Date.parse(stock.since) : null;
     const stop = Math.min(manilaMidnight, stockSince || Infinity);
-    for (let page = 1; page <= 12; page++) {
-      const data = await orders.recent(100, page);
-      const list = data.data || [];
+    const seen = new Set(); // a new order shifts the pages while we read: count each order once
+    for (let first = 1; first <= MAX_PAGES; first += PAGES_AT_ONCE) {
+      const pages = await Promise.all(Array.from({ length: PAGES_AT_ONCE }, (_, i) => readPage(first + i)));
+      const lists = pages.map((d) => d.data || []);
       let oldest = Infinity;
-      for (const o of list) {
+      for (const o of lists.flat()) {
+        if (seen.has(o.id)) continue;
+        seen.add(o.id);
         const t = Date.parse(String(o.inserted_at || "").slice(0, 19) + "Z"); // Pancake times are UTC
         if (!t) continue;
         oldest = Math.min(oldest, t);
@@ -87,7 +96,7 @@ export default async () => {
         if (!name || !where) continue;
         items.push({ name, place: where, pack, at: new Date(t).toISOString() });
       }
-      if (list.length < 100 || oldest < stop) break;
+      if (lists.some((l) => l.length < PAGE_SIZE) || oldest < stop) break;
     }
     const left = stockSince ? Math.max(0, stock.pcs - soldPcs) : null;
     return json(200, { items, today, sold_batch: stockSince ? soldPcs : null, stock_left: left, stock_unit: stock.unit || "pcs", stock_low: left !== null && left < stock.lowAt }, headers);
