@@ -28,13 +28,15 @@ export const PAGES = {
 // Used-oil kalan pages (owner asked Dec 19 2026): REPORT ONLY. Nothing is hidden
 // here; comments the rules flag are listed for the owner's OK ("would_hide").
 export const REPORT_PAGES = {
-  "1462447443621680": "Used Oil Kalan Pagawaan Supplier",
+  // "Used Oil Kalan Pagawaan Supplier" (1462447443621680) left the token on Dec 24
+  // (#10 no access); if access returns, the name match below picks it up again.
   "135568259633278": "Home Store Ph",
 };
 // GrillSmith pages (owner asked Dec 19 2026), also REPORT ONLY: every page the
 // token manages whose name matches, so new GrillSmith pages are picked up too.
 // GrillSmith pages and the BlazeFor grill page (owner OK Dec 22), matched by name.
-const REPORT_NAME = /grill ?smith|blaze ?for/i;
+// Dec 25 (owner): also every new kalan / RaketStov / stainless stove page the token manages.
+const REPORT_NAME = /grill ?smith|blaze ?for|kalan|raket ?stov|rektang|304 stainless/i;
 // Pages where the bot only LISTS bad comments (never hides). Empty now: BlazeFor auto-hides (owner, Dec 22 7 PM).
 const LIST_ONLY_NAME = /$^/;
 
