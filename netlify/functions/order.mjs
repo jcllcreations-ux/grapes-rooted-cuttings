@@ -8,6 +8,26 @@ import { applyTags, TAG } from "../lib/tags.mjs";
 import { noteSiteOrder } from "../lib/sitestats.mjs";
 import { emailNewOrder } from "../lib/notify.mjs";
 
+// Pancake sometimes fails for a moment. Try once more before showing the buyer
+// an error, but first look the order up: the failed call may have saved it.
+// If that lookup fails too, give up, so a retry never makes a double order.
+async function createOrder(order, phone, variationIds) {
+  try {
+    return orderId(await orders.create(order));
+  } catch (err) {
+    const status = err instanceof PancakeError ? Number(err.status) : 0;
+    if (status >= 400 && status < 500 && status !== 429) throw err;
+    console.warn("Order create failed, trying once more", err.message);
+    await new Promise((r) => setTimeout(r, 700));
+    const res = await orders.byPhone(phone);
+    const saved = findDuplicateOrder(
+      (res.data || []).filter((o) => ![6, 7].includes(Number(o.status)) && String(o.bill_phone_number || "").endsWith(phone.slice(-10))),
+      variationIds
+    );
+    return saved ? saved.id : orderId(await orders.create(order));
+  }
+}
+
 const orderId = (res) => res?.data?.id ?? res?.id ?? null;
 
 export default async (req, context) => {
@@ -51,7 +71,7 @@ export default async (req, context) => {
         console.warn("Draft update failed, creating a new order", err.message);
       }
     }
-    if (!id) id = orderId(await orders.create(order));
+    if (!id) id = await createOrder(order, value.phone, variationIds);
   } catch (err) {
     const detail = err instanceof PancakeError ? JSON.stringify(err.body).slice(0, 500) : err.message;
     console.error("Order failed", detail);
