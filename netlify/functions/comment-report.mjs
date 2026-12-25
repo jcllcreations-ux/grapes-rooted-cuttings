@@ -24,6 +24,11 @@ export default async (req) => {
     const r = await hideFlagged(u.searchParams.get("hide")).catch((e) => ({ ok: false, error: e.message }));
     return json(r.ok ? 200 : 400, r, headers);
   }
+  // ?inbox=1 runs the read-only inbox check now (sends nothing).
+  if (u.searchParams.get("inbox") === "1") {
+    const { runInbox } = await import("../lib/inbox.mjs");
+    return json(200, privateInbox(await runInbox(), u.searchParams.get("key")), headers);
+  }
   if (u.searchParams.get("run") === "1") {
     // &hours=N looks back N hours (max 72) instead of since the last run, to catch up after a gap.
     const hours = Math.min(72, Math.max(0, Number(u.searchParams.get("hours")) || 0));
@@ -38,7 +43,18 @@ export default async (req) => {
     unsure: state.unsure || [],
     hidden: state.hidden || [],
     replied: (await store().get("replied", { type: "json" })) || {},
+    // Read-only inbox check (hourly): conversations waiting 2+ h for an answer, complaints first.
+    // Customer message text and names are private: shown only with ?key=<INBOX_KEY env>.
+    // Without the key the report shows page, time, complaint flag and the inbox link only.
+    inbox: privateInbox((await store().get("inbox", { type: "json" })) || null, u.searchParams.get("key")),
   }, headers);
 };
+
+function privateInbox(inbox, key) {
+  if (!inbox) return null;
+  const secret = process.env.INBOX_KEY || "";
+  if (secret && key === secret) return inbox;
+  return { ...inbox, waiting: (inbox.waiting || []).map(({ text, from, ...rest }) => rest) };
+}
 
 export const config = { path: "/api/comment-report" };

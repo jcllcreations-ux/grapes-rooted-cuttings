@@ -92,7 +92,7 @@ const KALAN_FLAG = new RegExp(
 );
 export const classifyKalan = (text) => (KALAN_FLAG.test(text) ? "hide" : classify(text));
 
-async function graph(path, params = {}, method = "GET") {
+export async function graph(path, params = {}, method = "GET") {
   const url = new URL(`${GRAPH()}/${path}`);
   const opts = { method };
   if (method === "GET") for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
@@ -109,7 +109,7 @@ async function graph(path, params = {}, method = "GET") {
 }
 
 // Runs fn over items with at most n at once.
-async function pool(items, n, fn) {
+export async function pool(items, n, fn) {
   const out = [];
   let i = 0;
   const run = async () => {
@@ -127,7 +127,7 @@ export const store = () => getStore("comment-watch");
 // Page tokens made from a long-lived user token never expire, so they are
 // kept in the blob store: the watch keeps working after the user token
 // (60 days) runs out. A System User token works the same way.
-async function pageToken(s, pageId) {
+export async function pageToken(s, pageId) {
   // When a new user token is pasted (e.g. with more permissions), start over.
   const mark = createHash("sha256").update(USER_TOKEN() || "").digest("hex").slice(0, 12);
   let cache = (await s.get("page-tokens", { type: "json" })) || {};
@@ -143,6 +143,17 @@ async function pageToken(s, pageId) {
   cache[pageId] = access_token;
   await s.setJSON("page-tokens", cache);
   return access_token;
+}
+
+// Every page the comment watch covers (name by id): the grapes pages, the fixed
+// report pages and the token's pages whose name matches REPORT_NAME.
+export async function watchedPages() {
+  const out = { ...PAGES, ...REPORT_PAGES };
+  if (USER_TOKEN()) {
+    const all = await managedPages().catch(() => ({}));
+    for (const [id, n] of Object.entries(all)) if (REPORT_NAME.test(n)) out[id] = n;
+  }
+  return out;
 }
 
 // Pages the token's account manages (name by id), for trying the watch on other pages.
