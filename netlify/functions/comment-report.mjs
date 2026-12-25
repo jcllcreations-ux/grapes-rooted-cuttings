@@ -24,6 +24,11 @@ export default async (req) => {
     const r = await hideFlagged(u.searchParams.get("hide")).catch((e) => ({ ok: false, error: e.message }));
     return json(r.ok ? 200 : 400, r, headers);
   }
+  // ?inbox=1 runs the read-only inbox check now (sends nothing).
+  if (u.searchParams.get("inbox") === "1") {
+    const { runInbox } = await import("../lib/inbox.mjs");
+    return json(200, await runInbox(), headers);
+  }
   if (u.searchParams.get("run") === "1") {
     // &hours=N looks back N hours (max 72) instead of since the last run, to catch up after a gap.
     const hours = Math.min(72, Math.max(0, Number(u.searchParams.get("hours")) || 0));
@@ -38,6 +43,8 @@ export default async (req) => {
     unsure: state.unsure || [],
     hidden: state.hidden || [],
     replied: (await store().get("replied", { type: "json" })) || {},
+    // Read-only inbox check (hourly): conversations waiting 2+ h for an answer, complaints first.
+    inbox: (await store().get("inbox", { type: "json" })) || null,
   }, headers);
 };
 
