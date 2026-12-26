@@ -36,7 +36,8 @@ export const REPORT_PAGES = {
 // token manages whose name matches, so new GrillSmith pages are picked up too.
 // GrillSmith pages and the BlazeFor grill page (owner OK Dec 22), matched by name.
 // Dec 25 (owner): also every new kalan / RaketStov / stainless stove page the token manages.
-const REPORT_NAME = /grill ?smith|blaze ?for|kalan|raket ?stov|rektang|304 stainless/i;
+// Dec 26 (owner): rolling sampayan pages too.
+const REPORT_NAME = /grill ?smith|blaze ?for|kalan|raket ?stov|rektang|304 stainless|sampayan/i;
 // Pages where the bot only LISTS bad comments (never hides). Empty now: BlazeFor auto-hides (owner, Dec 22 7 PM).
 const LIST_ONLY_NAME = /$^/;
 
