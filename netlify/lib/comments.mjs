@@ -36,8 +36,11 @@ export const REPORT_PAGES = {
 // token manages whose name matches, so new GrillSmith pages are picked up too.
 // GrillSmith pages and the BlazeFor grill page (owner OK Dec 22), matched by name.
 // Dec 25 (owner): also every new kalan / RaketStov / stainless stove page the token manages.
-// Dec 26 (owner): rolling sampayan pages too.
-const REPORT_NAME = /grill ?smith|blaze ?for|kalan|raket ?stov|rektang|304 stainless|sampayan/i;
+// Dec 26 (owner): EVERY page the token manages, old and new, is watched (comments and
+// messages), so new pages are picked up by themselves. Same rules as the Kalan pages.
+const REPORT_NAME = /./;
+// Pages the owner dropped: never watched.
+const EXCLUDE = new Set(["107516355695784"]); // Grape Vines PH (owner, Dec 20)
 // Pages where the bot only LISTS bad comments (never hides). Empty now: BlazeFor auto-hides (owner, Dec 22 7 PM).
 const LIST_ONLY_NAME = /$^/;
 
@@ -154,12 +157,13 @@ export async function watchedPages() {
     const all = await managedPages().catch(() => ({}));
     for (const [id, n] of Object.entries(all)) if (REPORT_NAME.test(n)) out[id] = n;
   }
+  for (const id of EXCLUDE) delete out[id];
   return out;
 }
 
 // Pages the token's account manages (name by id), for trying the watch on other pages.
 export async function managedPages() {
-  const r = await graph("me/accounts", { fields: "id,name", limit: "100", access_token: USER_TOKEN() });
+  const r = await graph("me/accounts", { fields: "id,name", limit: "200", access_token: USER_TOKEN() });
   return Object.fromEntries((r.data || []).map((p) => [p.id, p.name]));
 }
 
@@ -176,19 +180,32 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
     const all = await managedPages().catch(() => ({}));
     for (const [id, n] of Object.entries(all)) if (REPORT_NAME.test(n) && !PAGES[id]) reportPages[id] = n;
   }
-  const ids = pageIds || (env("WATCH_PAGE_IDS", "") ? env("WATCH_PAGE_IDS", "").split(",") : [...Object.keys(PAGES), ...Object.keys(reportPages)]);
+  const ids = (pageIds || (env("WATCH_PAGE_IDS", "") ? env("WATCH_PAGE_IDS", "").split(",") : [...Object.keys(PAGES), ...Object.keys(reportPages)])).filter((id) => !EXCLUDE.has(id));
+  // Each page keeps its own start point, so one slow or failing page never makes
+  // every other page look back further and further (it only re-checks itself).
+  const pageRuns = { ...(state.pageRuns || {}) };
+  const failed = new Set();
+  const pageSince = (id) => {
+    if (sinceHours) return since;
+    const t = pageRuns[id] || state.lastRun;
+    const back = t ? new Date(t).getTime() - 15 * 60e3 : Date.now() - 48 * 3600e3;
+    return new Date(Math.max(back, Date.now() - 72 * 3600e3));
+  };
   const report = { ran_at: now.toISOString(), since: since.toISOString(), dry_run: dryRun, pages: {}, hidden: [], unsure: [], errors: [] };
   if (!USER_TOKEN() && !(await s.get("page-tokens"))) {
     report.errors.push("META_PAGES_TOKEN not set");
     return report;
   }
 
-  // Pages run 4 at a time so all 11 fit in one scheduled run.
-  await pool(ids, 4, async (pageId) => {
+  // Pages run 6 at a time. A page not reached in time is simply checked next run.
+  await pool(ids, 6, async (pageId) => {
     if (Date.now() - started > deadlineMs) {
       report.errors.push(`time up before page ${pageId}`);
+      failed.add(pageId);
       return;
     }
+    const since = pageSince(pageId);
+    const sinceUnix = Math.floor(since.getTime() / 1000);
     const name = PAGES[pageId] || reportPages[pageId] || names[pageId] || pageId;
     const reportOnly = Boolean(reportPages[pageId]) || Boolean(pageIds && !PAGES[pageId]);
     const stat = (report.pages[name] = { checked: 0, hidden: 0, unsure: 0 });
@@ -260,7 +277,9 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
     } catch (e) {
       report.errors.push(`${name}: ${e.message}`);
     }
+    if (report.errors.some((e) => e.startsWith(`${name} `) || e.startsWith(`${name}:`))) failed.add(pageId);
   });
+  for (const id of ids) if (!failed.has(id)) pageRuns[id] = now.toISOString();
 
   if (!dryRun) await postReplies(s, report);
 
@@ -270,6 +289,7 @@ export async function runWatch({ dryRun = false, deadlineMs = 24000, pageIds = n
       // Keep the old start point when the run did not finish or a page failed (e.g. expired
       // token), so the next good run goes back and checks what was missed.
       lastRun: report.errors.length ? state.lastRun || since.toISOString() : now.toISOString(),
+      pageRuns,
       hidden: keep(state.hidden, report.hidden, 300),
       unsure: keep(state.unsure, report.unsure, 200),
       runs: keep(state.runs, [{ at: report.ran_at, pages: report.pages, errors: report.errors }], 50),
