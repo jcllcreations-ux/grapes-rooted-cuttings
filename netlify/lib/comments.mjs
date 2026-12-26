@@ -31,6 +31,17 @@ export const REPORT_PAGES = {
   // "Used Oil Kalan Pagawaan Supplier" (1462447443621680) left the token on Dec 24
   // (#10 no access); if access returns, the name match below picks it up again.
   "135568259633278": "Home Store Ph",
+  // Owner's other pages (Dec 26: "lahat ng lumang pages at bagong"), by id: me/accounts does not list them.
+  "104291722773907": "Alingatong Corn Herbal Tea",
+  "107847565751149": "Mulberry Growers Davao",
+  "108723601255788": "Herbal Extract LFN Depo",
+  "112777905252516": "Red Alingatong Coffee Tea",
+  "118120484581900": "Kasoy Aid - Warts Remover",
+  "129602260232259": "Aliyah Store",
+  "192750307245587": "Kapayas Binhi Farm",
+  "201615493038146": "Handy Shave PH",
+  "213073001886523": "Mulberry Growers PH",
+  "229656620220645": "Wall Space Harmony Organizer",
 };
 // GrillSmith pages (owner asked Dec 19 2026), also REPORT ONLY: every page the
 // token manages whose name matches, so new GrillSmith pages are picked up too.
