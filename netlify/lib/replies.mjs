@@ -8,4 +8,10 @@ export const REPLIES = [
     comment: "122192453216954327_1359752922899081",
     text: "Hello po! Naipadala na po ang inyong order 😊 Medyo natatagalan lang po ang dating ngayon dahil sa dami ng shipment araw-araw. Salamat po sa inyong pasensya!",
   },
+  {
+    // RaketStov PH: "Bakit walang comment,, legit po ba ito?" (Dec 26; owner OK'd on card, Dec 26 1:56 PM)
+    page: "929076780297367",
+    comment: "122150859795242135_1913657646470980",
+    text: "Hello po! Legit po kami 😊 Makikita po ninyo ang buong detalye at makakapag-order kayo sa aming website: www.raketstov.shop. Salamat po!",
+  },
 ];
