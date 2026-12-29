@@ -14,4 +14,10 @@ export const REPLIES = [
     comment: "122150859795242135_1913657646470980",
     text: "Hello po! Legit po kami 😊 Makikita po ninyo ang buong detalye at makakapag-order kayo sa aming website: www.raketstov.shop. Salamat po!",
   },
+  {
+    // Bagsak Presyo Used-Oil Kalan, buyer from Mindanao asking where to complain (owner OK Dec 29)
+    page: "1598700879989429",
+    comment: "122097744645599543_1495288212775403",
+    text: "Hello po! Nationwide po kami nagde-deliver, kasama ang Mindanao 😊 Kung may problema po sa item, mag-message lang po kayo dito sa page at aasikasuhin namin kayo agad. Salamat po!",
+  },
 ];
